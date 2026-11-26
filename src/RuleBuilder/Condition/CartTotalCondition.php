@@ -66,6 +66,6 @@ class CartTotalCondition implements RuleConditionInterface
 
     private function trans(string $id): string
     {
-        return $this->translator->trans('tl_iso_rule_condition.operator.'.$id, [], 'contao_tl_rule_condition');
+        return $this->translator->trans('tl_iso_rule_condition.operator.'.$id, [], 'contao_tl_iso_rule_condition');
     }
 }
