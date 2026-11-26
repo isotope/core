@@ -7,6 +7,7 @@ namespace Isotope\CoreBundle\Test\InsertTag;
 use Contao\CoreBundle\InsertTag\ResolvedInsertTag;
 use Contao\CoreBundle\InsertTag\ResolvedParameters;
 use Isotope\CoreBundle\InsertTag\ProductCollectionInsertTag;
+use Isotope\CoreBundle\Model\AddressModel;
 use Isotope\CoreBundle\ProductCollection\Cart\Cart;
 use Isotope\CoreBundle\ProductCollection\LineItem\LineItem;
 use Isotope\CoreBundle\Store\Address\AddressFormatter;
@@ -20,6 +21,32 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ProductCollectionInsertTagTest extends TestCase
 {
+    public function testShippingAddressUsesShippingConfiguration(): void
+    {
+        $address = $this->createClassWithPropertiesStub(AddressModel::class);
+        $cart = (new Cart('cart'))->setShippingAddress($address);
+        $context = $this->createStoreContext()->setCart($cart);
+        $storeManager = $this->createStub(StoreManager::class);
+        $storeManager->method('getCurrentContext')->willReturn($context);
+        $formatter = $this->createMock(AddressFormatter::class);
+        $formatter->expects(self::once())
+            ->method('toHtml')
+            ->with(self::identicalTo($address), self::identicalTo($context->getShippingAddressConfig()))
+            ->willReturn('Shipping address')
+        ;
+
+        $resolver = new ProductCollectionInsertTag(
+            $storeManager,
+            $this->createStub(TranslatorInterface::class),
+            $this->createStub(PropertyAccessorInterface::class),
+            $formatter,
+        );
+
+        $result = $resolver(new ResolvedInsertTag('cart', new ResolvedParameters(['shipping_address']), []));
+
+        self::assertSame('Shipping address', $result->getValue());
+    }
+
     #[DataProvider('weightParameters')]
     public function testWeightUnitParameter(array $parameters, string $expected): void
     {

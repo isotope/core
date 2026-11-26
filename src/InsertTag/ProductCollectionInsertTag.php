@@ -13,6 +13,7 @@ use Isotope\CoreBundle\Model\AddressModel;
 use Isotope\CoreBundle\ProductCollection\AbstractProductCollection;
 use Isotope\CoreBundle\ProductCollection\Cart\Cart;
 use Isotope\CoreBundle\ProductCollection\LineItem\LineItemCollection;
+use Isotope\CoreBundle\Store\Address\AddressConfig;
 use Isotope\CoreBundle\Store\Address\AddressFormatter;
 use Isotope\CoreBundle\Store\StoreManager;
 use Isotope\CoreBundle\Store\Weight\WeightUnit;
@@ -82,7 +83,11 @@ class ProductCollectionInsertTag implements InsertTagResolverNestedResolvedInter
                     return '';
                 }
 
-                return $this->formatAddress($address, $parameters->get(1));
+                return $this->formatAddress(
+                    $address,
+                    $this->storeManager->getCurrentContext()->getBillingAddressConfig(),
+                    $parameters->get(1),
+                );
 
             case 'shipping_address':
                 // TODO: support orders
@@ -93,7 +98,11 @@ class ProductCollectionInsertTag implements InsertTagResolverNestedResolvedInter
                     return '';
                 }
 
-                return $this->formatAddress($address, $parameters->get(1));
+                return $this->formatAddress(
+                    $address,
+                    $this->storeManager->getCurrentContext()->getShippingAddressConfig(),
+                    $parameters->get(1),
+                );
 
             case 'weight':
                 $unit = WeightUnit::tryFrom($parameters->get(1) ?? '');
@@ -128,12 +137,10 @@ class ProductCollectionInsertTag implements InsertTagResolverNestedResolvedInter
         return (string) $amount;
     }
 
-    private function formatAddress(AddressModel $address, string|null $attribute = null): string
+    private function formatAddress(AddressModel $address, AddressConfig $config, string|null $attribute = null): string
     {
         if (null === $attribute) {
-            $context = $this->storeManager->getCurrentContext();
-
-            return $this->addressFormatter->toHtml($address, $context->getBillingAddressConfig());
+            return $this->addressFormatter->toHtml($address, $config);
         }
 
         return (string) ($address->$attribute ?? '');
