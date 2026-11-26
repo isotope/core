@@ -157,6 +157,8 @@ class CategoryListener extends AbstractSubtableListener
                     'UPDATE tl_iso_product_category SET product_sorting=? WHERE pid=? AND product_id=?',
                     [$sorting, $pageId, $pid],
                 );
+
+                $createNewVersion = true;
             }
         }
 
