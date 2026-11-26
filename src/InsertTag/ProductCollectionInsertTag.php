@@ -69,7 +69,7 @@ class ProductCollectionInsertTag implements InsertTagResolverNestedResolvedInter
                 return $this->formatCount($collection->getLineItems()->products()->sumQuantity());
 
             case 'subtotal':
-                return $this->formatPrice($collection->getSubtotal((int) ($parameters->get(1) ?? 0))->getTotalPrice());
+                return $this->formatPrice($collection->getSubtotal((int) ($parameters->get(1) ?? 0))?->getTotalPrice() ?? 0.0);
 
             case 'total':
                 return $this->formatPrice($collection->getTotal()?->getTotalPrice() ?? 0.0);

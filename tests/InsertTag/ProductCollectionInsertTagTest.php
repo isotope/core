@@ -21,6 +21,24 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ProductCollectionInsertTagTest extends TestCase
 {
+    public function testSubtotalWithoutCalculatedPriceReturnsZero(): void
+    {
+        $context = $this->createStoreContext()->setCart(new Cart('cart'));
+        $storeManager = $this->createStub(StoreManager::class);
+        $storeManager->method('getCurrentContext')->willReturn($context);
+
+        $resolver = new ProductCollectionInsertTag(
+            $storeManager,
+            $this->createStub(TranslatorInterface::class),
+            $this->createStub(PropertyAccessorInterface::class),
+            $this->createStub(AddressFormatter::class),
+        );
+
+        $result = $resolver(new ResolvedInsertTag('cart', new ResolvedParameters(['subtotal']), []));
+
+        self::assertSame('0', $result->getValue());
+    }
+
     public function testShippingAddressUsesShippingConfiguration(): void
     {
         $address = $this->createClassWithPropertiesStub(AddressModel::class);
