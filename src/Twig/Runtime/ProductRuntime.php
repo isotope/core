@@ -68,6 +68,6 @@ class ProductRuntime implements RuntimeExtensionInterface
             return null;
         }
 
-        return $this->priceFormatter->getBasePrice($productPrice, $this->storeManager->getCurrentContext());
+        return $this->priceFormatter->getBasePrice($productPrice, $this->storeManager->getCurrentContext(), $html);
     }
 }
