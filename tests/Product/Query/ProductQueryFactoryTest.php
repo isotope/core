@@ -89,4 +89,16 @@ final class ProductQueryFactoryTest extends TestCase
 
         $this->assertSame(['' => 'shoes'], $factory->getCurrent()?->getSearches(['']));
     }
+
+    public function testNumericParameterNamesAreIgnored(): void
+    {
+        $factory = new ProductQueryFactory([], $this->createStub(AttributeRegistry::class), new RequestStack());
+
+        self::assertNull($factory->createFromRequest(Request::create('/?123=foo')));
+
+        $query = $factory->createFromRequest(Request::create('/?123=foo&_q=boots'));
+
+        self::assertNotNull($query);
+        self::assertSame(['' => 'boots'], $query->getSearches(['']));
+    }
 }

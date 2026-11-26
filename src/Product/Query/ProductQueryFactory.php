@@ -62,7 +62,7 @@ class ProductQueryFactory
         $isActive = false;
 
         foreach ($request->query->all() as $k => $v) {
-            if (!\is_string($v) || !preg_match('/^_([fslq])(\w*)$/', $k, $match)) {
+            if (!\is_string($k) || !\is_string($v) || !preg_match('/^_([fslq])(\w*)$/', $k, $match)) {
                 continue;
             }
 
