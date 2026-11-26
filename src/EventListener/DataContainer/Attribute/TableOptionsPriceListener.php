@@ -6,7 +6,7 @@ namespace Isotope\CoreBundle\EventListener\DataContainer\Attribute;
 
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Isotope\CoreBundle\Attribute\AttributeRegistry;
-use Isotope\CoreBundle\Attribute\VariantAttributeInterface;
+use Isotope\CoreBundle\Attribute\OptionsAttributeInterface;
 use Isotope\CoreBundle\Model\AttributeOptionModel;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Terminal42\DcawizardBundle\Widget\DcaWizard;
@@ -31,7 +31,7 @@ class TableOptionsPriceListener
             $attribute = $this->attributeRegistry->get($widget->dataContainer->getCurrentRecord()['field_name']);
         }
 
-        if ($attribute instanceof VariantAttributeInterface && !$attribute->isVariantOption()) {
+        if ($attribute instanceof OptionsAttributeInterface && $attribute->canHavePrices()) {
             $widget->fields = array_merge($widget->fields, ['price']);
         }
 
