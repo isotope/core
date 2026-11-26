@@ -23,6 +23,6 @@ class AddressTransformer
             $data['store_id'],
         );
 
-        return array_filter($data);
+        return array_filter($data, static fn (mixed $value): bool => '' !== $value);
     }
 }
