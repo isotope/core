@@ -25,6 +25,9 @@ class PriceUtil
         return $price;
     }
 
+    /**
+     * Scientific notation is not supported, including floats that PHP converts to scientific notation.
+     */
     public static function formatBackendPrice(float|string $price): string
     {
         return System::getFormattedNumber((float) $price, (int) strpos(strrev((string) $price), '.'));
