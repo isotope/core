@@ -19,7 +19,7 @@ class DcaAttributesValidator extends ConstraintValidator
         }
 
         /** @var class-string<Widget>|null $widgetClass */
-        $widgetClass = $GLOBALS['TL_FFL'][$this->attributes['type'] ?? ''] ?? null;
+        $widgetClass = $GLOBALS['TL_FFL'][$constraint->attributes['type'] ?? ''] ?? null;
 
         // Fall back to the text field widget for default validation
         if (!$widgetClass || !class_exists($widgetClass)) {
