@@ -31,7 +31,7 @@ class ConfigSwitcherController extends AbstractContentElementController
         }
 
         $formId = 'iso_configswitcher_'.$model->id;
-        $configIds = StringUtil::csv($model->iso_config_ids, intval(...));
+        $configIds = StringUtil::csv($model->iso_config_ids, intval(...), forceArray: true);
         $configTotal = \count($configIds);
 
         // If the module config has only one config, always override the current cart
