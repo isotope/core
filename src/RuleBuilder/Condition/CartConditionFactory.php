@@ -45,7 +45,7 @@ class CartConditionFactory implements ModelTypeFactoryInterface
                 $model->address_type,
                 $model->countries ? explode(',', $model->countries) : null,
                 $model->countries && $model->subdivisions ? explode(',', $model->subdivisions) : null,
-                !empty($model->postalcodes) ? PostalCodeUtil::parseRange($model->postalcodes) : null,
+                '' !== (string) $model->postalcodes ? PostalCodeUtil::parseRange($model->postalcodes) : null,
                 (string) $model->postalcodes,
             ),
             'cart_total' => new CartTotalCondition(
