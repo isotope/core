@@ -27,13 +27,14 @@ class StoreDateCondition implements RuleConditionInterface
 
     public function isApplicable(StoreContext $context): bool
     {
-        $now = $context->getTimestamp();
+        // Configured dates have whole-second precision, and the stop second is inclusive.
+        $now = $context->getTimestamp()->getTimestamp();
 
-        if (null !== $this->start && $now < $this->start) {
+        if (null !== $this->start && $now < $this->start->getTimestamp()) {
             return false;
         }
 
-        if (null !== $this->stop && $now > $this->stop) {
+        if (null !== $this->stop && $now > $this->stop->getTimestamp()) {
             return false;
         }
 

@@ -31,6 +31,11 @@ class StoreTimeCondition implements RuleConditionInterface
         $start = $now->setTime((int) $this->start->format('H'), (int) $this->start->format('i'), (int) $this->start->format('s'));
         $stop = $now->setTime((int) $this->stop->format('H'), (int) $this->stop->format('i'), (int) $this->stop->format('s'));
 
+        // Configured times have whole-second precision, and the stop second is inclusive.
+        $now = $now->getTimestamp();
+        $start = $start->getTimestamp();
+        $stop = $stop->getTimestamp();
+
         if ($stop < $start) {
             return $now >= $start || $now <= $stop;
         }

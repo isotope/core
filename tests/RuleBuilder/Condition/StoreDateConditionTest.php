@@ -43,6 +43,7 @@ final class StoreDateConditionTest extends TestCase
         yield 'one second before start' => ['2026-01-01T11:59:59+00:00', false];
         yield 'exact start' => ['2026-01-01T12:00:00+00:00', true];
         yield 'exact stop' => ['2026-01-01T13:00:00+00:00', true];
+        yield 'within stop second' => ['2026-01-01T13:00:00.500000+00:00', true];
         yield 'one second after stop' => ['2026-01-01T13:00:01+00:00', false];
     }
 }
