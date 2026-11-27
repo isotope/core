@@ -8,7 +8,7 @@ trait DcaLabelTrait
 {
     private function getDcaLabel(string $name, array $config): string
     {
-        if (!isset($config['label'][0])) {
+        if (!\is_array($config['label'] ?? null) || !isset($config['label'][0])) {
             return $name;
         }
 
