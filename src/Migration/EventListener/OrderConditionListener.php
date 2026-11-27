@@ -13,7 +13,7 @@ class OrderConditionListener
 {
     public function __invoke(ModuleToElementMigrationEvent $event): void
     {
-        if ('checkout' !== $event->data['type'] || empty($event->data['iso_order_conditions'])) {
+        if ('iso_checkout' !== $event->data['type'] || empty($event->data['iso_order_conditions'])) {
             return;
         }
 

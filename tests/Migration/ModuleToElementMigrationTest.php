@@ -6,12 +6,31 @@ namespace Isotope\CoreBundle\Test\Migration;
 
 use Doctrine\DBAL\DriverManager;
 use Isotope\CoreBundle\Migration\Event\ModuleToElementMigrationEvent;
+use Isotope\CoreBundle\Migration\EventListener\OrderConditionListener;
 use Isotope\CoreBundle\Migration\ModuleToElementMigration;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
 final class ModuleToElementMigrationTest extends TestCase
 {
+    public function testCheckoutConditionStepsAreMigrated(): void
+    {
+        $conditions = serialize([['step' => 'ShippingMethod', 'form' => 5, 'position' => 'before']]);
+
+        $event = new ModuleToElementMigrationEvent(
+            ['type' => 'iso_checkout', 'iso_order_conditions' => $conditions],
+            ['type' => 'iso_checkout'],
+            ['iso_order_conditions' => $conditions],
+        );
+
+        (new OrderConditionListener())($event);
+
+        $this->assertSame(
+            serialize([['step' => 'shipping', 'form' => 5, 'position' => 'before']]),
+            $event->jsonData['iso_order_conditions'],
+        );
+    }
+
     public function testListenerJsonReplacesAnExistingJsonColumn(): void
     {
         $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
