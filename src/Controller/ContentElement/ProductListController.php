@@ -12,7 +12,6 @@ use Contao\CoreBundle\Pagination\PaginationConfig;
 use Contao\CoreBundle\Pagination\PaginationFactoryInterface;
 use Contao\CoreBundle\Pagination\PaginationInterface;
 use Contao\CoreBundle\Twig\FragmentTemplate;
-use Isotope\CoreBundle\Attribute\AttributeRegistry;
 use Isotope\CoreBundle\Product\CoreProduct;
 use Isotope\CoreBundle\Product\DataCollector\ProductDto;
 use Isotope\CoreBundle\Product\DataCollector\ProductDtoCollection;
@@ -34,7 +33,6 @@ use Symfony\Component\HttpFoundation\Response;
 class ProductListController extends AbstractContentElementController
 {
     public function __construct(
-        private readonly AttributeRegistry $attributeRegistry,
         private readonly ProductFinderFactory $finderFactory,
         private readonly ProductQueryFactory $productQueryFactory,
         private readonly ProductBuilder $productBuilder,
@@ -92,7 +90,7 @@ class ProductListController extends AbstractContentElementController
             return null;
         }
 
-        $baseFilters = $model->iso_filterQuery ? $this->productQueryFactory->parseFilters($model->iso_filterQuery, $this->attributeRegistry->getNames()) : [];
+        $baseFilters = $model->iso_filterQuery ? $this->productQueryFactory->parseFilters($model->iso_filterQuery) : [];
         $baseSorting = $model->iso_listingSortField ? [new Sorting($model->iso_listingSortField, 'DESC' === $model->iso_listingSortDirection)] : [];
 
         return $this->finderFactory->create($categories, $request->getLocale(), $baseFilters, $baseSorting)

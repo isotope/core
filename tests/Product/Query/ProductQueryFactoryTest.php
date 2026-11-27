@@ -61,6 +61,23 @@ final class ProductQueryFactoryTest extends TestCase
         $this->assertSame('color!red', (string) $filters[1]);
     }
 
+    public function testFiltersUseRegisteredAttributesByDefault(): void
+    {
+        $attributes = $this->createStub(AttributeRegistry::class);
+        $attributes
+            ->method('getNames')
+            ->willReturn(['color'])
+        ;
+
+        $factory = new ProductQueryFactory([':' => EqualFilter::class], $attributes, new RequestStack());
+
+        $this->assertSame('color:red', (string) $factory->parseFilters('color:red')[0]);
+        $this->assertSame('color:red', (string) $factory->parseFilters('color:red', null)[0]);
+
+        $this->expectException(\Isotope\CoreBundle\Product\Exception\InvalidQueryAttributeException::class);
+        $factory->parseFilters('color:red', []);
+    }
+
     public function testCurrentQueryWithoutRequest(): void
     {
         $factory = new ProductQueryFactory([], $this->createStub(AttributeRegistry::class), new RequestStack());

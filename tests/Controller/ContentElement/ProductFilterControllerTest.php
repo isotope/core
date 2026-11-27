@@ -66,7 +66,6 @@ final class ProductFilterControllerTest extends TestCase
         ;
 
         $controller = new ProductFilterController(
-            $this->createStub(AttributeRegistry::class),
             $this->createStub(Formatter::class),
             $this->createStub(ProductFinderFactory::class),
             $this->createStub(ProductQueryFactory::class),
@@ -148,7 +147,7 @@ final class ProductFilterControllerTest extends TestCase
         $factory = new ProductQueryFactory([':' => EqualFilter::class], $attributes, new RequestStack());
 
         $controller = $this->getMockBuilder(ProductFilterController::class)
-            ->setConstructorArgs([$attributes, $this->createStub(Formatter::class), $finder, $factory, $helper, $this->createStub(TranslatorInterface::class)])
+            ->setConstructorArgs([$this->createStub(Formatter::class), $finder, $factory, $helper, $this->createStub(TranslatorInterface::class)])
             ->onlyMethods(['getCategories', 'getProductQuery'])
             ->getMock()
         ;

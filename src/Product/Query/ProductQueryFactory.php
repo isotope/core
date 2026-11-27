@@ -103,7 +103,7 @@ class ProductQueryFactory
     /**
      * @return array<FilterInterface>
      */
-    public function parseFilters(string $value, array $validAttributes): array
+    public function parseFilters(string $value, array|null $validAttributes = null): array
     {
         $filters = [];
 
@@ -114,7 +114,7 @@ class ProductQueryFactory
 
             [, $attribute, $operator, $value] = $match;
 
-            if ($attribute && !\in_array($attribute, $validAttributes, true)) {
+            if ($attribute && !\in_array($attribute, $validAttributes ??= $this->attributeRegistry->getNames(), true)) {
                 throw new InvalidQueryAttributeException($attribute);
             }
 

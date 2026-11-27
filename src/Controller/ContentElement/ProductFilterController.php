@@ -10,7 +10,6 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Exception\BadRequestException;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\Widget;
-use Isotope\CoreBundle\Attribute\AttributeRegistry;
 use Isotope\CoreBundle\Attribute\Filter\FilterOptionsProvider;
 use Isotope\CoreBundle\Product\CoreProduct;
 use Isotope\CoreBundle\Product\Finder\ProductFinder;
@@ -28,7 +27,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class ProductFilterController extends AbstractContentElementController
 {
     public function __construct(
-        private readonly AttributeRegistry $attributeRegistry,
         private readonly Formatter $formatter,
         private readonly ProductFinderFactory $finderFactory,
         private readonly ProductQueryFactory $queryFactory,
@@ -51,7 +49,7 @@ class ProductFilterController extends AbstractContentElementController
         $productQuery = $this->getProductQuery($request);
 
         if ($filterFields = StringUtil::csv($model->iso_filterFields)) {
-            $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery, $this->attributeRegistry->getNames()) : [];
+            $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery) : [];
             $finder = $this->finderFactory->create($this->getCategories($model, $request), $request->getLocale(), $baseFilters);
 
             $template->filterWidgets = $this->getFilterWidgets(

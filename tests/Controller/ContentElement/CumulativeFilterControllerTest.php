@@ -111,7 +111,6 @@ final class CumulativeFilterControllerTest extends TestCase
                 $provider,
                 new ProductFinderFactory($connection, $this->createStub(TokenChecker::class)),
                 $queryFactory,
-                $attributes,
                 new UrlParser($stack),
             ])
             ->onlyMethods(['getCategories', 'getProductQuery'])
@@ -187,7 +186,6 @@ final class CumulativeFilterControllerTest extends TestCase
             $this->createStub(FilterOptionsProvider::class),
             $this->createStub(ProductFinderFactory::class),
             $this->createStub(ProductQueryFactory::class),
-            $this->createStub(AttributeRegistry::class),
             new UrlParser(new RequestStack()),
         );
 

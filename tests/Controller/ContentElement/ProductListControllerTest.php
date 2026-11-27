@@ -12,7 +12,6 @@ use Contao\CoreBundle\Pagination\PaginationInterface;
 use Contao\CoreBundle\Security\Authentication\Token\TokenChecker;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
-use Isotope\CoreBundle\Attribute\AttributeRegistry;
 use Isotope\CoreBundle\Controller\ContentElement\ProductListController;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
 use Isotope\CoreBundle\Product\ProductBuilder;
@@ -127,7 +126,6 @@ final class ProductListControllerTest extends TestCase
     private function createController(PaginationFactoryInterface $factory): ProductListController
     {
         return new ProductListController(
-            $this->createStub(AttributeRegistry::class),
             new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)),
             $this->createStub(ProductQueryFactory::class),
             $this->createStub(ProductBuilder::class),

@@ -10,7 +10,6 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\PageModel;
 use Contao\StringUtil;
-use Isotope\CoreBundle\Attribute\AttributeRegistry;
 use Isotope\CoreBundle\Attribute\Filter\FilterOptionsProvider;
 use Isotope\CoreBundle\Attribute\Option\Option;
 use Isotope\CoreBundle\Product\CoreProduct;
@@ -29,7 +28,6 @@ class CumulativeFilterController extends AbstractContentElementController
         private readonly FilterOptionsProvider $optionsProvider,
         private readonly ProductFinderFactory $finderFactory,
         private readonly ProductQueryFactory $queryFactory,
-        private readonly AttributeRegistry $attributeRegistry,
         private readonly UrlParser $urlParser,
     ) {
     }
@@ -49,7 +47,7 @@ class CumulativeFilterController extends AbstractContentElementController
         $filters = $query->getFilters([$key]);
 
         $configByAttribute = array_column($configuration, null, 'attribute');
-        $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery, $this->attributeRegistry->getNames()) : [];
+        $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery) : [];
         $finder = $this->finderFactory->create($categories, $request->getLocale(), $baseFilters);
         $attributes = $this->optionsProvider->getAttributes(array_keys($configByAttribute), $finder);
         $finder = $finder->withFilters($filters);
