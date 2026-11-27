@@ -24,8 +24,12 @@ final class ProductCollectionInsertTagTest extends TestCase
     public function testSubtotalWithoutCalculatedPriceReturnsZero(): void
     {
         $context = $this->createStoreContext()->setCart(new Cart('cart'));
+
         $storeManager = $this->createStub(StoreManager::class);
-        $storeManager->method('getCurrentContext')->willReturn($context);
+        $storeManager
+            ->method('getCurrentContext')
+            ->willReturn($context)
+        ;
 
         $resolver = new ProductCollectionInsertTag(
             $storeManager,
@@ -36,7 +40,7 @@ final class ProductCollectionInsertTagTest extends TestCase
 
         $result = $resolver(new ResolvedInsertTag('cart', new ResolvedParameters(['subtotal']), []));
 
-        self::assertSame('0', $result->getValue());
+        $this->assertSame('0', $result->getValue());
     }
 
     public function testShippingAddressUsesShippingConfiguration(): void
@@ -44,12 +48,18 @@ final class ProductCollectionInsertTagTest extends TestCase
         $address = $this->createClassWithPropertiesStub(AddressModel::class);
         $cart = (new Cart('cart'))->setShippingAddress($address);
         $context = $this->createStoreContext()->setCart($cart);
+
         $storeManager = $this->createStub(StoreManager::class);
-        $storeManager->method('getCurrentContext')->willReturn($context);
+        $storeManager
+            ->method('getCurrentContext')
+            ->willReturn($context)
+        ;
+
         $formatter = $this->createMock(AddressFormatter::class);
-        $formatter->expects(self::once())
+        $formatter
+            ->expects($this->once())
             ->method('toHtml')
-            ->with(self::identicalTo($address), self::identicalTo($context->getShippingAddressConfig()))
+            ->with($this->identicalTo($address), $this->identicalTo($context->getShippingAddressConfig()))
             ->willReturn('Shipping address')
         ;
 
@@ -62,7 +72,7 @@ final class ProductCollectionInsertTagTest extends TestCase
 
         $result = $resolver(new ResolvedInsertTag('cart', new ResolvedParameters(['shipping_address']), []));
 
-        self::assertSame('Shipping address', $result->getValue());
+        $this->assertSame('Shipping address', $result->getValue());
     }
 
     #[DataProvider('weightParameters')]
@@ -70,9 +80,14 @@ final class ProductCollectionInsertTagTest extends TestCase
     {
         $cart = new Cart('cart');
         $cart->add((new LineItem(LineItem::TYPE_PRODUCT, 'product', 2))->setWeight(new Weight(500, WeightUnit::Gram)));
+
         $context = $this->createStoreContext()->setCart($cart);
+
         $storeManager = $this->createStub(StoreManager::class);
-        $storeManager->method('getCurrentContext')->willReturn($context);
+        $storeManager
+            ->method('getCurrentContext')
+            ->willReturn($context)
+        ;
 
         $resolver = new ProductCollectionInsertTag(
             $storeManager,
@@ -83,7 +98,7 @@ final class ProductCollectionInsertTagTest extends TestCase
 
         $result = $resolver(new ResolvedInsertTag('cart', new ResolvedParameters($parameters), []));
 
-        self::assertSame($expected, $result->getValue());
+        $this->assertSame($expected, $result->getValue());
     }
 
     public static function weightParameters(): iterable

@@ -22,17 +22,24 @@ final class AdvancedFilterPanelListenerTest extends TestCase
     {
         $bag = new AttributeBag();
         $bag->setName('contao_backend');
+
         $session = new Session(new MockArraySessionStorage());
         $session->registerBag($bag);
         $session->start();
+
         $bag->set('filter', ['tl_iso_product' => ['iso_noimages' => '']]);
 
-        $request = Request::create('/', 'POST', [
-            'FORM_SUBMIT' => 'tl_filters',
-            'iso_noimages' => '1',
-            'iso_nocategory' => 'iso_nocategory',
-        ]);
+        $request = Request::create(
+            '/',
+            'POST',
+            [
+                'FORM_SUBMIT' => 'tl_filters',
+                'iso_noimages' => '1',
+                'iso_nocategory' => 'iso_nocategory',
+            ],
+        );
         $request->setSession($session);
+
         $stack = new RequestStack();
         $stack->push($request);
 
@@ -49,7 +56,7 @@ final class AdvancedFilterPanelListenerTest extends TestCase
         try {
             $listener->applyFilters($this->createStub(DataContainer::class));
 
-            self::assertSame(
+            $this->assertSame(
                 [['language=? AND images IS NULL', '']],
                 $GLOBALS['TL_DCA']['tl_iso_product']['list']['sorting']['filter'],
             );

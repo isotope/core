@@ -18,8 +18,12 @@ final class CategoryListenerTest extends TestCase
     public function testCategoryOrderingTriggersVersionWhenChanged(array $pages, bool $expected): void
     {
         $connection = $this->createMock(Connection::class);
-        $connection->method('fetchAllKeyValue')->willReturn([10 => 0, 20 => 1]);
-        $connection->expects(self::exactly($expected ? 3 : 1))
+        $connection
+            ->method('fetchAllKeyValue')
+            ->willReturn([10 => 0, 20 => 1])
+        ;
+        $connection
+            ->expects($this->exactly($expected ? 3 : 1))
             ->method('executeStatement')
             ->willReturn(0)
         ;
@@ -29,6 +33,7 @@ final class CategoryListenerTest extends TestCase
             {
             }
         };
+
         $dc->id = 42;
         $dc->createNewVersion = false;
 
@@ -39,7 +44,7 @@ final class CategoryListenerTest extends TestCase
         );
         $listener->save($pages, $dc);
 
-        self::assertSame($expected, $dc->createNewVersion);
+        $this->assertSame($expected, $dc->createNewVersion);
     }
 
     public static function categoryOrders(): iterable

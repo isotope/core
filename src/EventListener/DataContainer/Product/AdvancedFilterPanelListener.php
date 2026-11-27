@@ -73,7 +73,6 @@ class AdvancedFilterPanelListener
 
         /** @var AttributeBagInterface $sessionBag */
         $sessionBag = $this->requestStack->getSession()->getBag('contao_backend');
-
         $request = $this->requestStack->getCurrentRequest();
 
         if (!$request) {
@@ -81,6 +80,7 @@ class AdvancedFilterPanelListener
         }
 
         $this->storeFilters($request, $sessionBag);
+
         $session = $sessionBag->all();
 
         if (!isset($session['filter']['tl_iso_product'])) {

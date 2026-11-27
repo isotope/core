@@ -94,11 +94,11 @@ final class ProductQueryFactoryTest extends TestCase
     {
         $factory = new ProductQueryFactory([], $this->createStub(AttributeRegistry::class), new RequestStack());
 
-        self::assertNull($factory->createFromRequest(Request::create('/?123=foo')));
+        $this->assertNull($factory->createFromRequest(Request::create('/?123=foo')));
 
         $query = $factory->createFromRequest(Request::create('/?123=foo&_q=boots'));
 
-        self::assertNotNull($query);
-        self::assertSame(['' => 'boots'], $query->getSearches(['']));
+        $this->assertInstanceOf(ProductQuery::class, $query);
+        $this->assertSame(['' => 'boots'], $query->getSearches(['']));
     }
 }
