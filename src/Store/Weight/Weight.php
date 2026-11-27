@@ -47,7 +47,7 @@ final readonly class Weight implements \Stringable
 
         if (
             !\is_array($data)
-            || empty($data['value'])
+            || '' === ($data['value'] ?? '')
             || empty($data['unit'])
             || !($unit = WeightUnit::tryFrom($data['unit']))
         ) {
