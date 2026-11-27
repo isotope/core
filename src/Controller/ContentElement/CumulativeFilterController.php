@@ -66,7 +66,11 @@ class CumulativeFilterController extends AbstractContentElementController
         );
 
         foreach ($attributes as $attributeOptions) {
-            if ($model->iso_filterHideSingle && $attributeOptions->getOptions()->filter(static fn (Option $option) => '' !== $option->getValue())->count() < 2) {
+            $options = $attributeOptions->getOptions()->filter(
+                static fn (Option $option) => !\in_array($option->getValue(), ['', '-'], true),
+            );
+
+            if ($model->iso_filterHideSingle && $options->count() < 2) {
                 continue;
             }
 
@@ -78,12 +82,8 @@ class CumulativeFilterController extends AbstractContentElementController
             $items = [];
             $groupActive = false;
 
-            foreach ($attributeOptions->getOptions() as $option) {
+            foreach ($options as $option) {
                 $value = $option->getValue();
-
-                if ('' === $value || '-' === $value) {
-                    continue;
-                }
 
                 $active = $this->isFilterActive($filters, $attribute, $value);
                 $nextFilters = $this->toggleFilter($filters, $attribute, $value, $queryType, $multiple);
