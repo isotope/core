@@ -15,6 +15,7 @@ use Doctrine\DBAL\DriverManager;
 use Isotope\CoreBundle\Controller\ContentElement\ProductListController;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
 use Isotope\CoreBundle\Product\ProductBuilder;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
 use Isotope\CoreBundle\Product\Query\Sorting;
@@ -83,7 +84,7 @@ final class ProductListControllerTest extends TestCase
         ;
 
         $controller = $this->createController($factory);
-        $finder = (new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)))->create([10, 11], 'fr')->withSorting([new Sorting('name', $desc)]);
+        $finder = (new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)))->create('fr', [new CategoryFilter(null, '10,11')])->withSorting([new Sorting('name', $desc)]);
 
         $model = $this->createStub(ContentModel::class);
         $model
@@ -115,12 +116,34 @@ final class ProductListControllerTest extends TestCase
 
     public function testMatchingVariantReturnsItsParentProduct(): void
     {
-        $finder = (new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)))->create([10, 11], 'fr')
+        $finder = (new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)))->create('fr', [new CategoryFilter(null, '10,11')])
             ->withFilters([new EqualFilter('name', 'Variant B')])
             ->withSorting([new Sorting('name')])
         ;
 
         $this->assertSame([1], array_map(intval(...), $finder->findIds()));
+    }
+
+    public function testFetchingExactVariantIdsDoesNotChangeTheOriginalFinder(): void
+    {
+        $finder = (new ProductFinderFactory($this->connection, $this->createStub(TokenChecker::class)))->create('fr', [new CategoryFilter(null, '10,11')])
+            ->withFilters([new EqualFilter('name', 'Variant A|Variant B')])
+        ;
+
+        $exact = $finder->withVariants();
+        $ids = array_map(intval(...), $exact->findIds());
+        sort($ids);
+
+        $this->assertSame([2, 3], $ids);
+        $this->assertSame(2, $exact->count());
+        $this->assertSame([1], array_map(intval(...), $finder->findIds()));
+        $this->assertSame(1, $finder->count());
+        $this->assertSame([1], array_map(intval(...), $exact->withVariants(false)->findIds()));
+
+        $restricted = $exact->withFilters([new EqualFilter('id', '3|999')]);
+
+        $this->assertSame([3], array_map(intval(...), $restricted->findIds()));
+        $this->assertSame(1, $restricted->count());
     }
 
     private function createController(PaginationFactoryInterface $factory): ProductListController

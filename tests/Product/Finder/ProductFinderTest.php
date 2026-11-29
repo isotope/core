@@ -9,6 +9,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Isotope\CoreBundle\Attribute\AttributeRegistry;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\ProductQuery;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
@@ -27,14 +28,14 @@ final class ProductFinderTest extends TestCase
         $connection->update('tl_iso_product_category', ['sorting' => 64], ['product_id' => 4, 'pid' => 11]);
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $finder = $factory->create([10, 11], 'en');
+        $finder = $factory->create('en', [new CategoryFilter(null, '10,11')]);
 
         try {
             $this->assertSame([4, 1], array_map(intval(...), $finder->findIds()));
-            $this->assertSame([1, 4], array_map(intval(...), $factory->create([10], 'en')->findIds()));
+            $this->assertSame([1, 4], array_map(intval(...), $factory->create('en', [new CategoryFilter(null, '10')])->findIds()));
             $this->assertSame([4, 1], array_map(intval(...), $finder->withSorting([new Sorting('color')])->findIds()), 'Category sorting resolves ties in active sorting.');
             $this->assertSame([1, 4], array_map(intval(...), $finder->withSorting([new Sorting('id')])->findIds()), 'Active sorting takes precedence over category sorting.');
-            $this->assertSame([1, 4], array_map(intval(...), $factory->create([10, 11], 'en', [], [new Sorting('id')])->findIds()), 'Base sorting takes precedence over category sorting.');
+            $this->assertSame([1, 4], array_map(intval(...), $factory->create('en', [new CategoryFilter(null, '10,11')], [new Sorting('id')])->findIds()), 'Base sorting takes precedence over category sorting.');
         } finally {
             $connection->close();
         }
@@ -61,15 +62,15 @@ final class ProductFinderTest extends TestCase
         $this->assertSame((string) $query, (string) $restored);
 
         $finderFactory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $finder = $finderFactory->create([10, 11], 'en');
+        $finder = $finderFactory->create('en', [new CategoryFilter(null, '10,11')]);
 
         // Matching variants and assignments to multiple categories count their parent only once.
         $this->assertSame(2, $finder->count());
         $this->assertInstanceOf(ProductQuery::class, $restored);
         $this->assertSame(2, $finder->withFilters($restored->getFilters(['shop']))->count());
         $this->assertSame(1, $finder->withFilters([new EqualFilter('color', 'blue')])->count());
-        $this->assertSame(0, $finderFactory->create([], 'en')->count());
-        $this->assertSame(1, $finderFactory->create([20], 'en')->count());
+        $this->assertSame(0, $finderFactory->create('en', [new CategoryFilter(null, '')])->count());
+        $this->assertSame(1, $finderFactory->create('en', [new CategoryFilter(null, '20')])->count());
         $this->assertSame(2, $finder->count(), 'Counting must not mutate the original selection.');
 
         $connection->close();
@@ -80,8 +81,8 @@ final class ProductFinderTest extends TestCase
         $connection = $this->createConnection();
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $unrestricted = $factory->create([10, 11], 'en');
-        $base = $factory->create([10, 11], 'en', [new EqualFilter('id', '1|2|3')]);
+        $unrestricted = $factory->create('en', [new CategoryFilter(null, '10,11')]);
+        $base = $factory->create('en', [new CategoryFilter(null, '10,11'), new EqualFilter('id', '1|2|3')]);
 
         try {
             $red = $base->withFilters([new EqualFilter('color', 'red')]);
@@ -103,7 +104,7 @@ final class ProductFinderTest extends TestCase
         $connection = $this->createConnection();
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $ascending = $factory->create([10, 11], 'en')->withSorting([new Sorting('id')]);
+        $ascending = $factory->create('en', [new CategoryFilter(null, '10,11')])->withSorting([new Sorting('id')]);
         $descending = $ascending->withSorting([new Sorting('id', true)]);
 
         try {
@@ -125,7 +126,7 @@ final class ProductFinderTest extends TestCase
         $connection = $this->createConnection();
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $base = $factory->create([10, 11], 'en', [], [new Sorting('id', true)]);
+        $base = $factory->create('en', [new CategoryFilter(null, '10,11')], [new Sorting('id', true)]);
 
         try {
             $this->assertSame([4, 1], array_map(intval(...), $base->findIds()));
@@ -152,7 +153,7 @@ final class ProductFinderTest extends TestCase
         $connection->insert('tl_iso_product', ['id' => 10, 'pid' => 1, 'language' => 'de', 'color' => 'rotes hemd']);
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $base = $factory->create([10, 11], 'de');
+        $base = $factory->create('de', [new CategoryFilter(null, '10,11')]);
 
         try {
             $translated = $base->withSearch(['color'], ['rotes hemd', 'hemd']);
@@ -160,7 +161,7 @@ final class ProductFinderTest extends TestCase
             $this->assertSame(1, $translated->count());
             $this->assertSame([4], array_map(intval(...), $base->withSearch(['color', 'name'], ['red hoodie'])->findIds()));
             $this->assertSame(0, $base->withSearch(['color'], ['rotes hoodie'])->count());
-            $this->assertSame(0, $factory->create([10, 11], 'en')->withSearch(['color'], ['rotes'])->count());
+            $this->assertSame(0, $factory->create('en', [new CategoryFilter(null, '10,11')])->withSearch(['color'], ['rotes'])->count());
             $this->assertSame(2, $translated->withSearch([], ['rotes'])->count());
             $this->assertSame(2, $translated->withSearch(['color'], [])->count());
             $this->assertSame(2, $base->count(), 'Search configuration must not modify the original finder.');
@@ -175,7 +176,7 @@ final class ProductFinderTest extends TestCase
         $connection->update('tl_iso_product', ['color' => '0'], ['id' => 4]);
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $base = $factory->create([10, 11], 'en');
+        $base = $factory->create('en', [new CategoryFilter(null, '10,11')]);
 
         try {
             $this->assertSame([4], array_map(intval(...), $base->withSearch(['color'], [' 0  0 '])->findIds()));
@@ -191,7 +192,7 @@ final class ProductFinderTest extends TestCase
         $connection = $this->createConnection();
 
         $factory = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $finder = $factory->create([10, 11], 'en');
+        $finder = $factory->create('en', [new CategoryFilter(null, '10,11')]);
 
         try {
             foreach ([['100%', '1000'], ['A_B', 'AXB'], ['save!', 'save'], ['50!%', '50!anything']] as [$keyword, $other]) {
@@ -219,8 +220,8 @@ final class ProductFinderTest extends TestCase
         $factory = new ProductFinderFactory($connection, $tokenChecker);
 
         try {
-            $this->assertSame(5, $factory->create([10, 11], 'en')->count());
-            $this->assertSame(0, $factory->create([], 'en')->count());
+            $this->assertSame(5, $factory->create('en', [new CategoryFilter(null, '10,11')])->count());
+            $this->assertSame(0, $factory->create('en', [new CategoryFilter(null, '')])->count());
         } finally {
             $connection->close();
         }

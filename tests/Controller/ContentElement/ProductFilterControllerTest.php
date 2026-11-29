@@ -17,6 +17,7 @@ use Isotope\CoreBundle\Attribute\Option\OptionCollection;
 use Isotope\CoreBundle\Controller\ContentElement\ProductFilterController;
 use Isotope\CoreBundle\Product\Finder\ProductFinder;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
 use Isotope\CoreBundle\Test\TestCase;
@@ -98,9 +99,11 @@ final class ProductFilterControllerTest extends TestCase
     {
         $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         $connection->executeStatement('CREATE TABLE tl_iso_product (id INTEGER, color TEXT)');
-        $connection->executeStatement('CREATE TABLE tl_iso_product_category (product_id INTEGER, sorting INTEGER)');
+        $connection->executeStatement('CREATE TABLE tl_iso_product_category (pid INTEGER, product_id INTEGER, sorting INTEGER)');
         $connection->insert('tl_iso_product', ['id' => 1, 'color' => 'red']);
         $connection->insert('tl_iso_product', ['id' => 2, 'color' => 'blue']);
+
+        $connection->insert('tl_iso_product_category', ['pid' => 10, 'product_id' => 2, 'sorting' => 1]);
 
         $baseQuery = $connection->createQueryBuilder()
             ->select('tl_iso_product.id')
@@ -113,9 +116,9 @@ final class ProductFilterControllerTest extends TestCase
         $finder
             ->expects($this->once())
             ->method('create')
-            ->with([10], 'de', [new EqualFilter('color', 'blue')])
+            ->with('de', [new CategoryFilter(null, '10'), new EqualFilter('color', 'blue')])
             ->willReturnCallback(
-                static function (array $categories, string $locale, array $filters) use ($connection, $baseQuery): ProductFinder {
+                static function (string $locale, array $filters) use ($connection, $baseQuery): ProductFinder {
                     foreach ($filters as $filter) {
                         $filter->apply($baseQuery);
                     }

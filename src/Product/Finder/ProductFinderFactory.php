@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Isotope\CoreBundle\Product\Finder;
 
 use Contao\CoreBundle\Security\Authentication\Token\TokenChecker;
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Isotope\CoreBundle\Product\Query\Filter\FilterInterface;
 use Isotope\CoreBundle\Product\Query\Sorting;
@@ -19,11 +18,10 @@ class ProductFinderFactory
     }
 
     /**
-     * @param list<int>              $categories
      * @param array<FilterInterface> $baseFilters
      * @param array<Sorting>         $baseSortings
      */
-    public function create(array $categories, string $locale, array $baseFilters = [], array $baseSortings = []): ProductFinder
+    public function create(string $locale, array $baseFilters = [], array $baseSortings = []): ProductFinder
     {
         $qb = $this->connection->createQueryBuilder();
         $localeParameter = $qb->createNamedParameter($locale);
@@ -31,8 +29,7 @@ class ProductFinderFactory
         $qb
             ->select('IFNULL(parent.id, tl_iso_product.id)')
             ->from('tl_iso_product')
-            ->where($qb->expr()->in('c.pid', $qb->createNamedParameter($categories, ArrayParameterType::INTEGER)))
-            ->andWhere("tl_iso_product.language=''")
+            ->where("tl_iso_product.language=''")
             ->leftJoin('tl_iso_product', 'tl_iso_product', 'translation', "tl_iso_product.id=translation.pid AND translation.language=$localeParameter")
             ->leftJoin('tl_iso_product', 'tl_iso_product', 'parent', 'tl_iso_product.pid=parent.id')
             ->leftJoin('parent', 'tl_iso_product', 'parent_translation', "parent.id=parent_translation.pid AND parent_translation.language=$localeParameter")

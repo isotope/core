@@ -19,6 +19,7 @@ use Isotope\CoreBundle\Product\Finder\ProductFinder;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
 use Isotope\CoreBundle\Product\ProductBuilder;
 use Isotope\CoreBundle\Product\ProductCollection;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\ProductQuery;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
 use Isotope\CoreBundle\Product\Query\Sorting;
@@ -93,7 +94,7 @@ class ProductListController extends AbstractContentElementController
         $baseFilters = $model->iso_filterQuery ? $this->productQueryFactory->parseFilters($model->iso_filterQuery) : [];
         $baseSorting = $model->iso_listingSortField ? [new Sorting($model->iso_listingSortField, 'DESC' === $model->iso_listingSortDirection)] : [];
 
-        return $this->finderFactory->create($categories, $request->getLocale(), $baseFilters, $baseSorting)
+        return $this->finderFactory->create($request->getLocale(), [new CategoryFilter(null, implode(',', $categories)), ...$baseFilters], $baseSorting)
             ->withFilters($productQuery?->getFilters($queryKeys) ?? [])
             ->withSorting($productQuery?->getSortings($queryKeys) ?? [])
             ->withSearch(StringUtil::csv($model->iso_searchFields) ?? [], $productQuery?->getSearches($queryKeys) ?? [])

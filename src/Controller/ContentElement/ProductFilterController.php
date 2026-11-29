@@ -14,6 +14,7 @@ use Isotope\CoreBundle\Attribute\Filter\FilterOptionsProvider;
 use Isotope\CoreBundle\Product\CoreProduct;
 use Isotope\CoreBundle\Product\Finder\ProductFinder;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\ProductQuery;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
@@ -50,7 +51,7 @@ class ProductFilterController extends AbstractContentElementController
 
         if ($filterFields = StringUtil::csv($model->iso_filterFields)) {
             $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery) : [];
-            $finder = $this->finderFactory->create($this->getCategories($model, $request), $request->getLocale(), $baseFilters);
+            $finder = $this->finderFactory->create($request->getLocale(), [new CategoryFilter(null, implode(',', $this->getCategories($model, $request))), ...$baseFilters]);
 
             $template->filterWidgets = $this->getFilterWidgets(
                 $filterFields,

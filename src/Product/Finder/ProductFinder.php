@@ -15,6 +15,8 @@ class ProductFinder
 {
     private readonly QueryBuilder $baseQuery;
 
+    private bool $withVariants = false;
+
     /**
      * @var array<FilterInterface>
      */
@@ -46,6 +48,14 @@ class ProductFinder
         private readonly array $baseSortings = [],
     ) {
         $this->baseQuery = clone $baseQuery;
+    }
+
+    public function withVariants(bool $withVariants = true): self
+    {
+        $finder = clone $this;
+        $finder->withVariants = $withVariants;
+
+        return $finder;
     }
 
     /**
@@ -91,6 +101,10 @@ class ProductFinder
     {
         $qb = clone $this->baseQuery;
 
+        if ($this->withVariants) {
+            $qb->select($this->getIdExpression())->groupBy($this->getIdExpression());
+        }
+
         foreach ([...$this->filters, ...$this->baseFilters] as $filter) {
             $filter->apply($qb);
         }
@@ -126,7 +140,7 @@ class ProductFinder
     public function count(): int
     {
         return (int) $this->getQueryBuilder()
-            ->select('COUNT(DISTINCT IFNULL(parent.id, tl_iso_product.id))')
+            ->select('COUNT(DISTINCT '.$this->getIdExpression().')')
             ->resetGroupBy()
             ->resetOrderBy()
             ->setFirstResult(0)
@@ -145,5 +159,10 @@ class ProductFinder
             ->setMaxResults($limit)
             ->fetchFirstColumn()
         ;
+    }
+
+    private function getIdExpression(): string
+    {
+        return $this->withVariants ? 'tl_iso_product.id' : 'IFNULL(parent.id, tl_iso_product.id)';
     }
 }

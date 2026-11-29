@@ -14,6 +14,7 @@ use Isotope\CoreBundle\Attribute\Filter\FilterOptionsProvider;
 use Isotope\CoreBundle\Attribute\Option\Option;
 use Isotope\CoreBundle\Product\CoreProduct;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\Filter\FilterInterface;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
@@ -48,7 +49,7 @@ class CumulativeFilterController extends AbstractContentElementController
 
         $configByAttribute = array_column($configuration, null, 'attribute');
         $baseFilters = $model->iso_filterQuery ? $this->queryFactory->parseFilters($model->iso_filterQuery) : [];
-        $finder = $this->finderFactory->create($categories, $request->getLocale(), $baseFilters);
+        $finder = $this->finderFactory->create($request->getLocale(), [new CategoryFilter(null, implode(',', $categories)), ...$baseFilters]);
         $attributes = $this->optionsProvider->getAttributes(array_keys($configByAttribute), $finder);
         $finder = $finder->withFilters($filters);
 

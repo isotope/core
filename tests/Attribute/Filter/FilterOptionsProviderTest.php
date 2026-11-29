@@ -17,6 +17,7 @@ use Isotope\CoreBundle\Attribute\Option\OptionCollection;
 use Isotope\CoreBundle\Attribute\Option\OptionsSource;
 use Isotope\CoreBundle\Attribute\OptionsAttributeInterface;
 use Isotope\CoreBundle\Product\Finder\ProductFinderFactory;
+use Isotope\CoreBundle\Product\Query\Filter\CategoryFilter;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Test\TestCase;
 use Symfony\Component\Config\FileLocatorInterface;
@@ -73,7 +74,7 @@ final class FilterOptionsProviderTest extends TestCase
         $connection->insert('tl_iso_product', ['id' => 10, 'pid' => 1, 'language' => 'de', 'published' => 1, 'start' => '', 'stop' => '', 'color' => 'translation']);
 
         $finder = new ProductFinderFactory($connection, $this->createStub(TokenChecker::class));
-        $selection = $finder->create([10, 11], 'de');
+        $selection = $finder->create('de', [new CategoryFilter(null, '10,11')]);
         $baseQuery = $selection->getQueryBuilder();
 
         $provider = new FilterOptionsProvider(
@@ -142,7 +143,7 @@ final class FilterOptionsProviderTest extends TestCase
             $this->assertArrayNotHasKey('disabled', $options);
             $this->assertSame($sql, $selection->getQueryBuilder()->getSQL());
             $this->assertSame($parameters, $selection->getQueryBuilder()->getParameters());
-            $this->assertSame([], $provider->getAttributes(['color'], $finder->create([], 'en')));
+            $this->assertSame([], $provider->getAttributes(['color'], $finder->create('en', [new CategoryFilter(null, '')])));
 
             $filtered = $selection->withFilters([new EqualFilter('id', '2')]);
 

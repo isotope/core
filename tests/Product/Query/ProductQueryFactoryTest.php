@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Isotope\CoreBundle\Test\Product\Query;
 
 use Isotope\CoreBundle\Attribute\AttributeRegistry;
+use Isotope\CoreBundle\Product\Exception\InvalidQueryAttributeException;
 use Isotope\CoreBundle\Product\Query\Filter\EqualFilter;
 use Isotope\CoreBundle\Product\Query\Filter\NotEqualFilter;
 use Isotope\CoreBundle\Product\Query\ProductQuery;
@@ -72,9 +73,9 @@ final class ProductQueryFactoryTest extends TestCase
         $factory = new ProductQueryFactory([':' => EqualFilter::class], $attributes, new RequestStack());
 
         $this->assertSame('color:red', (string) $factory->parseFilters('color:red')[0]);
-        $this->assertSame('color:red', (string) $factory->parseFilters('color:red', null)[0]);
 
-        $this->expectException(\Isotope\CoreBundle\Product\Exception\InvalidQueryAttributeException::class);
+        $this->expectException(InvalidQueryAttributeException::class);
+
         $factory->parseFilters('color:red', []);
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Isotope\CoreBundle\Product\Query\Filter;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Isotope\CoreBundle\DependencyInjection\Attribute\AsProductFilter;
 
@@ -16,7 +17,7 @@ class CategoryFilter implements FilterInterface
         protected readonly string|null $attributeName,
         string $value,
     ) {
-        $this->values = array_map(intval(...), explode(',', $value));
+        $this->values = '' === $value ? [] : array_map(intval(...), explode(',', $value));
     }
 
     public function __toString(): string
@@ -31,7 +32,7 @@ class CategoryFilter implements FilterInterface
 
     public function apply(QueryBuilder $qb): void
     {
-        $qb->andWhere($qb->expr()->in('c.pid', $this->values));
+        $qb->andWhere($qb->expr()->in('c.pid', $qb->createNamedParameter($this->values, ArrayParameterType::INTEGER)));
     }
 
     public function matches(array $productValue): bool
