@@ -10,6 +10,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Isotope\CoreBundle\EventDispatcher\TransactionEventDispatcher;
+use Isotope\CoreBundle\Exception\RuntimeException;
 use Isotope\CoreBundle\Model\ProductCollectionItemModel;
 use Isotope\CoreBundle\Model\ProductCollectionModel;
 use Isotope\CoreBundle\ProductCollection\Event\DeleteCollectionTransactionEvent;
@@ -79,9 +80,15 @@ class ProductCollectionStorage
 
     public function save(AbstractProductCollection $collection, StoreContext $context): void
     {
-        $model = $this->framework->getAdapter(ProductCollectionModel::class)->findByIdentifier($collection->getIdentifier(), $collection->getType(), $context->getStoreId());
+        $id = $collection->getId();
 
-        if (!$model) {
+        if ($id) {
+            $model = $this->framework->getAdapter(ProductCollectionModel::class)->findById($id);
+
+            if (!$model || $model->type !== $collection->getType() || (int) $model->store_id !== $context->getStoreId()) {
+                throw new RuntimeException(\sprintf('Cannot save collection %d of type "%s" in store %d.', $id, $collection->getType(), $context->getStoreId()));
+            }
+        } else {
             $model = $this->framework->createInstance(ProductCollectionModel::class);
             $model->uniqid = $collection->getIdentifier();
             $model->type = $collection->getType();

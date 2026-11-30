@@ -8,6 +8,7 @@ use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
 use Isotope\CoreBundle\EventDispatcher\TransactionEventDispatcher;
+use Isotope\CoreBundle\Exception\RuntimeException;
 use Isotope\CoreBundle\Model\ProductCollectionItemModel;
 use Isotope\CoreBundle\Model\ProductCollectionModel;
 use Isotope\CoreBundle\ProductCollection\Cart\Cart;
@@ -24,10 +25,10 @@ final class ProductCollectionStorageTest extends TestCase
     #[DataProvider('levelProvider')]
     public function testLineItemLevelIsSaved(int $level): void
     {
-        $cart = new Cart('cart');
+        $cart = (new Cart('cart'))->setId(42);
         $cart->add((new LineItem(LineItem::TYPE_PRODUCT, 'tl_iso_product.1'))->setLevel($level));
 
-        $collectionModel = $this->createClassWithPropertiesStub(ProductCollectionModel::class, ['id' => 42]);
+        $collectionModel = $this->createClassWithPropertiesStub(ProductCollectionModel::class, ['id' => 42, 'type' => Cart::getType(), 'store_id' => 0]);
 
         $itemModel = $this->createClassWithPropertiesMock(ProductCollectionItemModel::class, ['id' => 99, 'level' => 7]);
         $itemModel
@@ -42,9 +43,9 @@ final class ProductCollectionStorageTest extends TestCase
             )
         ;
 
-        $collectionAdapter = $this->createAdapterStub(['findByIdentifier']);
+        $collectionAdapter = $this->createAdapterStub(['findById']);
         $collectionAdapter
-            ->method('findByIdentifier')
+            ->method('findById')
             ->willReturn($collectionModel)
         ;
 
@@ -82,12 +83,19 @@ final class ProductCollectionStorageTest extends TestCase
             $item->setId(99);
         }
 
-        $collectionModel = $this->createClassWithPropertiesMock(ProductCollectionModel::class, ['id' => $new ? null : 42]);
+        $collectionModel = $this->createClassWithPropertiesMock(ProductCollectionModel::class, [
+            'id' => $new ? null : 42,
+            'type' => Cart::getType(),
+            'store_id' => 0,
+            'uniqid' => $new ? null : 'stored_identifier',
+        ]);
         $collectionModel
             ->expects($this->once())
             ->method('save')
             ->willReturnCallback(
-                static function () use ($collectionModel): ProductCollectionModel {
+                function () use ($collectionModel, $new): ProductCollectionModel {
+                    $this->assertSame($new ? 'cart' : 'stored_identifier', $collectionModel->uniqid);
+
                     $collectionModel->id = 42;
 
                     return $collectionModel;
@@ -108,10 +116,12 @@ final class ProductCollectionStorageTest extends TestCase
             )
         ;
 
-        $collectionAdapter = $this->createAdapterStub(['findByIdentifier']);
+        $collectionAdapter = $this->createAdapterMock(['findById']);
         $collectionAdapter
-            ->method('findByIdentifier')
-            ->willReturn($new ? null : $collectionModel)
+            ->expects($new ? $this->never() : $this->once())
+            ->method('findById')
+            ->with(42)
+            ->willReturn($collectionModel)
         ;
 
         $collectionItemAdapter = $this->createAdapterStub(['findOneByCollection']);
@@ -163,6 +173,24 @@ final class ProductCollectionStorageTest extends TestCase
 
         $this->assertSame(42, $cart->getId());
         $this->assertSame(99, $item->getId());
+    }
+
+    public function testMissingCollectionIsNotRecreated(): void
+    {
+        $cart = (new Cart('cart'))->setId(42);
+
+        $adapter = $this->createAdapterStub(['findById']);
+        $adapter
+            ->method('findById')
+            ->willReturn(null)
+        ;
+
+        $framework = $this->createContaoFrameworkStub([ProductCollectionModel::class => $adapter]);
+        $storage = new ProductCollectionStorage($this->createStub(Connection::class), new TransactionEventDispatcher(new EventDispatcher()), $framework);
+
+        $this->expectException(RuntimeException::class);
+
+        $storage->save($cart, $this->createStoreContext());
     }
 
     public static function saveProvider(): iterable
