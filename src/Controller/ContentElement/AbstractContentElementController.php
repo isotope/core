@@ -21,6 +21,7 @@ use Isotope\CoreBundle\ProductCollection\ProductCollectionRenderer;
 use Isotope\CoreBundle\Store\Context\StoreContext;
 use Isotope\CoreBundle\Store\StoreManager;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -59,6 +60,7 @@ abstract class AbstractContentElementController extends CoreContentElementContro
         $services[ProductCollectionRenderer::class] = ProductCollectionRenderer::class;
         $services[CategoryFinder::class] = CategoryFinder::class;
         $services[Connection::class] = Connection::class;
+        $services[RequestStack::class] = RequestStack::class;
 
         return $services;
     }
@@ -127,27 +129,29 @@ abstract class AbstractContentElementController extends CoreContentElementContro
      */
     protected function getCategories(ContentModel $model, Request $request): array
     {
-        $pageModel = null;
         $product = $request->attributes->get('_content');
 
         if ($model->defineRoot && $model->rootPage > 0) {
-            $pageModel = PageModel::findWithDetails($model->rootPage);
+            $pageModel = $this->getContaoAdapter(PageModel::class)->findWithDetails($model->rootPage);
+        } else {
+            $pageModel = $this->getPageModel();
         }
 
-        // TODO: this won't work for nested elements
-        if (
-            null === $pageModel
-            && $this->isBackendScope($request)
-            && 'article' === $request->query->get('do')
-            && 'tl_content' === $request->query->get('table')
-        ) {
-            /** @var Connection $connection */
-            $connection = $this->container->get(Connection::class);
-            $pageId = $connection->fetchOne('SELECT pid FROM tl_article WHERE id=?', [$request->query->getInt('id')]);
+        if (null === $pageModel && $this->isBackendScope($request)) {
+            // Inline previews get their article context from the main backend request.
+            $query = $this->container->get(RequestStack::class)->getMainRequest()?->query;
 
-            $pageModel = PageModel::findWithDetails($pageId);
+            if ('article' === $query?->get('do') && 'tl_content' === $query->get('table')) {
+                /** @var Connection $connection */
+                $connection = $this->container->get(Connection::class);
+                $pageId = $connection->fetchOne('SELECT pid FROM tl_article WHERE id=?', [$query->getInt('id')]);
 
-            if (!$pageModel) {
+                if (false !== $pageId) {
+                    $pageModel = $this->getContaoAdapter(PageModel::class)->findWithDetails($pageId);
+                }
+            }
+
+            if (null === $pageModel) {
                 return [];
             }
         }
@@ -157,7 +161,7 @@ abstract class AbstractContentElementController extends CoreContentElementContro
 
         return $categoryFinder->getIds(
             CategoryScope::tryFrom($model->iso_category_scope) ?? $model->iso_category_scope,
-            $pageModel ?: $this->getPageModel(),
+            $pageModel,
             $product instanceof CoreProduct ? $product : null,
         );
     }
