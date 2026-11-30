@@ -41,9 +41,13 @@ final class OptionFactoryTest extends TestCase
 
         $connection = $this->createMock(Connection::class);
         $connection
+            ->method('quoteSingleIdentifier')
+            ->willReturnCallback(static fn (string $identifier): string => '"'.$identifier.'"')
+        ;
+        $connection
             ->expects($this->once())
             ->method('iterateAssociative')
-            ->with("SELECT id AS value, $expectedField AS label FROM tl_options ORDER BY label")
+            ->with(\sprintf('SELECT id AS value, "%s" AS label FROM "tl_options" ORDER BY label', $expectedField))
             ->willReturn(new \ArrayIterator([['value' => 42, 'label' => 'Option label']]))
         ;
 
@@ -75,10 +79,12 @@ final class OptionFactoryTest extends TestCase
         yield 'underscore regional locale' => ["de=tl_options.german_label\nen-GB=tl_options.british_label", 'british_label', 'en_GB'];
         yield 'hyphenated regional locale' => ["de=tl_options.german_label\nen-GB=tl_options.british_label", 'british_label', 'en-GB'];
         yield 'different region uses default' => ["tl_options.default_label\nen-GB=tl_options.british_label", 'default_label', 'en_US'];
+        yield 'reserved column name' => ['tl_options.order', 'order'];
+        yield 'stored expression is quoted as a column name' => ['tl_options.UPPER(label)', 'UPPER(label)'];
     }
 
-    #[DataProvider('emptyForeignKeyProvider')]
-    public function testForeignKeyWithoutActiveLinesReturnsNoOptions(string $foreignKey): void
+    #[DataProvider('unusableForeignKeyProvider')]
+    public function testUnusableForeignKeyReturnsNoOptions(string $foreignKey): void
     {
         $attribute = $this->createStub(OptionsAttributeInterface::class);
         $attribute
@@ -219,11 +225,12 @@ final class OptionFactoryTest extends TestCase
         $this->assertEqualsWithDelta(115.0, $event->getPrice()->getListPrice(), PHP_FLOAT_EPSILON);
     }
 
-    public static function emptyForeignKeyProvider(): iterable
+    public static function unusableForeignKeyProvider(): iterable
     {
         yield 'empty' => [''];
         yield 'whitespace only' => [" \n\t\r\n"];
         yield 'commented out source' => ['# en=tl_table.label'];
         yield 'comments and blank lines' => ["# en=tl_table.label\n\n # de=tl_table.label_de\n"];
+        yield 'missing field' => ['tl_table'];
     }
 }

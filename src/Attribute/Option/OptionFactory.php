@@ -170,6 +170,9 @@ class OptionFactory
             return new OptionCollection();
         }
 
+        $table = $this->connection->quoteSingleIdentifier($table);
+        $field = $this->connection->quoteSingleIdentifier($field);
+
         $results = $this->connection->iterateAssociative(
             "SELECT id AS value, $field AS label FROM $table ORDER BY label",
         );
@@ -182,7 +185,7 @@ class OptionFactory
     }
 
     /**
-     * @return array{0: string|null, 1: string|null}
+     * @return array{string, string}
      */
     private function parseForeignKey(string $config, string $locale): array
     {
@@ -207,7 +210,8 @@ class OptionFactory
                 $foreignKey = $matches[3];
 
                 if ($matches[1] === $locale) {
-                    return explode('.', $foreignKey, 2);
+                    $fallback = $foreignKey;
+                    break;
                 }
 
                 $languageFallback ??= $foreignKey;
@@ -219,7 +223,7 @@ class OptionFactory
 
         $fallback ??= $languageFallback;
 
-        if (null === $fallback) {
+        if (null === $fallback || !str_contains($fallback, '.')) {
             throw new UnderflowException('foreignKey contains no table and field');
         }
 
