@@ -100,6 +100,11 @@ class AttributeRegistry implements ResetInterface
             $attribute = $this->create($name, $field['attributes'] ?? [], $field);
 
             if (null !== $attribute) {
+                // Preserve the type before the attribute changes the backend widget.
+                if (isset($field['inputType'])) {
+                    $dca['fields'][$name]['attributes']['type'] ??= $field['inputType'];
+                }
+
                 $this->applyContainer($attribute);
 
                 $attribute->updateDcaField($dca['fields'][$name], $dca['config']['sql']['keys']);
