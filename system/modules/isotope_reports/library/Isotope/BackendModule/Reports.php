@@ -162,9 +162,9 @@ class Reports extends BackendOverview
                             FROM tl_iso_product_collection_surcharge
                             WHERE type = 'rule') AS discounts ON o.id=discounts.pid
                        WHERE o.type='order' AND os.paid = 1 AND o.locked>=?
-                       GROUP BY o.config_id
                 ".Report::getProductProcedure('i', 'product_id')."
                 ".Report::getConfigProcedure('o', 'config_id')."
+                       GROUP BY o.config_id
             ) AS sub ON sub.config_id=c.id
         ")->execute($locked);
 
