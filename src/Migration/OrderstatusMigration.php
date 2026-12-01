@@ -136,7 +136,7 @@ class OrderstatusMigration extends AbstractMigration
                     }
                 }
 
-                $this->connection->executeStatement("UPDATE tl_iso_paymnent SET processing_status='processing', paid_status='paid', failed_status='failed'");
+                $this->connection->executeStatement("UPDATE tl_iso_payment SET processing_status='processing', paid_status='paid', failed_status='failed'");
             }
         }
     }
