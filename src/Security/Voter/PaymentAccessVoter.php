@@ -50,9 +50,12 @@ class PaymentAccessVoter extends AbstractDataContainerVoter implements ResetInte
             intval(...),
             $this->connection->fetchFirstColumn(
                 <<<'SQL'
-                    SELECT payment_id FROM tl_iso_product_collection WHERE type='order'
+                    SELECT payment_id FROM tl_iso_product_collection WHERE type='order' AND locked IS NOT NULL
                     UNION
-                    SELECT payment_id FROM tl_iso_order_transaction
+                    SELECT t.payment_id
+                    FROM tl_iso_order_transaction t
+                    INNER JOIN tl_iso_product_collection o ON o.id=t.pid
+                    WHERE o.type='order' AND o.locked IS NOT NULL
                     SQL,
             ),
         );

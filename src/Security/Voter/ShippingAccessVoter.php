@@ -50,7 +50,7 @@ class ShippingAccessVoter extends AbstractDataContainerVoter implements ResetInt
         if (null === $this->used) {
             $used = array_map(
                 intval(...),
-                $this->connection->fetchFirstColumn("SELECT DISTINCT shipping_id FROM tl_iso_product_collection WHERE type='order'"),
+                $this->connection->fetchFirstColumn("SELECT DISTINCT shipping_id FROM tl_iso_product_collection WHERE type='order' AND locked IS NOT NULL"),
             );
 
             foreach ($this->connection->fetchFirstColumn("SELECT DISTINCT group_methods FROM tl_iso_shipping WHERE type='group'") as $groupMethods) {
