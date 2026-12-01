@@ -2,7 +2,7 @@
     "name": "isotope/isotope-core",
     "description": "Isotope is the premier open source eCommerce solution for Contao Open Source CMS",
     "homepage": "https://isotopeecommerce.org",
-    "keywords": ["contao", "isotope"],
+    "keywords": ["contao", "isotope", "ecommerce", "shop", "webshop"],
     "type": "contao-bundle",
     "license": "LGPL-3.0-or-later",
     "authors": [
