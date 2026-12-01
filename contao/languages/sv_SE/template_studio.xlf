@@ -17,6 +17,13 @@
         <source>Create a new variant template for product collections.</source>
         <target>Skapa en ny variantmall för produktkollektioner.</target>
       </trans-unit>
+      <trans-unit id="template_studio.operation.create_document_variant.0">
+        <source>Create variant</source>
+        <target>Skapa variant</target>
+      </trans-unit>
+      <trans-unit id="template_studio.operation.create_document_variant.1">
+        <source>Create a new variant template for documents.</source>
+      </trans-unit>
       <trans-unit id="template_studio.operation.rename_product_variant.0">
         <source>Rename variant</source>
         <target>Byt namn på variant</target>
@@ -30,6 +37,14 @@
         <target>Byt namn på variant</target>
       </trans-unit>
       <trans-unit id="template_studio.operation.rename_product_collection_variant.1">
+        <source>Rename the %s variant template</source>
+        <target>Byt namn på %s variantmallen</target>
+      </trans-unit>
+      <trans-unit id="template_studio.operation.rename_document_variant.0">
+        <source>Rename variant</source>
+        <target>Byt namn på variant</target>
+      </trans-unit>
+      <trans-unit id="template_studio.operation.rename_document_variant.1">
         <source>Rename the %s variant template</source>
         <target>Byt namn på %s variantmallen</target>
       </trans-unit>

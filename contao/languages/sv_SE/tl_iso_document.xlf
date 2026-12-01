@@ -35,9 +35,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.1">
         <source>You can use simple tokens (&quot;collection_*&quot; whereas * equals the database column of the collection) to render your file title (e.g. &quot;Invoice ##collection_document_number##&quot;).</source>
+        <target>Du kan använda enkla platshållare (”collection_*”, whereas * motsvarar databaskolumnen för samlingen) för att visa filens titel (t.ex. ”Faktura ##collection_document_number##”).</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.0">
         <source>File name</source>
+        <target>Filnamn</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.1">
         <source>You can use simple tokens (&quot;collection_*&quot; whereas * equals the database column of the collection) to render your file title (e.g. &quot;invoice_##collection_document_number##&quot;).</source>
@@ -45,21 +47,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_document.numberPrefix.0">
         <source>Document number prefix</source>
+        <target>Prefix för dokumentnummer</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberPrefix.1">
         <source>You can add a prefix (e.g. fiscal year) to the auto-incrementing document number.</source>
+        <target>Du kan lägga till ett prefix (t.ex. räkenskapsår) till det automatiskt ökande dokumentnumret.</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberDigits.0">
         <source>Document number length</source>
+        <target>Dokumentets nummerlängd</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberDigits.1">
         <source>Select the minimum length of the document number (not including document prefix).</source>
+        <target>Välj minsta längd för dokumentnumret (exklusive dokumentprefix).</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.customTpl.0">
         <source>Custom document template</source>
+        <target>Anpassad dokumentmall</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.customTpl.1">
         <source>Here you can select the document template.</source>
+        <target>Här kan du välja dokumentmall.</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.gallery.0">
         <source>Gallery</source>

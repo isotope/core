@@ -25,6 +25,15 @@
         <source>Shipping status</source>
         <target>Stato della spedizione</target>
       </trans-unit>
+      <trans-unit id="tl_iso_orderstatus.orderUsageHint.order">
+        <source>This order status is used by existing orders. Changing it may affect those orders.</source>
+      </trans-unit>
+      <trans-unit id="tl_iso_orderstatus.orderUsageHint.transaction">
+        <source>This payment status is used by existing orders. Changing it may affect those orders.</source>
+      </trans-unit>
+      <trans-unit id="tl_iso_orderstatus.orderUsageHint.delivery">
+        <source>This shipping status is used by existing orders. Changing it may affect those orders.</source>
+      </trans-unit>
       <trans-unit id="tl_iso_orderstatus.alias.0">
         <source>Technical name</source>
         <target>Nome tecnico</target>

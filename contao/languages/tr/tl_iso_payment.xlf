@@ -5,6 +5,9 @@
         <source>Payment Method</source>
         <target>Ödeme Şekli</target>
       </trans-unit>
+      <trans-unit id="tl_iso_payment.orderUsageHint">
+        <source>This payment method is used by existing orders. Changing it may affect those orders.</source>
+      </trans-unit>
       <trans-unit id="tl_iso_payment.type.0">
         <source>Type of Payment Gateway</source>
         <target>Ödeme Tipi Ağ Geçidi</target>

@@ -86,8 +86,8 @@
         <target>Eigene Datenbank-Tabelle (foreignKey)</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.attribute">
-        <source>Options Wizard (deprecated)</source>
-        <target>Optionen-Assistent (veraltet)</target>
+        <source>Options Wizard</source>
+        <target>Optionen-Assistent</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.0">
         <source>Options</source>
@@ -100,6 +100,10 @@
       <trans-unit id="tl_iso_attribute.options.value.0">
         <source>Value</source>
         <target>Wert</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_attribute.options.value.1">
+        <source>Technical value, up to 64 characters. Use ASCII letters, digits and underscores only.</source>
+        <target>Technischer Wert, max. 64 Zeichen. Verwende nur ASCII-Zeichen, Zahlen und Unterstrich.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.label.0">
         <source>Label</source>

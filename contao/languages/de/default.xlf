@@ -1,6 +1,10 @@
 <?xml version="1.0" ?><xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/cs02/xliff-core-1.2-strict.xsd">
   <file datatype="plaintext" original="contao/languages/en/default.xlf" source-language="en" target-language="de">
     <body>
+      <trans-unit id="ERR.optionvalue">
+        <source>Use ASCII letters, digits and underscores only.</source>
+        <target>Verwende nur ASCII-Zeichen, Zahlen und Unterstrich.</target>
+      </trans-unit>
       <trans-unit id="ERR.systemColumn">
         <source>Name &quot;%s&quot; is reserved for system use. Please choose a different name.</source>
         <target>Der Name `%s` ist vom System reserviert. Bitte wählen Sie einen anderen Namen.</target>
@@ -8,6 +12,10 @@
       <trans-unit id="ERR.invalidColumn">
         <source>&quot;%s&quot; cannot be used as a database column. Suggestion: &quot;%s&quot;</source>
         <target>&quot;%s&quot; kann nicht als Datenbankspalte verwendet werden. Vorschlag: &quot;%s&quot;</target>
+      </trans-unit>
+      <trans-unit id="ERR.invalidRuleCondition">
+        <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
+        <target>&lt;i&gt;Ungültige Regel-Bedingung (Typ &quot;%s&quot;)&lt;/i&gt;</target>
       </trans-unit>
       <trans-unit id="ERR.noStoreConfigurationSet">
         <source>No store configuration available</source>
@@ -737,6 +745,78 @@
         <source>VAT is calculated only after summing all net amounts. Then the tax is applied to the total net amount and rounded once.</source>
         <target>Die Mehrwertsteuer wird erst nach der Summierung aller Nettobeträge berechnet. Anschließend wird die Steuer auf den gesamten Nettobetrag angewandt und einmal gerundet.</target>
       </trans-unit>
+      <trans-unit id="WGT.mg.0">
+        <source>Milligram (mg)</source>
+        <target>Milligramm (mg)</target>
+      </trans-unit>
+      <trans-unit id="WGT.mg.1">
+        <source>A unit of mass equal to one-thousandth of a gram.</source>
+        <target>Eine Gewichtseinheit welches einem tausendstel Gramm entspricht.</target>
+      </trans-unit>
+      <trans-unit id="WGT.g.0">
+        <source>Gram (g)</source>
+        <target>Gramm (g)</target>
+      </trans-unit>
+      <trans-unit id="WGT.g.1">
+        <source>A metric unit of weight equal to one thousandth of a kilogram.</source>
+        <target>Eine metrische Gewichtsangabe welche einem tausendstel Kilogramm entspricht.</target>
+      </trans-unit>
+      <trans-unit id="WGT.kg.0">
+        <source>Kilogram (kg)</source>
+        <target>Kilogramm (kg)</target>
+      </trans-unit>
+      <trans-unit id="WGT.kg.1">
+        <source>One kilogram is equivalent to 1,000 grams or 2.2 pounds; the mass of a liter of water.</source>
+        <target>Ein Kilogramm entspricht 1.000 Gramm oder 2.2 Pfund; Das Gewicht von einem Liter Wasser.</target>
+      </trans-unit>
+      <trans-unit id="WGT.t.0">
+        <source>Metric Ton (t)</source>
+        <target>Tonne (t)</target>
+      </trans-unit>
+      <trans-unit id="WGT.t.1">
+        <source>A unit of weight equal to 1,000 kilograms, or 2,204.6 pounds.</source>
+        <target>Eine Gewichtseinheit welche 1.000 Kilogramm oder 2.204,6 Pfund entspricht.</target>
+      </trans-unit>
+      <trans-unit id="WGT.ct.0">
+        <source>Carats (ct)</source>
+        <target>Karat (ct)</target>
+      </trans-unit>
+      <trans-unit id="WGT.ct.1">
+        <source>A measure of weight used for gemstones. One carat is equal to 1/5 of a gram (200 milligrams). Note that karat with a &quot;K&quot; is a measure of the purity of a gold alloy.</source>
+        <target>Eine Maßeinheit welche für Edelsteine verwendet wird. Ein Karat entspricht 1/5 eines Grammes (200 Milligramm). Bitte verwechseln Sie dies nicht mit den Karat für die Messung von Gold.</target>
+      </trans-unit>
+      <trans-unit id="WGT.oz.0">
+        <source>Ounce (oz)</source>
+        <target>Unze (oz)</target>
+      </trans-unit>
+      <trans-unit id="WGT.oz.1">
+        <source>A unit of weight equal to one sixteenth of a pound or 28.35 grams.</source>
+        <target>Eine Gewichtseinheit welche ein sechzehntel eines Pfundes oder 28,35 Gramm entsprechen.</target>
+      </trans-unit>
+      <trans-unit id="WGT.lb.0">
+        <source>Pound (lb)</source>
+        <target>Pfund (lb)</target>
+      </trans-unit>
+      <trans-unit id="WGT.lb.1">
+        <source>A unit of mass equal to 16 ounces.</source>
+        <target>Eine Masseinheit die 16 Unzen entspricht.</target>
+      </trans-unit>
+      <trans-unit id="WGT.st.0">
+        <source>Stone (st)</source>
+        <target>Stein (st)</target>
+      </trans-unit>
+      <trans-unit id="WGT.st.1">
+        <source>A British measurement of mass that equals fourteen pounds.</source>
+        <target>Eine britische Mengenangabe welche 14 Pfund entspricht.</target>
+      </trans-unit>
+      <trans-unit id="WGT.grain.0">
+        <source>Grain</source>
+        <target>Gran</target>
+      </trans-unit>
+      <trans-unit id="WGT.grain.1">
+        <source>1/7000 pound; equals a troy grain or 64.799 milligrams.</source>
+        <target>1/7000 Pfund; Entspricht einem Troy-Gran oder 64,799 Milligramm.</target>
+      </trans-unit>
       <trans-unit id="CTE.isotope">
         <source>Isotope eCommerce</source>
         <target>Isotope eCommerce</target>
@@ -756,6 +836,14 @@
       <trans-unit id="CTE.iso_categoryfilter.1">
         <source>Provides a filter by product category (page tree).</source>
         <target>Bietet einen Filter nach Produkt-Kategorie (Seitenbaum) an.</target>
+      </trans-unit>
+      <trans-unit id="CTE.iso_cumulativefilter.0">
+        <source>Cumulative Filter</source>
+        <target>Einschränkender Filter</target>
+      </trans-unit>
+      <trans-unit id="CTE.iso_cumulativefilter.1">
+        <source>Provides a cumulative filter so visitors can cut down the product choice by clicking on multiple conditions.</source>
+        <target>Bietet einen anwachsenden Filter an. So können Besucher die Produktauswahl mit mehrfachen Bedingungen eingrenzen.</target>
       </trans-unit>
       <trans-unit id="CTE.iso_productlist.0">
         <source>Product List</source>
@@ -878,8 +966,8 @@
         <target>Dieses PayPal-Modul unterstützt IPN (Instant Payment Notifications).</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.0">
-        <source>Standard</source>
-        <target>Standard</target>
+        <source>Standard (HTML)</source>
+        <target>Standard (HTML)</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.1">
         <source>Generate a document as HTML page.</source>
@@ -907,9 +995,11 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.nested_rule.0">
         <source>Rule</source>
+        <target>Regel</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.nested_rule.1">
         <source>Checks if the given rule is valid.</source>
+        <target>Prüft, ob die Regel gültig ist.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart">
         <source>Cart</source>
@@ -939,6 +1029,14 @@
         <source>Compares the given value to the sum of all quantities of all products.</source>
         <target>Vergleicht den angegebenen Wert mit der Summe aller Mengen der Produkte.</target>
       </trans-unit>
+      <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.0">
+        <source>Cart weight</source>
+        <target>Warenkorb-Gewicht</target>
+      </trans-unit>
+      <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.1">
+        <source>Compare the combined weight of the products and quantities in the cart.</source>
+        <target>Prüft den das Gewicht aller Produkte und Stückzahlen im Warenkorb.</target>
+      </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_products.0">
         <source>Total products in cart</source>
         <target>Menge der verschiedenen Produkte im Warenkorb</target>
@@ -949,13 +1047,23 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.0">
         <source>Product types in cart</source>
+        <target>Produkttypen im Warenkorb</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.1">
         <source>Validate against whether certain, all or none of the selected product types are in the cart.</source>
+        <target>Prüft ob einzelne, alle oder keine der gewählten Produkte im Warenkorb sind.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member">
         <source>Member</source>
         <target>Mitglied</target>
+      </trans-unit>
+      <trans-unit id="MODEL.tl_iso_rule_condition.members.0">
+        <source>Specific member</source>
+        <target>Einzelnes Mitglied</target>
+      </trans-unit>
+      <trans-unit id="MODEL.tl_iso_rule_condition.members.1">
+        <source>Match signed-in member against a selection of member accounts.</source>
+        <target>Prüft ob ein angemeldetes Mitglied der Auswahl entspricht.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_authenticated.0">
         <source>Login status</source>
@@ -965,11 +1073,11 @@
         <source>Checks whether a customer is logged in or not.</source>
         <target>Prüft, ob ein Kunde angemeldet ist oder nicht.</target>
       </trans-unit>
-      <trans-unit id="MODEL.tl_iso_rule_condition.member_group.0">
+      <trans-unit id="MODEL.tl_iso_rule_condition.member_groups.0">
         <source>Member groups (current user)</source>
         <target>Mitgliedsgruppen (aktueller Benutzer)</target>
       </trans-unit>
-      <trans-unit id="MODEL.tl_iso_rule_condition.member_group.1">
+      <trans-unit id="MODEL.tl_iso_rule_condition.member_groups.1">
         <source>Checks whether the currently logged-in user has or does not have certain member groups.</source>
         <target>Prüft, ob der aktuell angemeldete Benutzer bestimmten Mitgliedergruppen angehört oder nicht.</target>
       </trans-unit>

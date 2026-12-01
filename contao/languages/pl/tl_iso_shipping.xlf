@@ -5,6 +5,9 @@
         <source>Shipping Method</source>
         <target>Metoda dostawy</target>
       </trans-unit>
+      <trans-unit id="tl_iso_shipping.orderUsageHint">
+        <source>This shipping method is used by existing orders. Changing it may affect those orders.</source>
+      </trans-unit>
       <trans-unit id="tl_iso_shipping.type.0">
         <source>Type</source>
         <target>Typ</target>

@@ -167,9 +167,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.details.0">
         <source>View Order</source>
+        <target>Visa beställning</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.details.1">
         <source>View line items, summary and transactions for order ID %s</source>
+        <target>Visa orderrader, sammanfattning och transaktioner för order-ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show.0">
         <source>Order Details</source>
@@ -181,15 +183,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_billing.0">
         <source>Billing Address Details</source>
+        <target>Uppgifter om faktureringsadress</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_billing.1">
         <source>Show details of billing address for order ID %s</source>
+        <target>Visa uppgifter om faktureringsadress för order-ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_shipping.0">
         <source>Shipping Address Details</source>
+        <target>Uppgifter om leveransadress</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_shipping.1">
         <source>Show details of shipping address for order ID %s</source>
+        <target>Visa detaljer om leveransadressen för order-ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.documents.0">
         <source>Documents</source>
@@ -197,6 +203,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.documents.1">
         <source>List documents of order ID %s</source>
+        <target>Visa dokument med order-ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.orderStatusUpdate">
         <source>The status of your order has been updated.</source>

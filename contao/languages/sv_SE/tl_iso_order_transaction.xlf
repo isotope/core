@@ -1,0 +1,50 @@
+<?xml version="1.0" ?><xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/cs02/xliff-core-1.2-strict.xsd">
+  <file datatype="plaintext" original="contao/languages/en/tl_iso_orderstatus.xlf" source-language="en" target-language="sv-SE">
+    <body>
+      <trans-unit id="tl_iso_order_transaction.payments">
+        <source>Payments</source>
+        <target>Betalningar</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.uniqid.0">
+        <source>ID</source>
+        <target>ID</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.created.0">
+        <source>Created</source>
+        <target>Skapad</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.completed.0">
+        <source>Completed</source>
+        <target>Avslutat</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.label.0">
+        <source>Payment method</source>
+        <target>Betalningsmetod</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.status.0">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.amount.0">
+        <source>Amount</source>
+        <target>Belopp</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.status.paid">
+        <source>Paid</source>
+        <target>Betalt</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.status.failed">
+        <source>Failed</source>
+        <target>Misslyckades</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.status.cancelled">
+        <source>Cancelled</source>
+        <target>Inställt</target>
+      </trans-unit>
+      <trans-unit id="tl_iso_order_transaction.webhooks">
+        <source>Webhooks</source>
+        <target>Webhooks</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

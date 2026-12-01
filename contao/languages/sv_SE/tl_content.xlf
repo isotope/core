@@ -119,9 +119,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_transaction_cancelled.0">
         <source>Status for canceled transaction</source>
+        <target>Status för avbruten transaktion</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_transaction_cancelled.1">
         <source>If an order is unpaid, allow users to cancel an order and set this payment status.</source>
+        <target>Om en beställning är obetald ska användarna kunna avbryta beställningen och ange denna betalningsstatus.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_login_jumpTo.0">
         <source>Login page</source>
@@ -388,8 +390,7 @@
         <target>Filternyckel (valfritt)</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterKey.1">
-        <source>Enter an optional key to link filter and list modules.</source>
-        <target>Ange en valfri nyckel för att koppla samman filter- och listmodulerna.</target>
+        <source>Enter an optional key to link filters and product lists.</source>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterHideSingle.0">
         <source>Hide single options</source>
@@ -518,6 +519,46 @@
       <trans-unit id="tl_content.sortingDirection.DESC">
         <source>DESC</source>
         <target>DESC</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.0">
+        <source>Filter configuration</source>
+        <target>Filterkonfiguration</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.1">
+        <source>Please configure the cumulative filter fields.</source>
+        <target>Vänligen konfigurera de kumulativa filterfälten.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.attribute.0">
+        <source>Attribute</source>
+        <target>Attribut</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.queryType.0">
+        <source>Query Type</source>
+        <target>Query typ</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.queryType.and">
+        <source>AND</source>
+        <target>AND</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.queryType.or">
+        <source>OR</source>
+        <target>OR</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.matchCount.0">
+        <source>Number of results</source>
+        <target>Antal resultat</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.matchCount.none">
+        <source>Do not show</source>
+        <target>Visa inte</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.matchCount.all">
+        <source>Show total</source>
+        <target>Visa totalt</target>
+      </trans-unit>
+      <trans-unit id="tl_content.iso_cumulativeFields.matchCount.new">
+        <source>Show difference</source>
+        <target>Visa skillnad</target>
       </trans-unit>
     </body>
   </file>
