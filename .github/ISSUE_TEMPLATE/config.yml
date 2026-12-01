@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Isotope documentation
+    url: https://docs.isotopeecommerce.org/
+    about: Find installation, configuration and developer guides.
+  - name: Isotope community support
+    url: https://community.contao.org/de/forumdisplay.php?111-isotope
+    about: Ask questions about using or configuring Isotope.

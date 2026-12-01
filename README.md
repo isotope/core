@@ -26,8 +26,16 @@ composer require isotope/isotope-core
 Depending on your environment, the command can differ, i.e. starting with `php composer.phar …` if you do not have
 composer installed globally.
 
-Then, update the database via the `contao:migrate` command or the Contao install tool.
+Then run `vendor/bin/contao-console contao:migrate` or apply the database migrations in the Contao Manager.
 
+
+## Project documentation
+
+- [Changelog](CHANGELOG.md)
+- [Upgrade guide](UPGRADE.md)
+- [Versioning policy](VERSIONING.md)
+- [Contributing](CONTRIBUTING.md)
+- [Reporting a security issue](SECURITY.md)
 
 ## License
 

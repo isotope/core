@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible problem in Isotope eCommerce.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/isotope/core/issues) before filing a report.
+        For suspected vulnerabilities, use [GitHub's private reporting form](https://github.com/isotope/core/security/advisories/new) or see the [security policy](https://github.com/isotope/core/blob/main/SECURITY.md) for the email option.
+  - type: input
+    id: versions
+    attributes:
+      label: Isotope, Contao and PHP versions
+      description: Include the patch versions and, for a development build, the commit if known.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual and expected behavior
+      description: Describe what happens and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include relevant shop settings, extensions or custom templates.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Logs and screenshots
+      description: Share any relevant error messages or screenshots. Remove credentials and customer data.
