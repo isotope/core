@@ -97,7 +97,7 @@ $GLOBALS['TL_DCA']['tl_iso_product'] = [
             'sql' => ['type' => Types::STRING, 'length' => 5, 'default' => ''],
         ],
         'dateAdded' => [
-            'default' => time(...),
+            'default' => static fn ($dc) => time(),
             'sorting' => true,
             'eval' => ['rgxp' => 'datim', 'doNotCopy' => true],
             'attributes' => ['fe_sorting' => true, 'systemColumn' => true],
