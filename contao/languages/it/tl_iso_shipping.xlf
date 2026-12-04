@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.orderUsageHint">
         <source>This shipping method is used by existing orders. Changing it may affect those orders.</source>
+        <target>Questo metodo di spedizione è utilizzato da ordini esistenti. Modificarlo potrebbe avere effetto su tali ordini.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.type.0">
         <source>Type</source>

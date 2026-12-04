@@ -3,6 +3,7 @@
     <target name="list">
         <echo message="Available commands:" />
         <echo message="  phing tx-pull -  Pulls language files from Transifex" />
+        <echo message="  phing tx-push -  Pushes translation files to Transifex" />
         <echo message="  phing tx-sync -  Syncs language files with Transifex" />
     </target>
 
@@ -13,6 +14,14 @@
             <arg value="--all" />
             <arg value="--force" />
             <arg value="--minimum-perc=50" />
+        </exec>
+    </target>
+
+    <target name="tx-push">
+        <exec executable="tx" passthru="true" checkreturn="true">
+            <arg value="push" />
+            <arg value="--translation" />
+            <arg value="--all" />
         </exec>
     </target>
 

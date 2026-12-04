@@ -15,6 +15,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_category.hint">
         <source>The frontend module must not have a sorting field configured for the manual sorting to be applied.</source>
+        <target>Para aplicar el orden manual, el módulo de la parte pública debe tener el campo de ordenación sin configurar.</target>
       </trans-unit>
     </body>
   </file>

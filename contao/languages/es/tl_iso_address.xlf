@@ -11,6 +11,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.store_id.1">
         <source>Different store IDs group a store on multiple root sites. A members&apos;s cart and addresses will be shared across the same store IDs.</source>
+        <target>Los identificadores de tienda permiten agrupar una tienda en varios sitios raíz. La cesta y las direcciones de cada miembro se comparten entre los sitios con el mismo identificador de tienda.</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.label.0">
         <source>Label</source>
@@ -22,9 +23,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.gender.0">
         <source>Gender</source>
+        <target>Género</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.gender.1">
         <source>Please choose the gender.</source>
+        <target>Selecciona el género.</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.salutation.0">
         <source>Salutation</source>
@@ -52,9 +55,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.dateOfBirth.0">
         <source>Date of birth</source>
+        <target>Fecha de nacimiento</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.dateOfBirth.1">
         <source>Please enter the date of birth.</source>
+        <target>Introduce la fecha de nacimiento.</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.company.0">
         <source>Company</source>
@@ -110,6 +115,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.city.1">
         <source>Please enter the name of the city.</source>
+        <target>Introduce el nombre de la ciudad.</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.subdivision.0">
         <source>State</source>
@@ -117,6 +123,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.subdivision.1">
         <source>Please enter the name of the state.</source>
+        <target>Introduce el nombre del estado o provincia.</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.country.0">
         <source>Country</source>
@@ -152,6 +159,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_address.company_legend">
         <source>Company details</source>
+        <target>Datos de la empresa</target>
       </trans-unit>
       <trans-unit id="tl_iso_address.address_legend">
         <source>Address details</source>

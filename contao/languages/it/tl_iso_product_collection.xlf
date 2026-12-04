@@ -203,6 +203,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.documents.1">
         <source>List documents of order ID %s</source>
+        <target>Elenca i documenti dell’ordine con ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.orderStatusUpdate">
         <source>The status of your order has been updated.</source>

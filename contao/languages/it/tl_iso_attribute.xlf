@@ -87,6 +87,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.attribute">
         <source>Options Wizard</source>
+        <target>Procedura guidata per le opzioni</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.0">
         <source>Options</source>
@@ -102,6 +103,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.value.1">
         <source>Technical value, up to 64 characters. Use ASCII letters, digits and underscores only.</source>
+        <target>Valore tecnico di massimo 64 caratteri. Usa solo lettere ASCII, cifre e trattini bassi.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.label.0">
         <source>Label</source>

@@ -27,9 +27,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.1">
         <source>You can use simple tokens (&quot;collection_*&quot; whereas * equals the database column of the collection) to render your file title (e.g. &quot;Invoice ##collection_document_number##&quot;).</source>
+        <target>Puoi usare i token semplici («collection_*», dove * corrisponde alla colonna della raccolta nel database) per generare il titolo del file, ad esempio «Fattura ##collection_document_number##».</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.0">
         <source>File name</source>
+        <target>Nome file</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.1">
         <source>You can use simple tokens (&quot;collection_*&quot; whereas * equals the database column of the collection) to render your file title (e.g. &quot;invoice_##collection_document_number##&quot;).</source>
@@ -37,21 +39,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_document.numberPrefix.0">
         <source>Document number prefix</source>
+        <target>Prefisso del numero del documento</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberPrefix.1">
         <source>You can add a prefix (e.g. fiscal year) to the auto-incrementing document number.</source>
+        <target>Puoi aggiungere un prefisso al numero progressivo del documento, ad esempio l’anno fiscale.</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberDigits.0">
         <source>Document number length</source>
+        <target>Lunghezza del numero del documento</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberDigits.1">
         <source>Select the minimum length of the document number (not including document prefix).</source>
+        <target>Seleziona il numero minimo di cifre del numero del documento, escluso il prefisso.</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.customTpl.0">
         <source>Custom document template</source>
+        <target>Template personalizzato del documento</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.customTpl.1">
         <source>Here you can select the document template.</source>
+        <target>Seleziona il template del documento.</target>
       </trans-unit>
       <trans-unit id="tl_iso_document.gallery.0">
         <source>Gallery</source>

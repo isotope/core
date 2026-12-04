@@ -27,6 +27,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.rule.1">
         <source>Select a rule that is not the current one.</source>
+        <target>Seleziona una regola diversa da quella corrente.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.quantity.0">
         <source>Quantity</source>
@@ -54,9 +55,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight.0">
         <source>Weight</source>
+        <target>Peso</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight.1">
         <source>Please enter the weight.</source>
+        <target>Inserisci il peso.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight_from.0">
         <source>Minimum weight</source>
@@ -64,6 +67,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight_from.1">
         <source>Please enter the minimum weight.</source>
+        <target>Inserisci il peso minimo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight_to.0">
         <source>Maximum weight</source>
@@ -71,6 +75,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.weight_to.1">
         <source>Please enter the maximum weight.</source>
+        <target>Inserisci il peso massimo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.amount.0">
         <source>Amount</source>
@@ -102,6 +107,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.product_types.1">
         <source>Choose the product types.</source>
+        <target>Seleziona i tipi di prodotto.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.members.0">
         <source>Members</source>
@@ -109,6 +115,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.members.1">
         <source>Select one or more member accounts.</source>
+        <target>Seleziona uno o più account di membri.</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.member_groups.0">
         <source>Member groups</source>
@@ -252,6 +259,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.operator.has_only">
         <source>only</source>
+        <target>solo</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.operator.logged_in">
         <source>Customer is logged in</source>
@@ -263,12 +271,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.label.range">
         <source>between %s and %s</source>
+        <target>tra %s e %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.label.dateStart">
         <source>before %s</source>
+        <target>prima di %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_rule_condition.label.dateStop">
         <source>later then %s</source>
+        <target>dopo %s</target>
       </trans-unit>
     </body>
   </file>

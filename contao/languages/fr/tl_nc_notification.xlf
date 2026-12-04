@@ -19,15 +19,19 @@
       </trans-unit>
       <trans-unit id="tl_nc_notification.type.iso_order.0">
         <source>New Order (Isotope eCommerce)</source>
+        <target>Nouvelle commande (Isotope eCommerce)</target>
       </trans-unit>
       <trans-unit id="tl_nc_notification.type.iso_order.1">
         <source>This notification type can be sent for new orders in Isotope eCommerce.</source>
+        <target>Ce type de notification peut être envoyé pour les nouvelles commandes dans Isotope eCommerce.</target>
       </trans-unit>
       <trans-unit id="tl_nc_notification.type.iso_order_update.0">
         <source>Order Update (Isotope eCommerce)</source>
+        <target>Mise à jour de commande (Isotope eCommerce)</target>
       </trans-unit>
       <trans-unit id="tl_nc_notification.type.iso_order_update.1">
         <source>This notification type can be sent when order status is updated in the backend.</source>
+        <target>Ce type de notification peut être envoyé lorsque le statut d’une commande est modifié dans l’interface d’administration.</target>
       </trans-unit>
     </body>
   </file>

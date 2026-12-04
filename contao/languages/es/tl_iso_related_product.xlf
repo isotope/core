@@ -15,6 +15,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_related_product.products.1">
         <source>Enter a comma-separated list of product or variant IDs to show as related products.</source>
+        <target>Introduce una lista de ID de productos o variantes, separados por comas, para mostrarlos como productos relacionados.</target>
       </trans-unit>
       <trans-unit id="tl_iso_related_product.category_legend">
         <source>Category</source>
@@ -26,6 +27,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_related_product.empty">
         <source>No products selected for this category.</source>
+        <target>No se ha seleccionado ningún producto para esta categoría.</target>
       </trans-unit>
     </body>
   </file>

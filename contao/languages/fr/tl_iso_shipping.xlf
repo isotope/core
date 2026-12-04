@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.orderUsageHint">
         <source>This shipping method is used by existing orders. Changing it may affect those orders.</source>
+        <target>Ce mode d’expédition est utilisé par des commandes existantes. Toute modification peut avoir une incidence sur ces commandes.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.type.0">
         <source>Type</source>
@@ -34,9 +35,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.inherit.0">
         <source>Inherit label and notes</source>
+        <target>Hériter du libellé et des notes</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.inherit.1">
         <source>Check here to inherit the label and description from the first available shipping method.</source>
+        <target>Cochez cette case pour reprendre le libellé et la description du premier mode d’expédition disponible.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.note.0">
         <source>Shipping Method Notes</source>
@@ -72,15 +75,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.flatWeight.0">
         <source>Price per weight</source>
+        <target>Prix au poids</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.flatWeight.1">
         <source>Enter the weight amound the price should be multiplied by (without floating points).</source>
+        <target>Saisissez le poids par lequel le prix doit être multiplié, sous forme de nombre entier.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.flatProductTypes.0">
         <source>Calculate for product types</source>
+        <target>Calculer pour certains types de produits</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.flatProductTypes.1">
         <source>Calculate price for these product types only.</source>
+        <target>Calcule le prix uniquement pour ces types de produits.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.shipping_weight.0">
         <source>Shipping weight</source>
@@ -88,48 +95,63 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.shipping_weight.1">
         <source>Adds additional weight to the shipping to account for packaging material.</source>
+        <target>Ajoute un poids supplémentaire au poids d’expédition pour tenir compte de l’emballage.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculation.0">
         <source>Price calculation</source>
+        <target>Calcul du prix</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculation.1">
         <source>Select how the shipping price should be calculated.</source>
+        <target>Choisissez comment calculer le prix d’expédition.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.highestProduct.0">
         <source>Highest price of product</source>
+        <target>Prix d’expédition unitaire le plus élevé</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.highestProduct.1">
         <source>Uses the highest shipping price of one product in the cart.</source>
+        <target>Utilise le prix d’expédition unitaire le plus élevé parmi les produits du panier.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.lowestProduct.0">
         <source>Lowest price of product</source>
+        <target>Prix d’expédition unitaire le plus bas</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.lowestProduct.1">
         <source>Uses the lowest shipping price of one product in the cart.</source>
+        <target>Utilise le prix d’expédition unitaire le plus bas parmi les produits du panier.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.sumProducts.0">
         <source>Sum of price per product</source>
+        <target>Somme des prix d’expédition unitaires</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.sumProducts.1">
         <source>Uses a summary of all shipping prices of all products in the cart.</source>
+        <target>Additionne les prix d’expédition unitaires de tous les produits du panier.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.highestItem.0">
         <source>Highest price of items</source>
+        <target>Montant d’expédition le plus élevé par ligne</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.highestItem.1">
         <source>Uses the highest shipping price of one product item (shipping price multiplied by quantity in cart).</source>
+        <target>Utilise le montant d’expédition le plus élevé parmi les lignes du panier (prix d’expédition du produit multiplié par la quantité).</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.lowestItem.0">
         <source>Lowest price of items</source>
+        <target>Montant d’expédition le plus bas par ligne</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.lowestItem.1">
         <source>Uses the lowest shipping price of one product item (shipping price multiplied by quantity in cart).</source>
+        <target>Utilise le montant d’expédition le plus bas parmi les lignes du panier (prix d’expédition du produit multiplié par la quantité).</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.sumItems.0">
         <source>Sum of price per items</source>
+        <target>Somme des montants d’expédition par ligne</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.productCalculationOptions.sumItems.1">
         <source>Uses a summary of all shipping prices of all product items (shipping price multiplied by quantity in cart).</source>
+        <target>Additionne les montants d’expédition de toutes les lignes du panier (prix d’expédition de chaque produit multiplié par sa quantité).</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.minimum_weight.0">
         <source>Minimum weight</source>
@@ -165,15 +187,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.rule.0">
         <source>Rule condition</source>
+        <target>Condition de la règle</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.rule.1">
         <source>Allow shipping method if this rule matches.</source>
+        <target>Autorise ce mode d’expédition si cette règle est satisfaite.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.tracking_url.0">
         <source>Tracking URL</source>
+        <target>URL de suivi</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.tracking_url.1">
         <source>Enter a tracking URL for this shipping. Use %s as placeholder for the tracking number.</source>
+        <target>Saisissez une URL de suivi pour ce mode d’expédition. Utilisez %s à la place du numéro de suivi.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.debug.0">
         <source>Debug mode</source>
@@ -181,6 +207,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.debug.1">
         <source>Use test platform for shipping.</source>
+        <target>Utilise la plateforme de test pour l’expédition.</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.enabled.0">
         <source>Enabled</source>
@@ -200,6 +227,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.api_legend">
         <source>API Configuration</source>
+        <target>Configuration de l’API</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.config_legend">
         <source>Configuration</source>
@@ -207,9 +235,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.order_legend">
         <source>Order settings</source>
+        <target>Paramètres de commande</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.price_legend">
         <source>Price and Weight</source>
+        <target>Prix et poids</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.expert_legend">
         <source>Expert settings</source>
@@ -233,6 +263,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.perWeight">
         <source>Per Weight</source>
+        <target>Au poids</target>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.first">
         <source>Price of the first available method</source>

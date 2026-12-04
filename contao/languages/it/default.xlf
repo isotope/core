@@ -3,6 +3,7 @@
     <body>
       <trans-unit id="ERR.optionvalue">
         <source>Use ASCII letters, digits and underscores only.</source>
+        <target>Usa solo lettere ASCII, cifre e trattini bassi.</target>
       </trans-unit>
       <trans-unit id="ERR.systemColumn">
         <source>Name &quot;%s&quot; is reserved for system use. Please choose a different name.</source>
@@ -15,6 +16,7 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="ERR.invalidRuleCondition">
         <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
+        <target>&lt;i&gt;Condizione della regola non valida (tipo «%s»)&lt;/i&gt;</target>
       </trans-unit>
       <trans-unit id="ERR.emptyOrderHistory">
         <source>You have not yet placed any orders.</source>
@@ -522,57 +524,75 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="WGT.mg.0">
         <source>Milligram (mg)</source>
+        <target>Milligrammo (mg)</target>
       </trans-unit>
       <trans-unit id="WGT.mg.1">
         <source>A unit of mass equal to one-thousandth of a gram.</source>
+        <target>Unità di massa pari a un millesimo di grammo.</target>
       </trans-unit>
       <trans-unit id="WGT.g.0">
         <source>Gram (g)</source>
+        <target>Grammo (g)</target>
       </trans-unit>
       <trans-unit id="WGT.g.1">
         <source>A metric unit of weight equal to one thousandth of a kilogram.</source>
+        <target>Unità di massa del sistema metrico pari a un millesimo di chilogrammo.</target>
       </trans-unit>
       <trans-unit id="WGT.kg.0">
         <source>Kilogram (kg)</source>
+        <target>Chilogrammo (kg)</target>
       </trans-unit>
       <trans-unit id="WGT.kg.1">
         <source>One kilogram is equivalent to 1,000 grams or 2.2 pounds; the mass of a liter of water.</source>
+        <target>Un chilogrammo equivale a 1.000 grammi o 2,2 libbre, circa la massa di un litro d’acqua.</target>
       </trans-unit>
       <trans-unit id="WGT.t.0">
         <source>Metric Ton (t)</source>
+        <target>Tonnellata (t)</target>
       </trans-unit>
       <trans-unit id="WGT.t.1">
         <source>A unit of weight equal to 1,000 kilograms, or 2,204.6 pounds.</source>
+        <target>Unità di massa pari a 1.000 chilogrammi o 2.204,6 libbre.</target>
       </trans-unit>
       <trans-unit id="WGT.ct.0">
         <source>Carats (ct)</source>
+        <target>Carati (ct)</target>
       </trans-unit>
       <trans-unit id="WGT.ct.1">
         <source>A measure of weight used for gemstones. One carat is equal to 1/5 of a gram (200 milligrams). Note that karat with a &quot;K&quot; is a measure of the purity of a gold alloy.</source>
+        <target>Unità di massa usata per le pietre preziose. Un carato equivale a un quinto di grammo (200 milligrammi). Per le leghe d’oro, il carato (simbolo K) indica invece il grado di purezza.</target>
       </trans-unit>
       <trans-unit id="WGT.oz.0">
         <source>Ounce (oz)</source>
+        <target>Oncia (oz)</target>
       </trans-unit>
       <trans-unit id="WGT.oz.1">
         <source>A unit of weight equal to one sixteenth of a pound or 28.35 grams.</source>
+        <target>Unità di massa pari a un sedicesimo di libbra o 28,35 grammi.</target>
       </trans-unit>
       <trans-unit id="WGT.lb.0">
         <source>Pound (lb)</source>
+        <target>Libbra (lb)</target>
       </trans-unit>
       <trans-unit id="WGT.lb.1">
         <source>A unit of mass equal to 16 ounces.</source>
+        <target>Unità di massa pari a 16 once.</target>
       </trans-unit>
       <trans-unit id="WGT.st.0">
         <source>Stone (st)</source>
+        <target>Stone (st)</target>
       </trans-unit>
       <trans-unit id="WGT.st.1">
         <source>A British measurement of mass that equals fourteen pounds.</source>
+        <target>Unità di massa britannica pari a 14 libbre.</target>
       </trans-unit>
       <trans-unit id="WGT.grain.0">
         <source>Grain</source>
+        <target>Grano</target>
       </trans-unit>
       <trans-unit id="WGT.grain.1">
         <source>1/7000 pound; equals a troy grain or 64.799 milligrams.</source>
+        <target>Un settemillesimo di libbra, pari a un grano troy o a 64,799 milligrammi.</target>
       </trans-unit>
       <trans-unit id="CTE.isotope">
         <source>Isotope eCommerce</source>
@@ -716,9 +736,11 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.0">
         <source>Standard (HTML)</source>
+        <target>Standard (HTML)</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.1">
         <source>Generate a document as HTML page.</source>
+        <target>Genera un documento sotto forma di pagina HTML.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_gallery.standard.0">
         <source>Standard</source>
@@ -746,6 +768,7 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.nested_rule.1">
         <source>Checks if the given rule is valid.</source>
+        <target>Verifica se la regola indicata è soddisfatta.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart">
         <source>Cart</source>
@@ -777,9 +800,11 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.0">
         <source>Cart weight</source>
+        <target>Peso del carrello</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.1">
         <source>Compare the combined weight of the products and quantities in the cart.</source>
+        <target>Confronta il peso totale dei prodotti nel carrello, tenendo conto delle quantità.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_products.0">
         <source>Total products in cart</source>
@@ -791,9 +816,11 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.0">
         <source>Product types in cart</source>
+        <target>Tipi di prodotto nel carrello</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.1">
         <source>Validate against whether certain, all or none of the selected product types are in the cart.</source>
+        <target>Verifica se il carrello contiene alcuni, tutti o nessuno dei tipi di prodotto selezionati.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member">
         <source>Member</source>
@@ -801,9 +828,11 @@ Si prega di scegliere un nome diverso.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.members.0">
         <source>Specific member</source>
+        <target>Membro specifico</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.members.1">
         <source>Match signed-in member against a selection of member accounts.</source>
+        <target>Verifica se il membro che ha effettuato l’accesso rientra tra gli account selezionati.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_authenticated.0">
         <source>Login status</source>

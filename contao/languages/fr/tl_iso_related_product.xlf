@@ -27,6 +27,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_related_product.empty">
         <source>No products selected for this category.</source>
+        <target>Aucun produit n’a été sélectionné pour cette catégorie.</target>
       </trans-unit>
     </body>
   </file>

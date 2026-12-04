@@ -363,6 +363,7 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_filterKey.1">
         <source>Enter an optional key to link filters and product lists.</source>
+        <target>Inserisci una chiave facoltativa per collegare i filtri agli elenchi di prodotti.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterHideSingle.0">
         <source>Hide single options</source>

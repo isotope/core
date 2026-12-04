@@ -63,9 +63,11 @@
       </trans-unit>
       <trans-unit id="tl_user_group.iso_member_groups.0">
         <source>Allowed member groups</source>
+        <target>Grupos de miembros autorizados</target>
       </trans-unit>
       <trans-unit id="tl_user_group.iso_member_groups.1">
         <source>Back end users can only see orders of these member groups.</source>
+        <target>Los usuarios del panel de administración solo pueden ver los pedidos de los miembros de estos grupos.</target>
       </trans-unit>
     </body>
   </file>

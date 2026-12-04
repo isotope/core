@@ -55,6 +55,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.list_template.0">
         <source>List template</source>
+        <target>Plantilla de lista</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.list_template.1">
         <source>Select a template for product listing.</source>
@@ -62,6 +63,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.reader_template.0">
         <source>Reader template</source>
+        <target>Plantilla del lector</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.reader_template.1">
         <source>Select a template for product details.</source>
@@ -69,21 +71,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.list_gallery.0">
         <source>List gallery</source>
+        <target>Galería de la lista</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.list_gallery.1">
         <source>Select a gallery for product listing.</source>
+        <target>Selecciona una galería para la lista de productos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.reader_gallery.0">
         <source>Reader gallery</source>
+        <target>Galería del lector</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.reader_gallery.1">
         <source>Select a gallery for product details.</source>
+        <target>Selecciona una galería para la ficha del producto.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.cssClass.0">
         <source>CSS class</source>
+        <target>Clase CSS</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.cssClass.1">
         <source>The class(es) will be added to the product list and reader templates.</source>
+        <target>Las clases se añadirán a las plantillas de lista y de lector de productos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.0">
         <source>Attributes</source>
@@ -95,15 +103,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.legend.0">
         <source>Grouping</source>
+        <target>Agrupación</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.legend.1">
         <source>Group fields by topic (legends)</source>
+        <target>Agrupa los campos en secciones temáticas.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.tl_class.0">
         <source>Alignment</source>
+        <target>Alineación</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.tl_class.1">
         <source>Enter a tl_class to override alignment for this attribute.</source>
+        <target>Introduce un valor para tl_class que sustituya la alineación de este atributo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.mandatory.0">
         <source>Mandatory</source>
@@ -111,6 +123,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.mandatory.1">
         <source>You can override the default mandatory-ness here.</source>
+        <target>Puedes cambiar si el campo es obligatorio de forma predeterminada.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.default">
         <source>Default</source>
@@ -142,12 +155,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.validAliasCharacters.0">
       <source>Valid alias characters</source>
+      <target>Caracteres permitidos en los alias</target>
     </trans-unit>
       <trans-unit id="tl_iso_producttype.validAliasCharacters.1">
         <source>Here you can select a custom character set for auto-generated product aliases.</source>
+        <target>Selecciona un conjunto de caracteres personalizado para los alias de producto generados automáticamente.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.0">
         <source>Shipping handling</source>
+        <target>Gestión del envío</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.1">
         <source>Check if items of this product type are not a shipped item (such as downloadable products).</source>
@@ -159,9 +175,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.exempt">
         <source>Exempted (e.g. digital products/downloads)</source>
+        <target>Exento de envío (por ejemplo, productos digitales o descargas)</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.pickup">
         <source>Pick up (disables shipping address)</source>
+        <target>Recogida (desactiva la dirección de envío)</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.edit.1">
         <source>Edit product type ID %s</source>
@@ -201,9 +219,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.noVariantAttributes">
         <source>You must select at least one variant option (one of those: %s).</source>
+        <target>Debes seleccionar al menos una opción de variante entre las siguientes: %s.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.singularAttributes">
         <source>Attribute(s) &quot;%s&quot; cannot be enabled for both attributes and variant attributes.</source>
+        <target>Los atributos «%s» no se pueden activar a la vez como atributos del producto y de sus variantes.</target>
       </trans-unit>
     </body>
   </file>

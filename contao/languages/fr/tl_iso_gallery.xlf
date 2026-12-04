@@ -63,9 +63,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_gallery.customTpl.0">
         <source>Custom gallery template</source>
+        <target>Modèle de galerie personnalisé</target>
       </trans-unit>
       <trans-unit id="tl_iso_gallery.customTpl.1">
         <source>Here you can select the gallery template.</source>
+        <target>Sélectionnez le modèle de galerie.</target>
       </trans-unit>
       <trans-unit id="tl_iso_gallery.name_legend">
         <source>Name &amp; Type</source>
@@ -77,6 +79,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_gallery.template_legend">
         <source>Template settings</source>
+        <target>Paramètres du modèle</target>
       </trans-unit>
       <trans-unit id="tl_iso_gallery.anchor.none">
         <source>No link action</source>
@@ -88,6 +91,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_gallery.anchor.lightbox">
         <source>Link to the image (e.g. for lightbox)</source>
+        <target>Lien vers l’image (par exemple pour une lightbox)</target>
       </trans-unit>
     </body>
   </file>

@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.orderUsageHint">
         <source>This payment method is used by existing orders. Changing it may affect those orders.</source>
+        <target>Questo metodo di pagamento è utilizzato da ordini esistenti. Modificarlo potrebbe avere effetto su tali ordini.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.type.0">
         <source>Type of Payment Gateway</source>

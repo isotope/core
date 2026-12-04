@@ -63,6 +63,7 @@
       </trans-unit>
       <trans-unit id="tl_user.iso_member_groups.1">
         <source>Back end users can only see orders of these member groups.</source>
+        <target>Les utilisateurs de l’interface d’administration peuvent uniquement consulter les commandes des membres de ces groupes.</target>
       </trans-unit>
       <trans-unit id="tl_user.iso_member_groups.2">
         <source>Guests</source>

@@ -87,9 +87,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.cssClass.0">
         <source>CSS class</source>
+        <target>Classe CSS</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.cssClass.1">
         <source>The class(es) will be added to the product list and reader templates.</source>
+        <target>Les classes seront ajoutées aux modèles de liste et de lecteur de produits.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.attributes.0">
         <source>Attributes</source>
@@ -153,12 +155,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.validAliasCharacters.0">
       <source>Valid alias characters</source>
+      <target>Caractères autorisés dans les alias</target>
     </trans-unit>
       <trans-unit id="tl_iso_producttype.validAliasCharacters.1">
         <source>Here you can select a custom character set for auto-generated product aliases.</source>
+        <target>Sélectionnez un jeu de caractères personnalisé pour les alias de produits générés automatiquement.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.0">
         <source>Shipping handling</source>
+        <target>Gestion de l’expédition</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.1">
         <source>Check if items of this product type are not a shipped item (such as downloadable products).</source>
@@ -170,9 +175,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.exempt">
         <source>Exempted (e.g. digital products/downloads)</source>
+        <target>Sans expédition (par exemple produits numériques ou téléchargements)</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.shipping_exempt.pickup">
         <source>Pick up (disables shipping address)</source>
+        <target>Retrait sur place (désactive l’adresse d’expédition)</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.edit.1">
         <source>Edit product type ID %s</source>
@@ -212,9 +219,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_producttype.noVariantAttributes">
         <source>You must select at least one variant option (one of those: %s).</source>
+        <target>Vous devez sélectionner au moins une option de variante parmi les suivantes : %s.</target>
       </trans-unit>
       <trans-unit id="tl_iso_producttype.singularAttributes">
         <source>Attribute(s) &quot;%s&quot; cannot be enabled for both attributes and variant attributes.</source>
+        <target>Les attributs « %s » ne peuvent pas être activés à la fois comme attributs du produit et comme attributs de variante.</target>
       </trans-unit>
     </body>
   </file>

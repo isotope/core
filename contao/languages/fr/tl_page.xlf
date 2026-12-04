@@ -11,6 +11,7 @@
       </trans-unit>
       <trans-unit id="tl_page.iso_readerMode.0">
         <source>Show product details</source>
+        <target>Afficher les détails du produit</target>
       </trans-unit>
       <trans-unit id="tl_page.iso_readerMode.1">
         <source>Overwrite the configuration of this page if product details are shown. See help wizard of the page selection for more information.</source>
@@ -18,20 +19,29 @@
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.current.0">
         <source>On current page</source>
+        <target>Sur la page actuelle</target>
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.current.1">
         <source>Place the list and reader module on the same page. Tell the list module to hide if a product alias is found (there&apos;s a checkbox in the module settings). The reader will automatically be invisible if no reader is found.&lt;br&gt;
           &lt;u&gt;Advantage:&lt;/u&gt; Pretty simple to set up&lt;br&gt;
           &lt;u&gt;Disadvantage:&lt;/u&gt; The layout of reader and list will be identical, and you cannot have different article content for the two cases.</source>
+        <target>Placez les modules de liste et de lecteur sur la même page. Configurez le module de liste pour qu’il se masque lorsqu’un alias de produit est trouvé (une case est prévue dans les paramètres du module). Le lecteur se masque automatiquement en l’absence de produit à afficher.&lt;br&gt;
+          &lt;u&gt;Avantage :&lt;/u&gt; la configuration est simple.&lt;br&gt;
+          &lt;u&gt;Inconvénient :&lt;/u&gt; la mise en page est identique pour la liste et le lecteur, et il est impossible d’afficher des contenus d’article différents dans les deux cas.</target>
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.page.0">
         <source>On separate page</source>
+        <target>Sur une page distincte</target>
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.page.1">
         <source>Set a reader page for every list page (product category) in the site structure. &lt;i&gt;Be aware that the reader setting is not inherited!&lt;/i&gt; Add the reader module to this page as usual.&lt;br&gt;
           Isotope will now use this page to generate the site if a product alias is found in the URL. The alias will still be the one from the list page though.&lt;br&gt;
           &lt;u&gt;Advantage:&lt;/u&gt; You can have different page content and layout (e.g. different columns) for the reader page then the list page.&lt;br&gt;
           &lt;u&gt;Disadvantage:&lt;/u&gt; You MUST set a reader page for every list page (category) you have. The setting is NOT INHERITED.</source>
+        <target>Dans l’arborescence du site, définissez une page de lecture pour chaque page de liste (catégorie de produits). &lt;i&gt;Attention, le réglage de la page de lecture n’est pas hérité !&lt;/i&gt; Ajoutez le module lecteur à cette page comme d’habitude.&lt;br&gt;
+          Isotope utilisera cette page pour afficher le produit si un alias de produit figure dans l’URL. L’alias de la page reste celui de la page de liste.&lt;br&gt;
+          &lt;u&gt;Avantage :&lt;/u&gt; vous pouvez utiliser un contenu et une mise en page différents sur la page de lecture, par exemple avec d’autres colonnes.&lt;br&gt;
+          &lt;u&gt;Inconvénient :&lt;/u&gt; vous devez définir une page de lecture pour chaque page de liste (catégorie). Le réglage n’est pas hérité.</target>
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.none.0">
         <source>Disabled</source>
@@ -39,12 +49,15 @@
       </trans-unit>
       <trans-unit id="tl_page.iso_readerModes.none.1">
         <source>Prevent reader pages for this category. This means products will not have a detail page (useful if you have simple lists), and such detail pages will not appear in the sitemap.xml and search index.</source>
+        <target>Désactive les pages de lecture pour cette catégorie. Les produits n’auront pas de page de détail, ce qui peut être utile pour les listes simples. Ces pages ne figureront ni dans le fichier sitemap.xml ni dans l’index de recherche.</target>
       </trans-unit>
         <trans-unit id="tl_page.iso_sitemapVariants.0">
             <source>Link to product variants in sitemap</source>
+            <target>Inclure des liens vers les variantes dans le plan du site</target>
         </trans-unit>
         <trans-unit id="tl_page.iso_sitemapVariants.1">
             <source>Check here if the sitemap should show the product variants (if available).</source>
+            <target>Cochez cette case pour inclure les variantes de produits dans le plan du site lorsqu’elles existent.</target>
         </trans-unit>
       <trans-unit id="tl_page.iso_readerJumpTo.0">
         <source>Reader page</source>

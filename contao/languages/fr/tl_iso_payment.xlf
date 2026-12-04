@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.orderUsageHint">
         <source>This payment method is used by existing orders. Changing it may affect those orders.</source>
+        <target>Ce mode de paiement est utilisé par des commandes existantes. Toute modification peut avoir une incidence sur ces commandes.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.type.0">
         <source>Type of Payment Gateway</source>
@@ -22,6 +23,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.name.1">
         <source>Enter a name for this payment method.</source>
+        <target>Saisissez un nom pour ce mode de paiement.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.label.0">
         <source>Label</source>
@@ -29,6 +31,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.label.1">
         <source>This is displayed on the front end in association with the payment option.</source>
+        <target>Ce libellé accompagne le mode de paiement dans la partie publique de la boutique.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.note.0">
         <source>Payment Note</source>
@@ -40,27 +43,35 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.processing_status.0">
         <source>Status for payment in progress</source>
+        <target>Statut des paiements en cours</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.processing_status.1">
         <source>Select the order status for when the payment is in progress.</source>
+        <target>Sélectionnez le statut à attribuer à la commande lorsque le paiement est en cours.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.paid_status.0">
         <source>Status for paid orders</source>
+        <target>Statut des commandes payées</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.paid_status.1">
         <source>Select the order status for when the payment was successful.</source>
+        <target>Sélectionnez le statut à attribuer à la commande lorsque le paiement a abouti.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.failed_status.0">
         <source>Status for failed orders</source>
+        <target>Statut des commandes dont le paiement a échoué</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.failed_status.1">
         <source>Select the order status for when the payment failed.</source>
+        <target>Sélectionnez le statut à attribuer à la commande lorsque le paiement a échoué.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.rule.0">
         <source>Rule condition</source>
+        <target>Condition de la règle</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.rule.1">
         <source>Allow payment method if this rule matches.</source>
+        <target>Autorise ce mode de paiement si cette règle est satisfaite.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.shipping_modules.0">
         <source>Shipping methods</source>
@@ -116,15 +127,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.onlyAvailable">
         <source>Enable if only these product types are in cart</source>
+        <target>Activer si le panier contient uniquement des produits de ces types</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.notAvailable">
         <source>Disable if one of these product types are in cart</source>
+        <target>Désactiver si le panier contient au moins un de ces types de produits</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.allAvailable">
         <source>Enable if all these product types are in cart</source>
+        <target>Activer si le panier contient tous ces types de produits</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.oneAvailable">
         <source>Enable if one of these product types is in cart</source>
+        <target>Activer si le panier contient au moins un de ces types de produits</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.type_legend">
         <source>Name &amp; Type</source>
@@ -144,6 +159,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.gateway_legend">
         <source>Payment gateway</source>
+        <target>Passerelle de paiement</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.price_legend">
         <source>Price</source>

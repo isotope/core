@@ -108,6 +108,53 @@ Seleziona le categorie di prodotti (pagine) da prendere in considerazione per i 
               Counts are not displayed for already selected options, or when the configuration includes an attribute with dynamic options.
             </p>
         ]]></source>
+        <target><![CDATA[
+            <h3 class="tl_help_table">Tipo di query</h3>
+            <p class="tl_help_table">
+              Il tipo di query determina come combinare le opzioni selezionate per uno stesso attributo.
+              Le selezioni relative ad attributi diversi sono sempre combinate con AND.
+              Facendo clic su un’opzione già selezionata, la si deseleziona.
+            </p>
+            <table class="tl_help_table with-padding">
+              <tr><th>Attributo</th><th>AND</th><th>OR</th></tr>
+              <tr>
+                <td>Scelta singola</td>
+                <td>È possibile selezionare una sola opzione. Selezionandone un’altra, si sostituisce quella precedente.</td>
+                <td>I prodotti possono corrispondere a uno qualsiasi dei valori selezionati, ad esempio rosso o blu.</td>
+              </tr>
+              <tr>
+                <td>Scelta multipla</td>
+                <td>I prodotti devono contenere tutti i valori selezionati, ad esempio sia rosso sia blu.</td>
+                <td>I prodotti devono contenere almeno uno dei valori selezionati, ad esempio rosso o blu.</td>
+              </tr>
+            </table>
+
+            <h3 class="tl_help_table">Numero di risultati</h3>
+            <p class="tl_help_table">
+              Il numero di risultati viene mostrato per le opzioni non selezionate e indica cosa succede selezionando ciascuna opzione,
+              applicando la logica AND o OR configurata sopra e mantenendo le altre selezioni del filtro.
+            </p>
+            <table class="tl_help_table with-padding">
+              <tr><th>Impostazione</th><th>Comportamento</th></tr>
+              <tr><td>Non mostrare</td><td>Il numero di risultati non viene mostrato.</td></tr>
+              <tr><td>Mostra il totale</td><td>Mostra il numero totale di prodotti corrispondenti dopo aver selezionato l’opzione.</td></tr>
+              <tr>
+                <td>Mostra la differenza</td>
+                <td>Mostra il totale dopo la selezione dell’opzione meno il totale attuale.
+                  Ad esempio, passando da 5 a 7 prodotti viene mostrato 2. Passando da 5 a 3 prodotti viene mostrato -2.
+                  Se non è selezionata alcuna opzione del filtro, viene mostrato il totale.</td>
+              </tr>
+            </table>
+            <p class="tl_help_table">
+              Il conteggio tiene conto delle categorie incluse in questo elemento, della query dei prodotti configurata,
+              delle impostazioni di pubblicazione e delle selezioni attuali associate alla chiave del filtro.
+              Ogni prodotto principale viene contato una sola volta, anche se corrispondono più varianti.
+              Il conteggio viene effettuato prima della paginazione. I termini di ricerca e le impostazioni aggiuntive
+              di un elenco di prodotti separato non incidono sul conteggio. L’elenco può quindi mostrare un numero
+              diverso se la sua configurazione è diversa.
+              Il conteggio non viene mostrato per le opzioni già selezionate o se la configurazione include un attributo con opzioni dinamiche.
+            </p>
+        ]]></target>
       </trans-unit>
       <trans-unit id="XPL.iso_filterQuery">
       <source><![CDATA[
@@ -174,6 +221,70 @@ Seleziona le categorie di prodotti (pagine) da prendere in considerazione per i 
               <tr><td><code>(cat)</cat></td><td>Filter products by category.</td><td>no</td></tr>
             </table>
         ]]></source>
+      <target><![CDATA[
+            <p class="tl_help_table">Isotope include una sintassi «Product Query» per filtrare, cercare e limitare i prodotti tramite parametri URL semplificati.<br>
+            Qui puoi inserire una query per limitare i prodotti da includere nei risultati.</p>
+
+            <h3 class="tl_help_table">Esempio</h3>
+            <p class="tl_help_table">
+              Ogni segmento della query di filtro è composto dal nome di un attributo, da un operatore e da un valore. Ecco un esempio semplice:<br><br>
+              <code>type:1</code><br><br>
+              <code>[type]</code> è l’attributo, <code>[:]</code> è l’operatore di uguaglianza e <code>[1]</code> è il valore.<br>
+              Questo esempio seleziona solo i tipi di prodotto con ID 1. L’equivalente in SQL è <code>WHERE type=1</code>.
+            </p>
+            <p class="tl_help_table">
+              Puoi creare filtri più complessi.<br><br>
+              <code>color!red,blue;size:M|L;</code><br><br>
+              L’equivalente in SQL è <code>WHERE (color != "red" AND color != "blue") AND (size = "M" OR size = "L")</code><br>
+              Per la maggior parte degli operatori puoi indicare più valori separandoli con una virgola per combinarli con <code>AND</code> o con una barra verticale per combinarli con <code>OR</code>.
+            </p>
+
+            <h3 class="tl_help_table">Operatori semplici</h3>
+            <p>
+              Un operatore semplice consiste in un simbolo che non può comparire nel nome di un attributo. Isotope include alcuni operatori semplici.
+            </p>
+            <table class="tl_help_table with-padding">
+              <tr>
+                <th>Operatore</th>
+                <th>Descrizione</th>
+                <th>Equivalente SQL</th>
+              </tr>
+              <tr><td><code>:</code></td><td>Uguale al valore oppure, per gli attributi a scelta multipla, contiene il valore.</td><td><code>=</code> oppure presenza nell’elenco separato da virgole (CSV)</td></tr>
+              <tr><td><code>!</code></td><td>Diverso dal valore oppure, per gli attributi a scelta multipla, non contiene il valore.</td><td><code>!=</code> oppure assenza dall’elenco separato da virgole (CSV)</td></tr>
+              <tr><td><code>&lt;</code></td><td>Minore di</td><td><code>&lt;</code></td></tr>
+              <tr><td><code>≤</code></td><td>Minore o uguale a</td><td><code>&lt;=</code></td></tr>
+              <tr><td><code>&gt;</code></td><td>Maggiore di</td><td><code>&gt;</code></td></tr>
+              <tr><td><code>≥</code></td><td>Maggiore o uguale a</td><td><code>&gt;=</code></td></tr>
+            </table>
+
+            <p class="tl_help_table">
+              Gli operatori di uguaglianza gestiscono automaticamente gli attributi a scelta multipla memorizzati come elenchi di valori separati da virgole (CSV). Gli array serializzati e gli altri separatori CSV non sono supportati.
+              Ad esempio, <code>color:red,blue</code> richiede entrambi i valori, mentre <code>color:red|blue</code> ne richiede almeno uno.
+              Usa <code>color!red,blue</code> per escludere i prodotti che contengono uno dei due valori.
+            </p>
+
+            <h3 class="tl_help_table">Operatori complessi</h3>
+            <p class="tl_help_table">
+              Poiché i simboli utilizzabili sono pochi, gli operatori possono avere anche un nome testuale. In questo caso,
+              il nome dell’operatore va racchiuso tra parentesi, come in <code>id(modulo)1</code>.<br>
+              Se esistesse un operatore <code>modulo</code>, questo esempio potrebbe selezionare i tipi di prodotto il cui ID soddisfa la condizione di modulo con valore 1.
+            </p>
+            <p class="tl_help_table">
+              Gli operatori possono eseguire query specifiche o applicare filtri personalizzati a un elenco di prodotti. In alcuni casi,
+              non richiedono il nome di un attributo, ad esempio quando l’attributo o la tabella correlata da usare è già definito nell’operatore.
+            </p>
+            <p class="tl_help_table">
+              Di seguito sono elencati i filtri inclusi in Isotope. Per i filtri aggiuntivi, consulta la documentazione delle relative estensioni.
+            </p>
+            <table class="tl_help_table with-padding">
+              <tr>
+                <th>Operatore</th>
+                <th>Descrizione</th>
+                <th>Richiede un attributo</th>
+              </tr>
+              <tr><td><code>(cat)</code></td><td>Filtra i prodotti per categoria.</td><td>no</td></tr>
+            </table>
+        ]]></target>
       </trans-unit>
     </body>
   </file>

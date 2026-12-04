@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.orderUsageHint">
         <source>This payment method is used by existing orders. Changing it may affect those orders.</source>
+        <target>Hay pedidos que usan este método de pago. Los cambios podrían afectar a esos pedidos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.type.0">
         <source>Type of Payment Gateway</source>
@@ -14,6 +15,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.type.1">
         <source>Select a particular payment gateway</source>
+        <target>Selecciona una pasarela de pago.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.name.0">
         <source>Name</source>
@@ -21,6 +23,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.name.1">
         <source>Enter a name for this payment method.</source>
+        <target>Introduce un nombre para este método de pago.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.label.0">
         <source>Label</source>
@@ -28,6 +31,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.label.1">
         <source>This is displayed on the front end in association with the payment option.</source>
+        <target>Se muestra junto al método de pago en la parte pública de la tienda.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.note.0">
         <source>Payment Note</source>
@@ -39,27 +43,35 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.processing_status.0">
         <source>Status for payment in progress</source>
+        <target>Estado de los pagos en curso</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.processing_status.1">
         <source>Select the order status for when the payment is in progress.</source>
+        <target>Selecciona el estado del pedido mientras el pago esté en curso.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.paid_status.0">
         <source>Status for paid orders</source>
+        <target>Estado de los pedidos pagados</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.paid_status.1">
         <source>Select the order status for when the payment was successful.</source>
+        <target>Selecciona el estado que se asignará al pedido cuando el pago se complete correctamente.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.failed_status.0">
         <source>Status for failed orders</source>
+        <target>Estado de los pedidos con pago fallido</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.failed_status.1">
         <source>Select the order status for when the payment failed.</source>
+        <target>Selecciona el estado que se asignará al pedido cuando falle el pago.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.rule.0">
         <source>Rule condition</source>
+        <target>Condición de la regla</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.rule.1">
         <source>Allow payment method if this rule matches.</source>
+        <target>Permite este método de pago si se cumple la regla.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.shipping_modules.0">
         <source>Shipping methods</source>
@@ -75,6 +87,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.paypal_account.1">
         <source>Enter the default email address from your PayPal-Account. Note: Check the correct spelling, and case-sensitive.</source>
+        <target>Introduce la dirección de correo electrónico predeterminada de tu cuenta de PayPal. Comprueba la ortografía y respeta las mayúsculas y minúsculas.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.price.0">
         <source>Price</source>
@@ -82,6 +95,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.price.1">
         <source>Enter a price or percent value (e.g. &quot;10&quot; or &quot;10%&quot;).</source>
+        <target>Introduce un precio o un porcentaje (por ejemplo, «10» o «10%»).</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.tax_class.0">
         <source>Tax Class</source>
@@ -89,6 +103,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.tax_class.1">
         <source>Please select a tax class for the price.</source>
+        <target>Selecciona una clase fiscal para el precio.</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.debug.0">
         <source>Debug mode</source>
@@ -112,15 +127,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.onlyAvailable">
         <source>Enable if only these product types are in cart</source>
+        <target>Activar si la cesta solo contiene productos de estos tipos</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.notAvailable">
         <source>Disable if one of these product types are in cart</source>
+        <target>Desactivar si la cesta contiene al menos uno de estos tipos de producto</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.allAvailable">
         <source>Enable if all these product types are in cart</source>
+        <target>Activar si la cesta contiene todos estos tipos de producto</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.oneAvailable">
         <source>Enable if one of these product types is in cart</source>
+        <target>Activar si la cesta contiene al menos uno de estos tipos de producto</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.type_legend">
         <source>Name &amp; Type</source>
@@ -140,6 +159,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.gateway_legend">
         <source>Payment gateway</source>
+        <target>Pasarela de pago</target>
       </trans-unit>
       <trans-unit id="tl_iso_payment.price_legend">
         <source>Price</source>
@@ -147,6 +167,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_payment.enabled_legend">
         <source>Approval</source>
+        <target>Aprobación</target>
       </trans-unit>
     </body>
   </file>

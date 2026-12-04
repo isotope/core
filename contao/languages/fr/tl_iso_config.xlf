@@ -3,6 +3,7 @@
     <body>
       <trans-unit id="tl_iso_config.tableLabel">
         <source>Shop Configuration</source>
+        <target>Configuration de la boutique</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.name.0">
         <source>Configuration Name</source>
@@ -126,27 +127,35 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.bankName.0">
         <source>Bank name</source>
+        <target>Nom de la banque</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankName.1">
         <source>Please enter your bank name.</source>
+        <target>Saisissez le nom de votre banque.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankAccount.0">
         <source>Bank account number (IBAN)</source>
+        <target>Numéro de compte bancaire (IBAN)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankAccount.1">
         <source>Please enter your bank account number (IBAN).</source>
+        <target>Saisissez votre numéro de compte bancaire (IBAN).</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankCode.0">
         <source>Bank code (BIC/SWIFT)</source>
+        <target>Code bancaire (BIC/SWIFT)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankCode.1">
         <source>Please enter your bank code (BIC/SWIFT).</source>
+        <target>Saisissez le code bancaire (BIC/SWIFT).</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxNumber.0">
         <source>Tax number</source>
+        <target>Numéro fiscal</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxNumber.1">
         <source>Here you can enter your tax number.</source>
+        <target>Saisissez votre numéro fiscal.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.0">
         <source>Address fields</source>
@@ -222,6 +231,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_ids.1">
         <source>Select one or more shipping methods for the checkout.</source>
+        <target>Sélectionnez un ou plusieurs modes d’expédition à proposer lors de la commande.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_ids.0">
         <source>Payment methods</source>
@@ -229,21 +239,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_ids.1">
         <source>Select one or more payment methods for the checkout.</source>
+        <target>Sélectionnez un ou plusieurs modes de paiement à proposer lors de la commande.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.0">
         <source>Price display</source>
+        <target>Affichage des prix</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.1">
         <source>Select if you want to display net or gross prices in your shop. See the help wizard for more information.</source>
+        <target>Choisissez si votre boutique doit afficher les prix hors taxes ou toutes taxes comprises. Consultez l’assistant d’aide pour en savoir plus.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxCalculation.0">
         <source>Tax calculation</source>
+        <target>Calcul des taxes</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxCalculation.1">
         <source>Select the tax calculation mode.</source>
+        <target>Sélectionnez le mode de calcul des taxes.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.currencyFormat.0">
         <source>Price formatting</source>
+        <target>Format des prix</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.currencyFormat.1">
         <source>Choose a formatting for prices.</source>
@@ -339,18 +355,23 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.checkout_legend">
         <source>Checkout – Address</source>
+        <target>Commande – Adresse</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_legend">
         <source>Checkout – Shipping</source>
+        <target>Commande – Expédition</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_legend">
         <source>Checkout – Payment</source>
+        <target>Commande – Paiement</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bank_legend">
         <source>Bank details</source>
+        <target>Coordonnées bancaires</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.price_legend">
         <source>Price display &amp; currency formatting</source>
+        <target>Affichage des prix et format de la devise</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.converter_legend">
         <source>Currency conversion</source>

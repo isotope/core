@@ -3,6 +3,7 @@
     <body>
       <trans-unit id="tl_iso_attribute.tableLabel">
         <source>Attribute</source>
+        <target>Atributo</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.name.0">
         <source>Name</source>
@@ -62,15 +63,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.0">
         <source>Options source</source>
+        <target>Origen de las opciones</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.1">
         <source>Choose where the options for this field should be loaded from.</source>
+        <target>Selecciona de dónde se deben cargar las opciones de este campo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.name">
         <source>Attribute Name (Single Option)</source>
+        <target>Nombre del atributo (opción única)</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.table">
         <source>Options Manager</source>
+        <target>Gestor de opciones</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.product">
         <source>Product</source>
@@ -78,9 +83,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.foreignKey">
         <source>Custom database table (foreignKey)</source>
+        <target>Tabla personalizada de la base de datos (foreignKey)</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsSource.attribute">
         <source>Options Wizard</source>
+        <target>Asistente de opciones</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.0">
         <source>Options</source>
@@ -96,6 +103,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.value.1">
         <source>Technical value, up to 64 characters. Use ASCII letters, digits and underscores only.</source>
+        <target>Valor técnico de hasta 64 caracteres. Utiliza solo letras ASCII, dígitos y guiones bajos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.options.label.0">
         <source>Label</source>
@@ -115,18 +123,23 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsTable.1">
         <source>Use the options manager to add your options to the field.</source>
+        <target>Usa el gestor de opciones para añadir opciones al campo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.includeBlankOption.0">
         <source>Include blank option</source>
+        <target>Incluir una opción vacía</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.includeBlankOption.1">
         <source>Check here to include a blank option in the select menu.</source>
+        <target>Marca esta casilla para incluir una opción vacía en el menú desplegable.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.blankOptionLabel.0">
         <source>Label for blank option</source>
+        <target>Etiqueta de la opción vacía</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.blankOptionLabel.1">
         <source>You can optionally enter a label for the blank option. If you do not enter anything, a dash (-) will be used.</source>
+        <target>Puedes introducir una etiqueta para la opción vacía. Si dejas este campo vacío, se usará un guion (-).</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.mandatory.0">
         <source>Mandatory field</source>
@@ -142,24 +155,31 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.multiple.1">
         <source>Allow to select more than one option.</source>
+        <target>Permite seleccionar más de una opción.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.size.0">
         <source>Size/Amount</source>
+        <target>Tamaño o cantidad</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.size.1">
         <source>Here you can set a limit, e.g. size of the select box or number of file uploads.</source>
+        <target>Define un límite, como el tamaño de la lista de selección o la cantidad de archivos que se pueden subir.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.chosen.0">
         <source>Use &quot;Chosen&quot; JavaScript</source>
+        <target>Usar el script «Chosen»</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.chosen.1">
         <source>This option enables the usage of the &quot;Chosen&quot; JavaScript for the select field, which enables you to select multiple values via a search function.</source>
+        <target>Activa el script «Chosen» para este campo de selección. Permite seleccionar varios valores mediante una función de búsqueda.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.extensions.0">
         <source>Allowed file extensions</source>
+        <target>Extensiones de archivo permitidas</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.extensions.1">
         <source>A comma separated list of valid file extensions. Leave this empty if you want to allow all files.</source>
+        <target>Introduce las extensiones de archivo permitidas, separadas por comas. Deja el campo vacío para permitir todos los archivos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.rte.0">
         <source>Use HTML editor</source>
@@ -187,15 +207,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.placeholder.0">
         <source>Placeholder</source>
+        <target>Texto de marcador de posición</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.placeholder.1">
         <source>Show this text as long as the field is empty (requires HTML5).</source>
+        <target>Muestra este texto mientras el campo esté vacío (requiere HTML5).</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.minlength.0">
         <source>Minimum length</source>
+        <target>Longitud mínima</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.minlength.1">
         <source>Require the field value to be a certain number of characters (text) or bytes (file uploads).</source>
+        <target>Exige una cantidad mínima de caracteres para el texto o de bytes para los archivos subidos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.maxlength.0">
         <source>Maximum length</source>
@@ -207,21 +231,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.minval.0">
         <source>Minimum value</source>
+        <target>Valor mínimo</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.minval.1">
         <source>Here you can set the minimum value for numeric fields.</source>
+        <target>Define el valor mínimo de los campos numéricos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.maxval.0">
         <source>Maximum value</source>
+        <target>Valor máximo</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.maxval.1">
         <source>Here you can set the maximum value for numeric fields.</source>
+        <target>Define el valor máximo de los campos numéricos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.step.0">
         <source>Step</source>
+        <target>Incremento</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.step.1">
         <source>Here you can set the discrete step size of the field.</source>
+        <target>Define el incremento entre valores permitidos en este campo.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.foreignKey.0">
         <source>Foreign table &amp; field</source>
@@ -253,12 +283,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.be_search.1">
         <source>Should the field be available in the backend search?</source>
+        <target>¿Se debe incluir este campo en la búsqueda del panel de administración?</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.be_column.0">
         <source>Show as variant column</source>
+        <target>Mostrar como columna de variantes</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.be_column.1">
         <source>Show this attribute in the product variant list.</source>
+        <target>Muestra este atributo en la lista de variantes del producto.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.fe_filter.0">
         <source>Frontend filterable</source>
@@ -286,12 +319,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.customTpl.0">
         <source>Form field template</source>
+        <target>Plantilla del campo de formulario</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.customTpl.1">
         <source>Here you can select the template to render the front end form field.</source>
+        <target>Selecciona la plantilla que se usará para mostrar el campo de formulario en la parte pública.</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.optionsTable_edit">
         <source>Edit options</source>
+        <target>Editar opciones</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.digit.0">
         <source>Numeric characters</source>
@@ -419,6 +455,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_attribute.template_legend">
         <source>Template settings</source>
+        <target>Configuración de plantillas</target>
       </trans-unit>
     </body>
   </file>

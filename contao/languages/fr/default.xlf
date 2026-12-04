@@ -3,6 +3,7 @@
     <body>
       <trans-unit id="ERR.optionvalue">
         <source>Use ASCII letters, digits and underscores only.</source>
+        <target>Utilisez uniquement des lettres ASCII, des chiffres et des traits de soulignement.</target>
       </trans-unit>
       <trans-unit id="ERR.systemColumn">
         <source>Name &quot;%s&quot; is reserved for system use. Please choose a different name.</source>
@@ -10,9 +11,11 @@
       </trans-unit>
       <trans-unit id="ERR.invalidColumn">
         <source>&quot;%s&quot; cannot be used as a database column. Suggestion: &quot;%s&quot;</source>
+        <target>« %s » ne peut pas être utilisé comme nom de colonne dans la base de données. Suggestion : « %s »</target>
       </trans-unit>
       <trans-unit id="ERR.invalidRuleCondition">
         <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
+        <target>&lt;i&gt;Condition de règle non valide (type « %s »)&lt;/i&gt;</target>
       </trans-unit>
       <trans-unit id="ERR.emptyOrderHistory">
         <source>You have not yet placed any orders.</source>
@@ -48,12 +51,15 @@
       </trans-unit>
       <trans-unit id="ERR.cumulativeDuplicateAttribute">
         <source>You cannot configure the same attribute multiple times.</source>
+        <target>Vous ne pouvez pas configurer le même attribut plusieurs fois.</target>
       </trans-unit>
       <trans-unit id="PTY.iso_products.0">
         <source>Isotope Products</source>
+        <target>Produits Isotope</target>
       </trans-unit>
       <trans-unit id="PTY.iso_products.1">
         <source>Select this page type if your want to display a product list and product reader.</source>
+        <target>Sélectionnez ce type de page pour afficher une liste de produits et un lecteur de produits.</target>
       </trans-unit>
       <trans-unit id="MSC.productPicker">
         <source>Products</source>
@@ -61,6 +67,7 @@
       </trans-unit>
       <trans-unit id="MSC.filterByPages">
         <source>Products of category</source>
+        <target>Produits de la catégorie</target>
       </trans-unit>
       <trans-unit id="MSC.copyFallback">
         <source>Duplicate Fallback</source>
@@ -72,18 +79,23 @@
       </trans-unit>
       <trans-unit id="MSC.payment_failed">
         <source>Unfortunately, the payment was not successful. Please try again to complete your payment.</source>
+        <target>Le paiement a échoué. Veuillez réessayer pour finaliser votre paiement.</target>
       </trans-unit>
       <trans-unit id="MSC.payment_failed_change">
         <source>Unfortunately, the payment was not successful. Please change your payment method or try again to complete your payment.</source>
+        <target>Le paiement a échoué. Veuillez changer de mode de paiement ou réessayer pour finaliser votre paiement.</target>
       </trans-unit>
       <trans-unit id="MSC.payment_change">
         <source>Change payment</source>
+        <target>Changer de mode de paiement</target>
       </trans-unit>
       <trans-unit id="MSC.payment_complete">
         <source>Complete payment</source>
+        <target>Finaliser le paiement</target>
       </trans-unit>
       <trans-unit id="MSC.payment_cancel">
         <source>Cancel order</source>
+        <target>Annuler la commande</target>
       </trans-unit>
       <trans-unit id="MSC.mmUnknownError">
         <source>The file could not be uploaded for unknown reason. Please check the system log.</source>
@@ -103,6 +115,7 @@
       </trans-unit>
       <trans-unit id="MSC.taxFree">
         <source>Tax-free</source>
+        <target>Exonéré de taxe</target>
       </trans-unit>
       <trans-unit id="MSC.defaultSearchText">
         <source>search products</source>
@@ -178,6 +191,7 @@
       </trans-unit>
       <trans-unit id="MSC.reorderConfirmation">
         <source>The products have been added to your shopping cart.</source>
+        <target>Les produits ont été ajoutés à votre panier.</target>
       </trans-unit>
       <trans-unit id="MSC.removeProductLinkText">
         <source>Remove</source>
@@ -221,6 +235,7 @@
       </trans-unit>
       <trans-unit id="MSC.deliveryStatusHeadline">
         <source>Delivery Status: %s</source>
+        <target>État de la livraison : %s</target>
       </trans-unit>
       <trans-unit id="MSC.createNewAddressLabel">
         <source>Create New Address</source>
@@ -244,6 +259,7 @@
       </trans-unit>
       <trans-unit id="MSC.createAddressHeadline">
         <source>Add a new address</source>
+        <target>Ajouter une nouvelle adresse</target>
       </trans-unit>
       <trans-unit id="MSC.editAddressLabel">
         <source>Edit</source>
@@ -291,6 +307,7 @@
       </trans-unit>
       <trans-unit id="MSC.iso_order_tax">
         <source>VAT</source>
+        <target>TVA</target>
       </trans-unit>
       <trans-unit id="MSC.iso_order_locked">
         <source>Placed</source>
@@ -330,6 +347,7 @@
       </trans-unit>
       <trans-unit id="MSC.pay_with_redirect.1">
         <source>You will be redirected to the payment gateway website.</source>
+        <target>Vous allez être redirigé vers le site du prestataire de paiement.</target>
       </trans-unit>
       <trans-unit id="MSC.pay_with_redirect.2">
         <source>Pay now</source>
@@ -337,6 +355,7 @@
       </trans-unit>
       <trans-unit id="MSC.pay_with_redirect.3">
         <source>Please click on the &quot;Pay now&quot; button to continue.</source>
+        <target>Pour continuer, cliquez sur le bouton « Payer maintenant ».</target>
       </trans-unit>
       <trans-unit id="MSC.productSingle">
         <source>1 Product</source>
@@ -348,27 +367,35 @@
       </trans-unit>
       <trans-unit id="MSC.shipping_address_message">
         <source>Select an existing address or add a new address to your account.</source>
+        <target>Sélectionnez une adresse existante ou ajoutez une nouvelle adresse à votre compte.</target>
       </trans-unit>
       <trans-unit id="MSC.shipping_address_guest_message">
         <source>Enter your shipping information.</source>
+        <target>Saisissez vos coordonnées de livraison.</target>
       </trans-unit>
       <trans-unit id="MSC.billing_address_message">
         <source>Select an existing address or add a new address to your account.</source>
+        <target>Sélectionnez une adresse existante ou ajoutez une nouvelle adresse à votre compte.</target>
       </trans-unit>
       <trans-unit id="MSC.billing_address_guest_message">
         <source>Enter your billing information.</source>
+        <target>Saisissez vos coordonnées de facturation.</target>
       </trans-unit>
       <trans-unit id="MSC.customer_address_message">
         <source>Select an existing address or add a new address to your account.</source>
+        <target>Sélectionnez une adresse existante ou ajoutez une nouvelle adresse à votre compte.</target>
       </trans-unit>
       <trans-unit id="MSC.customer_address_guest_message">
         <source>Enter your customer information.</source>
+        <target>Saisissez vos coordonnées.</target>
       </trans-unit>
       <trans-unit id="MSC.address_error">
         <source>This address cannot be used or is missing required information.</source>
+        <target>Cette adresse ne peut pas être utilisée ou des informations obligatoires sont manquantes.</target>
       </trans-unit>
       <trans-unit id="MSC.member_address_error">
         <source>Your member address cannot be used or is missing required information.</source>
+        <target>L’adresse de votre compte membre ne peut pas être utilisée ou des informations obligatoires sont manquantes.</target>
       </trans-unit>
       <trans-unit id="MSC.checkout_address">
         <source>Address</source>
@@ -428,6 +455,7 @@
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.0">
         <source>Welcome to Isotope eCommerce (Version: %s)</source>
+        <target>Bienvenue dans Isotope eCommerce (version : %s)</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.1">
         <source>Isotope is the premier open source eCommerce solution for Contao.</source>
@@ -435,12 +463,15 @@
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.2">
         <source>This is the page where most of the configuration will take place.</source>
+        <target>Cette page permet d’effectuer la majeure partie de la configuration.</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.3">
         <source>For initial setup, you should start from the bottom of this page and work your way upward.</source>
+        <target>Pour la configuration initiale, commencez en bas de cette page et remontez progressivement.</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.4">
         <source>Visit the official Isotope eCommerce website for the latest news, configuration manuals and professional support. Thank you so much for considering giving something back!</source>
+        <target>Consultez le site officiel d’Isotope eCommerce pour découvrir les dernières actualités, les guides de configuration et l’assistance professionnelle. Merci d’envisager de contribuer au projet !</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.5">
         <source>The Isotope eCommerce Team</source>
@@ -448,36 +479,47 @@
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.6">
         <source>Isotope is a product of terminal42 gmbh in association with the Isotope eCommerce Team.</source>
+        <target>Isotope est un produit de terminal42 gmbh, en collaboration avec l’équipe Isotope eCommerce.</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.net.0">
         <source>Net</source>
+        <target>Hors taxes</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.net.1">
         <source>Show net prices to all customers. Taxes included in the product price (tax rate configuration) will be deducted.</source>
+        <target>Affiche les prix hors taxes à tous les clients. Les taxes incluses dans le prix du produit (selon la configuration du taux de taxe) sont déduites.</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.gross.0">
         <source>Gross (recommended)</source>
+        <target>Toutes taxes comprises (recommandé)</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.gross.1">
         <source>Show gross prices to all customers. Applicable taxes will be added to the product price display.</source>
+        <target>Affiche les prix toutes taxes comprises à tous les clients. Les taxes applicables sont ajoutées au prix affiché du produit.</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.fixed.0">
         <source>Fixed</source>
+        <target>Fixe</target>
       </trans-unit>
       <trans-unit id="MSC.iso_priceDisplay.fixed.1">
         <source>The product price will always be shown as in the product setting. Taxes are always calculated as &quot;included&quot;. This means the shop owner&apos;s profit varies depending on the applicable taxes.</source>
+        <target>Le prix affiché correspond toujours au prix défini pour le produit. Les taxes sont toujours considérées comme incluses. La marge de la boutique varie donc selon les taxes applicables.</target>
       </trans-unit>
       <trans-unit id="MSC.iso_taxCalculation.horizontal.0">
         <source>horizontal</source>
+        <target>horizontal</target>
       </trans-unit>
       <trans-unit id="MSC.iso_taxCalculation.horizontal.1">
         <source>VAT is calculated individually for each line item – that is, item price × quantity, then the tax is calculated and rounded per item. At the end, all tax amounts are summed.</source>
+        <target>La TVA est calculée pour chaque ligne : le prix unitaire est multiplié par la quantité, puis la taxe est calculée et arrondie pour cette ligne. Les montants de TVA sont ensuite additionnés.</target>
       </trans-unit>
       <trans-unit id="MSC.iso_taxCalculation.vertical.0">
         <source>vertical</source>
+        <target>vertical</target>
       </trans-unit>
       <trans-unit id="MSC.iso_taxCalculation.vertical.1">
         <source>VAT is calculated only after summing all net amounts. Then the tax is applied to the total net amount and rounded once.</source>
+        <target>La TVA est calculée après addition de tous les montants hors taxes. Elle est appliquée au total hors taxes et arrondie une seule fois.</target>
       </trans-unit>
       <trans-unit id="WGT.mg.0">
         <source>Milligram (mg)</source>
@@ -533,6 +575,7 @@
       </trans-unit>
       <trans-unit id="WGT.lb.1">
         <source>A unit of mass equal to 16 ounces.</source>
+        <target>Unité de masse égale à 16 onces.</target>
       </trans-unit>
       <trans-unit id="WGT.st.0">
         <source>Stone (st)</source>
@@ -564,9 +607,11 @@
       </trans-unit>
       <trans-unit id="CTE.iso_categoryfilter.0">
         <source>Category Filter</source>
+        <target>Filtre par catégorie</target>
       </trans-unit>
       <trans-unit id="CTE.iso_categoryfilter.1">
         <source>Provides a filter by product category (page tree).</source>
+        <target>Permet de filtrer les produits selon leur catégorie dans l’arborescence des pages.</target>
       </trans-unit>
       <trans-unit id="CTE.iso_cumulativefilter.0">
         <source>Cumulative Filter</source>
@@ -666,9 +711,11 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_shipping.product_price.0">
         <source>Product-price shipping</source>
+        <target>Frais d’expédition par produit</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_shipping.product_price.1">
         <source>In this method the shipping costs are based on the products individual shipping price. Make sure to have the Shipping Price attribute enabled per each product.</source>
+        <target>Les frais d’expédition sont calculés à partir du tarif d’expédition de chaque produit. Activez l’attribut « Prix d’expédition » pour chaque produit.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_payment.cash.0">
         <source>Cash</source>
@@ -688,9 +735,11 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.0">
         <source>Standard (HTML)</source>
+        <target>Standard (HTML)</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_document.standard.1">
         <source>Generate a document as HTML page.</source>
+        <target>Génère un document sous forme de page HTML.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_gallery.standard.0">
         <source>Standard</source>
@@ -714,9 +763,11 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.nested_rule.0">
         <source>Rule</source>
+        <target>Règle</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.nested_rule.1">
         <source>Checks if the given rule is valid.</source>
+        <target>Vérifie si la règle sélectionnée est satisfaite.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart">
         <source>Cart</source>
@@ -724,15 +775,19 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_total.0">
         <source>Cart total</source>
+        <target>Total du panier</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_total.1">
         <source>Match on the total amount of the cart.</source>
+        <target>Vérifie le montant total du panier.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_address.0">
         <source>Cart address</source>
+        <target>Adresse du panier</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_address.1">
         <source>Match on country, subdivision or postal codes of the billing or shipping address.</source>
+        <target>Vérifie le pays, la subdivision administrative ou le code postal de l’adresse de facturation ou d’expédition.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_quantity.0">
         <source>Total quantity in cart</source>
@@ -740,12 +795,15 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_quantity.1">
         <source>Compares the given value to the sum of all quantities of all products.</source>
+        <target>Compare la valeur indiquée à la somme des quantités de tous les produits.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.0">
         <source>Cart weight</source>
+        <target>Poids du panier</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_weight.1">
         <source>Compare the combined weight of the products and quantities in the cart.</source>
+        <target>Compare le poids total des produits du panier en tenant compte des quantités.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_products.0">
         <source>Total products in cart</source>
@@ -753,33 +811,43 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_products.1">
         <source>Compares the given value to the total products in the cart (regardless of their quantity).</source>
+        <target>Compare la valeur indiquée au nombre de produits distincts dans le panier, indépendamment de leurs quantités.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.0">
         <source>Product types in cart</source>
+        <target>Types de produits dans le panier</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.cart_producttypes.1">
         <source>Validate against whether certain, all or none of the selected product types are in the cart.</source>
+        <target>Vérifie si le panier contient certains des types de produits sélectionnés, tous ces types ou aucun.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member">
         <source>Member</source>
+        <target>Membre</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.members.0">
         <source>Specific member</source>
+        <target>Membre spécifique</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.members.1">
         <source>Match signed-in member against a selection of member accounts.</source>
+        <target>Vérifie si le membre connecté figure parmi les comptes sélectionnés.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_authenticated.0">
         <source>Login status</source>
+        <target>État de connexion</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_authenticated.1">
         <source>Checks whether a customer is logged in or not.</source>
+        <target>Vérifie si le client est connecté.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_groups.0">
         <source>Member groups (current user)</source>
+        <target>Groupes de membres (utilisateur actuel)</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.member_groups.1">
         <source>Checks whether the currently logged-in user has or does not have certain member groups.</source>
+        <target>Vérifie si l’utilisateur connecté appartient ou non à certains groupes de membres.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store">
         <source>Store</source>
@@ -787,9 +855,11 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_config.0">
         <source>Store config</source>
+        <target>Configuration de la boutique</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_config.1">
         <source>Checks for the current store configuration.</source>
+        <target>Vérifie la configuration actuelle de la boutique.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_currency.0">
         <source>Currency</source>
@@ -797,21 +867,27 @@
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_currency.1">
         <source>Match on the current currency.</source>
+        <target>Vérifie la devise actuelle.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.dates">
         <source>Date &amp; time</source>
+        <target>Date et heure</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_date.0">
         <source>Date &amp; time</source>
+        <target>Date et heure</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_date.1">
         <source>Checks for the current date and time.</source>
+        <target>Vérifie la date et l’heure actuelles.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_time.0">
         <source>Time of day</source>
+        <target>Heure de la journée</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_rule_condition.store_time.1">
         <source>Checks the time of the current day.</source>
+        <target>Vérifie l’heure actuelle.</target>
       </trans-unit>
       <trans-unit id="ATTR.text.0">
         <source>Text field</source>

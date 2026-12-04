@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_list_layout.1">
         <source>Please choose a list layout. List template files start with &lt;em&gt;iso_list_&lt;/em&gt;.</source>
+        <target>Selecciona una plantilla para la lista. Los nombres de estos archivos de plantilla empiezan por &lt;em&gt;iso_list_&lt;/em&gt;.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_reader_layout.0">
         <source>Product reader template</source>
@@ -14,12 +15,15 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_reader_layout.1">
         <source>Please choose a reader template. Reader template files start with &lt;em&gt;iso_reader_&lt;/em&gt;.</source>
+        <target>Selecciona una plantilla para el lector. Los nombres de estos archivos de plantilla empiezan por &lt;em&gt;iso_reader_&lt;/em&gt;.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_gallery.0">
         <source>Gallery</source>
+        <target>Galería</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_gallery.1">
         <source>Select a gallery to render images (overrides the product type config).</source>
+        <target>Selecciona una galería para mostrar las imágenes. Este ajuste sustituye la configuración del tipo de producto.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_jump_first.0">
         <source>Redirect to first product</source>
@@ -31,9 +35,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_link_primary.0">
         <source>Link to primary URL</source>
+        <target>Enlazar con la URL principal</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_link_primary.1">
         <source>Link product details to the primary URL (canonical) instead of current category.</source>
+        <target>Enlaza con la ficha del producto en su URL principal (canónica) en lugar de usar la categoría actual.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_hide_list.0">
         <source>Hide in reader mode</source>
@@ -45,15 +51,19 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_hide_empty.0">
         <source>Hide empty list</source>
+        <target>Ocultar la lista vacía</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_hide_empty.1">
         <source>Hide product list when there are no products found.</source>
+        <target>Oculta la lista cuando no se encuentra ningún producto.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_disable_options.0">
         <source>Disable product options (performance!)</source>
+        <target>Desactivar las opciones de producto (mejora el rendimiento)</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_disable_options.1">
         <source>Do not generate product options or load product variants. If the list does not show product options, make sure to enable this option for faster product list rendering!</source>
+        <target>No genera las opciones de producto ni carga sus variantes. Si la lista no muestra opciones, activa este ajuste para acelerar la visualización de la lista.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_use_quantity.0">
         <source>Enable quantity</source>
@@ -65,9 +75,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_display404Page.0">
         <source>Display a 404 page</source>
+        <target>Mostrar una página 404</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_display404Page.1">
         <source>Display the 404 not found page if no product alias is in the URL. Use this if your reader module is on a separate page that should not be available otherwise.</source>
+        <target>Muestra la página de error 404 si la URL no contiene un alias de producto. Usa esta opción si el lector está en una página independiente que solo debe estar disponible cuando haya un producto que mostrar.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_method.0">
         <source>Checkout method</source>
@@ -91,21 +103,27 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_loginRequired.0">
         <source>Require login</source>
+        <target>Requerir inicio de sesión</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_loginRequired.1">
         <source>A member login is required to view this page (e.g. if the order belongs to a member).</source>
+        <target>Para ver esta página es necesario iniciar sesión como miembro, por ejemplo, si el pedido pertenece a un miembro.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_transaction_cancelled.0">
         <source>Status for canceled transaction</source>
+        <target>Estado de la transacción cancelada</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_transaction_cancelled.1">
         <source>If an order is unpaid, allow users to cancel an order and set this payment status.</source>
+        <target>Permite al usuario cancelar un pedido pendiente de pago y le asigna este estado de pago.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_login_jumpTo.0">
         <source>Login page</source>
+        <target>Página de inicio de sesión</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_login_jumpTo.1">
         <source>Select the page where a member can login.</source>
+        <target>Selecciona la página donde los miembros pueden iniciar sesión.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_addProductJumpTo.0">
         <source>Add product jump to page</source>
@@ -141,21 +159,27 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.0">
         <source>Skip checkout steps</source>
+        <target>Omitir pasos de la tramitación del pedido</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.1">
         <source>Enable individual options to skip certain checkout steps if possible</source>
+        <target>Activa las opciones que permiten omitir determinados pasos de la tramitación del pedido cuando sea posible.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.billing_address">
         <source>Use member address as billing address if user is logged in</source>
+        <target>Usar la dirección del miembro como dirección de facturación si ha iniciado sesión</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.shipping_address">
         <source>Always use billing address as shipping address</source>
+        <target>Usar siempre la dirección de facturación como dirección de envío</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.shipping_method">
         <source>Skip shipping step if only one shippig method is available</source>
+        <target>Omitir el paso de envío si solo hay un método de envío disponible</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_skippable.payment_method">
         <source>Skip payment step if only one payment method is available</source>
+        <target>Omitir el paso de pago si solo hay un método de pago disponible</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.0">
         <source>Order conditions form</source>
@@ -163,12 +187,15 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.1">
         <source>Configure custom forms that are display in the checkout process (e.g. for your order terms and conditions).</source>
+        <target>Configura formularios personalizados para mostrar durante la tramitación del pedido, por ejemplo, las condiciones de compra.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.form.0">
         <source>Form</source>
+        <target>Formulario</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.step.0">
         <source>Checkout Step</source>
+        <target>Paso de la tramitación del pedido</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.step.address">
         <source>Address</source>
@@ -184,6 +211,7 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.step._summary">
         <source>Summary (Products in Cart)</source>
+        <target>Resumen (productos en la cesta)</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.position.0">
         <source>Position</source>
@@ -195,27 +223,35 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types.1">
         <source>You can restrict this checkout form to certain product types. If the cart contains a product type you have not selected, the checkout form is not shown.</source>
+        <target>Puedes limitar este formulario a determinados tipos de producto. Si la cesta contiene un tipo de producto que no has seleccionado, el formulario no se muestra.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types_condition.0">
         <source>Product type condition</source>
+        <target>Condición por tipo de producto</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types_condition.1">
         <source>Select how the product type filter should be applied.</source>
+        <target>Selecciona cómo se debe aplicar el filtro por tipo de producto.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types_condition.oneAvailable">
         <source>Enable if one of these product types is in cart</source>
+        <target>Activar si la cesta contiene al menos uno de estos tipos de producto</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types_condition.onlyAvailable">
         <source>Enable if only these product types are in cart</source>
+        <target>Activar si la cesta solo contiene productos de estos tipos</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.product_types_condition.allAvailable">
         <source>Enable if all these product types are in cart</source>
+        <target>Activar si la cesta contiene todos estos tipos de producto</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.position.before">
         <source>Before step</source>
+        <target>Antes del paso</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions.position.after">
         <source>After step</source>
+        <target>Después del paso</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_emptyMessage.0">
         <source>Define empty message</source>
@@ -307,9 +343,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_filterQuery.0">
         <source>Filter Query</source>
+        <target>Consulta de filtrado</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterQuery.1">
         <source>Enter a product query to filter the products. See the help wizard for details about the syntax.</source>
+        <target>Introduce una consulta para filtrar los productos. Consulta la ayuda para conocer la sintaxis.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterFields.0">
         <source>Enabled filters</source>
@@ -321,9 +359,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_filterKey.0">
         <source>Filter key (optional)</source>
+        <target>Clave de filtro (opcional)</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterKey.1">
         <source>Enter an optional key to link filters and product lists.</source>
+        <target>Introduce una clave opcional para vincular los filtros con las listas de productos.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterHideSingle.0">
         <source>Hide single options</source>
@@ -335,9 +375,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_enableSearch.0">
         <source>Show search field</source>
+        <target>Mostrar el campo de búsqueda</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_enableSearch.1">
         <source>Show the search input field in the filter module.</source>
+        <target>Muestra el campo de búsqueda en el módulo de filtrado.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_searchFields.0">
         <source>Enabled search fields</source>
@@ -389,9 +431,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_guest_jumpTo.0">
         <source>Checkout Jump to page for guests</source>
+        <target>Página de tramitación del pedido para invitados</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_checkout_guest_jumpTo.1">
         <source>Override the checkout jump to page if no member is logged in.</source>
+        <target>Usa esta página de tramitación del pedido si ningún miembro ha iniciado sesión.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_listingSortField.0">
         <source>Initial sorting field</source>
@@ -427,9 +471,11 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_notifications.0">
         <source>Order notifications</source>
+        <target>Notificaciones de pedido</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_notifications.1">
         <source>Send one or multiple notifications when the order is placed.</source>
+        <target>Envía una o varias notificaciones al realizar el pedido.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_order_conditions_legend">
         <source>Order conditions form</source>
@@ -437,6 +483,7 @@
       </trans-unit>
       <trans-unit id="tl_content.reference_legend">
         <source>Reference page</source>
+        <target>Página de referencia</target>
       </trans-unit>
       <trans-unit id="tl_content.sortingDirection.ASC">
         <source>ASC</source>
@@ -448,33 +495,43 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.0">
         <source>Filter configuration</source>
+        <target>Configuración del filtro</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.1">
         <source>Please configure the cumulative filter fields.</source>
+        <target>Configura los campos del filtro acumulativo.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.attribute.0">
         <source>Attribute</source>
+        <target>Atributo</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.queryType.0">
         <source>Query Type</source>
+        <target>Tipo de consulta</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.queryType.and">
         <source>AND</source>
+        <target>Y</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.queryType.or">
         <source>OR</source>
+        <target>O</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.matchCount.0">
         <source>Number of results</source>
+        <target>Número de resultados</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.matchCount.none">
         <source>Do not show</source>
+        <target>No mostrar</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.matchCount.all">
         <source>Show total</source>
+        <target>Mostrar el total</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_cumulativeFields.matchCount.new">
         <source>Show difference</source>
+        <target>Mostrar la diferencia</target>
       </trans-unit>
     </body>
   </file>

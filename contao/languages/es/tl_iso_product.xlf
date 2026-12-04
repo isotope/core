@@ -19,6 +19,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.type.0">
         <source>Product type</source>
+        <target>Tipo de producto</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.type.1">
         <source>Select your product type. Product types are defined in the store configuration.</source>
@@ -26,9 +27,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.fallback.0">
         <source>Default variant</source>
+        <target>Variante predeterminada</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.fallback.1">
         <source>Click here if this variant should be pre-selected by default.</source>
+        <target>Marca esta casilla para preseleccionar esta variante de forma predeterminada.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.alias.0">
         <source>Alias</source>
@@ -48,9 +51,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.gtin.0">
         <source>GTIN (Global Trade Item Number)</source>
+        <target>GTIN (número mundial de artículo comercial)</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.gtin.1">
         <source>Please enter a unique GTIN (or EAN number).</source>
+        <target>Introduce un GTIN (o código EAN) único.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.sku.0">
         <source>SKU</source>
@@ -70,9 +75,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.shipping_price.0">
         <source>Shipping price</source>
+        <target>Precio de envío</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.shipping_price.1">
         <source>Please enter the shipping price for this product. This can be used to calculate shipping cost.</source>
+        <target>Introduce el precio de envío de este producto. Se puede usar para calcular los gastos de envío.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.teaser.0">
         <source>Teaser</source>
@@ -92,9 +99,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.meta_title.0">
         <source>Meta title</source>
+        <target>Metatítulo</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.meta_title.1">
         <source>Meta title is used as page title in the product detail view. If you leave it empty, the product name will be used.</source>
+        <target>El metatítulo se usa como título de la página de detalle del producto. Si lo dejas vacío, se usará el nombre del producto.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.meta_description.0">
         <source>Meta description</source>
@@ -110,6 +119,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.price.1">
         <source>Please enter the price(s) for this product and select the tax class.</source>
+        <target>Introduce los precios del producto y selecciona la clase fiscal.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.shipping_exempt.0">
         <source>Exempt from shipping</source>
@@ -121,9 +131,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.shipping_pickup.0">
         <source>Pickup only</source>
+        <target>Solo recogida</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.shipping_pickup.1">
         <source>Check if item can only be picked up (such as fresh or oversized products).</source>
+        <target>Marca esta casilla si el producto solo se puede recoger, por ejemplo, si es fresco o voluminoso.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.baseprice.0">
         <source>Base price amount</source>
@@ -147,12 +159,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.protected.1">
         <source>Show the product to certain member groups only.</source>
+        <target>Muestra el producto solo a determinados grupos de miembros.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.groups.0">
         <source>Allowed member groups</source>
+        <target>Grupos de miembros autorizados</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.groups.1">
         <source>These groups will be able to see the product.</source>
+        <target>Los miembros de estos grupos podrán ver el producto.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.cssID.0">
         <source>CSS ID/class</source>
@@ -204,6 +219,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.hitCount.0">
         <source>Hit counter</source>
+        <target>Contador de visitas</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.mmSrc">
         <source>Preview</source>
@@ -275,24 +291,31 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.children.0">
         <source>Edit variants</source>
+        <target>Editar variantes</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.children.1">
         <source>Edit variants of product ID %s</source>
+        <target>Editar las variantes del producto con ID %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.filter">
         <source>Dynamic filters</source>
+        <target>Filtros dinámicos</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.filter_noimages">
         <source>Without images</source>
+        <target>Sin imágenes</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.filter_nocategory">
         <source>Without categories</source>
+        <target>Sin categorías</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.sorting">
         <source>Sort in category</source>
+        <target>Ordenar dentro de la categoría</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.prices.0">
         <source>Advanced prices</source>
+        <target>Precios avanzados</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.prices.price_tiers.0">
         <source>Price Tiers</source>
@@ -312,12 +335,15 @@
       </trans-unit>
       <trans-unit id="tl_iso_product.prices.rule.0">
         <source>Rule condition</source>
+        <target>Condición de la regla</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.prices.rule.1">
         <source>Apply price if this rule matches.</source>
+        <target>Aplica este precio si se cumple la regla.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.prices.apply_and_close">
         <source>Apply and close</source>
+        <target>Aplicar y cerrar</target>
       </trans-unit>
       <trans-unit id="tl_iso_product.related.0">
         <source>Related products</source>

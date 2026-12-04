@@ -3,6 +3,7 @@
     <body>
       <trans-unit id="tl_iso_config.tableLabel">
         <source>Shop Configuration</source>
+        <target>Configuración de la tienda</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.name.0">
         <source>Configuration Name</source>
@@ -10,6 +11,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.name.1">
         <source>Please enter a name for your configuration. This is only used for back end reference.</source>
+        <target>Introduce un nombre para la configuración. Solo se usa como referencia en el panel de administración.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.label.0">
         <source>Label</source>
@@ -89,6 +91,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.city.1">
         <source>Please enter the name of the city.</source>
+        <target>Introduce el nombre de la ciudad.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.subdivision.0">
         <source>State</source>
@@ -96,6 +99,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.subdivision.1">
         <source>Please enter the name of the state.</source>
+        <target>Introduce el nombre del estado o provincia.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.country.0">
         <source>Country</source>
@@ -123,51 +127,67 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.bankName.0">
         <source>Bank name</source>
+        <target>Nombre del banco</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankName.1">
         <source>Please enter your bank name.</source>
+        <target>Introduce el nombre de tu banco.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankAccount.0">
         <source>Bank account number (IBAN)</source>
+        <target>Número de cuenta bancaria (IBAN)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankAccount.1">
         <source>Please enter your bank account number (IBAN).</source>
+        <target>Introduce tu número de cuenta bancaria (IBAN).</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankCode.0">
         <source>Bank code (BIC/SWIFT)</source>
+        <target>Código bancario (BIC/SWIFT)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bankCode.1">
         <source>Please enter your bank code (BIC/SWIFT).</source>
+        <target>Introduce tu código bancario (BIC/SWIFT).</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxNumber.0">
         <source>Tax number</source>
+        <target>Número de identificación fiscal</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxNumber.1">
         <source>Here you can enter your tax number.</source>
+        <target>Introduce tu número de identificación fiscal.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.0">
         <source>Address fields</source>
+        <target>Campos de dirección</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.1">
         <source>Select the fields for a billing and shipping address when checking out.</source>
+        <target>Selecciona los campos de las direcciones de facturación y envío durante la tramitación del pedido.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.billing.0">
         <source>For billing address</source>
+        <target>Para la dirección de facturación</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.shipping.0">
         <source>For shipping address</source>
+        <target>Para la dirección de envío</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.disabled">
         <source>Disabled</source>
+        <target>Desactivado</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.enabled">
         <source>Enabled (not mandatory)</source>
+        <target>Activado (opcional)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.address_fields.mandatory">
         <source>Enabled (mandatory)</source>
+        <target>Activado (obligatorio)</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.billing_country.0">
         <source>Default billing country</source>
+        <target>País de facturación predeterminado</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.billing_country.1">
         <source>Select a default country for new billing addresses.</source>
@@ -175,6 +195,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_country.0">
         <source>Default shipping country</source>
+        <target>País de envío predeterminado</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_country.1">
         <source>Select a default country for new shipping addresses.</source>
@@ -182,15 +203,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.billing_countries.0">
         <source>Available billing countries</source>
+        <target>Países de facturación disponibles</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.billing_countries.1">
         <source>Select the countries you want to allow for checkout billing address. Select none to allow all countries.</source>
+        <target>Selecciona los países que se admitirán en la dirección de facturación al tramitar el pedido. Si no seleccionas ninguno, se admitirán todos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_countries.0">
         <source>Available shipping countries</source>
+        <target>Países de envío disponibles</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_countries.1">
         <source>Select the countries you want to allow for checkout shipping address. Select none to allow all countries.</source>
+        <target>Selecciona los países que se admitirán en la dirección de envío al tramitar el pedido. Si no seleccionas ninguno, se admitirán todos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.limitMemberCountries.0">
         <source>Limit member countries</source>
@@ -206,6 +231,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_ids.1">
         <source>Select one or more shipping methods for the checkout.</source>
+        <target>Selecciona uno o varios métodos de envío para la tramitación del pedido.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_ids.0">
         <source>Payment methods</source>
@@ -213,21 +239,27 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_ids.1">
         <source>Select one or more payment methods for the checkout.</source>
+        <target>Selecciona uno o varios métodos de pago para la tramitación del pedido.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.0">
         <source>Price display</source>
+        <target>Visualización de precios</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.1">
         <source>Select if you want to display net or gross prices in your shop. See the help wizard for more information.</source>
+        <target>Elige si la tienda debe mostrar los precios con o sin impuestos. Consulta la ayuda para obtener más información.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxCalculation.0">
         <source>Tax calculation</source>
+        <target>Cálculo de impuestos</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.taxCalculation.1">
         <source>Select the tax calculation mode.</source>
+        <target>Selecciona el modo de cálculo de impuestos.</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.currencyFormat.0">
         <source>Price formatting</source>
+        <target>Formato del precio</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.currencyFormat.1">
         <source>Choose a formatting for prices.</source>
@@ -323,18 +355,23 @@
       </trans-unit>
       <trans-unit id="tl_iso_config.checkout_legend">
         <source>Checkout – Address</source>
+        <target>Tramitación del pedido – Dirección</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.shipping_legend">
         <source>Checkout – Shipping</source>
+        <target>Tramitación del pedido – Envío</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.payment_legend">
         <source>Checkout – Payment</source>
+        <target>Tramitación del pedido – Pago</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.bank_legend">
         <source>Bank details</source>
+        <target>Datos bancarios</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.price_legend">
         <source>Price display &amp; currency formatting</source>
+        <target>Visualización de precios y formato de moneda</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.converter_legend">
         <source>Currency conversion</source>

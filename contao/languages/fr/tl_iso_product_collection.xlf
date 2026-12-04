@@ -7,6 +7,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.recordLabel">
         <source>Order #%s</source>
+        <target>Commande n° %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.id.0">
         <source>ID</source>
@@ -38,6 +39,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.transaction_status.1">
         <source>Select the payment status of this order.</source>
+        <target>Sélectionnez le statut de paiement de cette commande.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.transaction_status.2">
         <source>Payment</source>
@@ -49,6 +51,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.delivery_status.1">
         <source>Select the delivery status of this order.</source>
+        <target>Sélectionnez le statut de livraison de cette commande.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.delivery_status.2">
         <source>Shipping</source>
@@ -60,6 +63,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.source_collection_id.0">
         <source>Source (Cart ID)</source>
+        <target>Origine (identifiant du panier)</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.date_paid.0">
         <source>Payment date</source>
@@ -79,9 +83,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.sendNotification.0">
         <source>Send a notification</source>
+        <target>Envoyer une notification</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.sendNotification.1">
         <source>Send an extra notification when saving this record.</source>
+        <target>Envoie une notification supplémentaire lors de l’enregistrement.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification.0">
         <source>Notification</source>
@@ -89,18 +95,23 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification.1">
         <source>Choose a notification that will be sent when saving this record.</source>
+        <target>Choisissez la notification à envoyer lors de l’enregistrement.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification_shipping_tracking.0">
         <source>Tracking numbers</source>
+        <target>Numéros de suivi</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification_shipping_tracking.1">
         <source>Here you can enter the shipping tracking information. Use the &lt;em&gt;##order_status_tracking_numbers##&lt;/em&gt; and/or &lt;em&gt;##order_status_tracking_urls##&lt;/em&gt; simple token in the notification.</source>
+        <target>Saisissez les informations de suivi de l’expédition. Dans la notification, utilisez le jeton simple &lt;em&gt;##order_status_tracking_numbers##&lt;/em&gt;, le jeton &lt;em&gt;##order_status_tracking_urls##&lt;/em&gt; ou les deux.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification_customer_notes.0">
         <source>Customer notes</source>
+        <target>Notes pour le client</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.notification_customer_notes.1">
         <source>Here you can enter a message to the customer for this status update. Use the &lt;em&gt;##order_status_notes##&lt;/em&gt; simple token in the notification.</source>
+        <target>Saisissez un message destiné au client pour ce changement de statut. Dans la notification, utilisez le jeton simple &lt;em&gt;##order_status_notes##&lt;/em&gt;.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.config_id.0">
         <source>Shop configuration</source>
@@ -156,9 +167,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.details.0">
         <source>View Order</source>
+        <target>Consulter la commande</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.details.1">
         <source>View line items, summary and transactions for order ID %s</source>
+        <target>Consulter les articles, le récapitulatif et les transactions de la commande d’identifiant %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show.0">
         <source>Order Details</source>
@@ -170,15 +183,19 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_billing.0">
         <source>Billing Address Details</source>
+        <target>Détails de l’adresse de facturation</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_billing.1">
         <source>Show details of billing address for order ID %s</source>
+        <target>Consulter les détails de l’adresse de facturation de la commande d’identifiant %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_shipping.0">
         <source>Shipping Address Details</source>
+        <target>Détails de l’adresse d’expédition</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_shipping.1">
         <source>Show details of shipping address for order ID %s</source>
+        <target>Consulter les détails de l’adresse d’expédition de la commande d’identifiant %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.documents.0">
         <source>Documents</source>
@@ -186,6 +203,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.documents.1">
         <source>List documents of order ID %s</source>
+        <target>Afficher les documents de la commande d’identifiant %s</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.orderStatusUpdate">
         <source>The status of your order has been updated.</source>
@@ -193,18 +211,23 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.orderStatusNotificationSuccess">
         <source>Notifications (e.g. email to client) have been sent. Check the system log if they were delivered successfully.</source>
+        <target>Les notifications (par exemple un e-mail au client) ont été envoyées. Consultez le journal système pour vérifier leur remise.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.orderStatusNotificationError">
         <source>Notifications (e.g. email to client) could not be sent. Check the system log for details.</source>
+        <target>Les notifications (par exemple un e-mail au client) n’ont pas pu être envoyées. Consultez le journal système pour en savoir plus.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.noEmailData">
         <source>No additional email data available.</source>
+        <target>Aucune donnée supplémentaire sur les e-mails n’est disponible.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.updateOrderStatus">
         <source>Update order status</source>
+        <target>Mettre à jour le statut de la commande</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.noLogData">
         <source>No order logs are available.</source>
+        <target>Aucune entrée du journal n’est disponible pour cette commande.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.status_legend">
         <source>Order status</source>
@@ -212,6 +235,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.log_legend">
         <source>Order log</source>
+        <target>Journal de la commande</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.details_legend">
         <source>Order details</source>
@@ -219,9 +243,11 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.show_legend">
         <source>Order information</source>
+        <target>Informations sur la commande</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.transaction_legend">
         <source>Transactions</source>
+        <target>Transactions</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.email_legend">
         <source>Email data</source>
@@ -233,6 +259,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.billing_address_empty">
         <source>This order does not have any billing address data.</source>
+        <target>Cette commande ne contient aucune adresse de facturation.</target>
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.shipping_address_legend">
         <source>Shipping address data</source>
@@ -240,6 +267,7 @@
       </trans-unit>
       <trans-unit id="tl_iso_product_collection.shipping_address_empty">
         <source>This order does not have any shipping address data.</source>
+        <target>Cette commande ne contient aucune adresse d’expédition.</target>
       </trans-unit>
     </body>
   </file>
