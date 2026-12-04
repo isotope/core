@@ -14,29 +14,9 @@
       <trans-unit id="ERR.invalidRuleCondition">
         <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
       </trans-unit>
-      <trans-unit id="ERR.noStoreConfigurationSet">
-        <source>No store configuration available</source>
-        <target>Mağaza yapılandırması yok</target>
-      </trans-unit>
-      <trans-unit id="ERR.noDefaultStoreConfiguration">
-        <source>Please create a default store configuration.</source>
-        <target>Lütfen bir varsayılan mağaza yapılandırması oluşturun.</target>
-      </trans-unit>
       <trans-unit id="ERR.emptyOrderHistory">
         <source>You have not yet placed any orders.</source>
         <target>Henüz bir sipariş vermedin.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderNotFound">
-        <source>The requested order was not found.</source>
-        <target>İstenen sipariş bulunamadı.</target>
-      </trans-unit>
-      <trans-unit id="ERR.isoLoginRequired">
-        <source>You must be logged in to checkout.</source>
-        <target>Ödeme yapmak için giriş yapmalısınız.</target>
-      </trans-unit>
-      <trans-unit id="ERR.variantDuplicate">
-        <source>A variant with this attributes is already available. Please select another combination.</source>
-        <target>Bu özelliklere sahip bir çeşit zaten mevcuttur. Lütfen başka bir kombinasyon seçin.</target>
       </trans-unit>
       <trans-unit id="ERR.discount">
         <source>Please enter whole numbers or decimals signed with + or - and optionally with a percentage.</source>
@@ -45,10 +25,6 @@
       <trans-unit id="ERR.surcharge">
         <source>Please enter whole numbers or decimals optionally with a percentage.</source>
         <target>Lütfen tam sayıları veya ondalık sayıları isteğe bağlı olarak yüzde cinsinden girin.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderFailed">
-        <source>Checkout failed. Please try again or choose another payment method.</source>
-        <target>Ödeme başarısız oldu. Lütfen tekrar deneyin veya başka bir ödeme yöntemi seçin.</target>
       </trans-unit>
       <trans-unit id="ERR.noAddressBookEntries">
         <source>You have no address book entries.</source>
@@ -62,21 +38,9 @@
         <source>This image has already been assigned to the fallback language.</source>
         <target>Bu resim, geri dönüşüm diline zaten atandı.</target>
       </trans-unit>
-      <trans-unit id="ERR.datepickerRgxp">
-        <source>Select an appropriate field validation (date, time, date and time) to enable the date picker.</source>
-        <target>Tarih seçiciyi etkinleştirmek için uygun bir alan doğrulama (tarih, saat, tarih ve saat) seçin.</target>
-      </trans-unit>
-      <trans-unit id="ERR.checkoutNotAllowed">
-        <source>User checkout not allowed</source>
-        <target>Kullanıcının ödemesine izin verilmiyor</target>
-      </trans-unit>
       <trans-unit id="ERR.collectionItemNotAvailable">
         <source>This product is no longer available.</source>
         <target>Bu ürün artık mevcut değil.</target>
-      </trans-unit>
-      <trans-unit id="ERR.collectionErrorInItems">
-        <source>There are errors in your products.</source>
-        <target>Ürünlerinizde hatalar var.</target>
       </trans-unit>
       <trans-unit id="ERR.cartErrorInItems">
         <source>Please resolve the errors in your cart before checking out.</source>
@@ -85,9 +49,6 @@
       <trans-unit id="ERR.cumulativeDuplicateAttribute">
         <source>You cannot configure the same attribute multiple times.</source>
         <target>Aynı özniteliği birden fazla düzenleyemezsiniz.</target>
-      </trans-unit>
-      <trans-unit id="ERR.rangeAttributeMax">
-        <source>Please select an &quot;Attribute to&quot; on row %s.</source>
       </trans-unit>
       <trans-unit id="PTY.iso_products.0">
         <source>Isotope Products</source>
@@ -102,10 +63,6 @@
       <trans-unit id="MSC.filterByPages">
         <source>Products of category</source>
       </trans-unit>
-      <trans-unit id="MSC.noVariants">
-        <source>There are no variants for this product.</source>
-        <target>Bu ürün için herhangi bir çeşit bulunmamaktadır.</target>
-      </trans-unit>
       <trans-unit id="MSC.copyFallback">
         <source>Duplicate Fallback</source>
         <target>Yedek Çoğalt</target>
@@ -113,10 +70,6 @@
       <trans-unit id="MSC.orderDetailsHeadline">
         <source>Order no %s / %s</source>
         <target>Sipariş no %s / %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_processing">
-        <source>Your payment is being processed. Please be patient...</source>
-        <target>Ödemeniz işleniyor. Lütfen sabırlı olun...</target>
       </trans-unit>
       <trans-unit id="MSC.payment_failed">
         <source>Unfortunately, the payment was not successful. Please try again to complete your payment.</source>
@@ -133,10 +86,6 @@
       <trans-unit id="MSC.payment_cancel">
         <source>Cancel order</source>
       </trans-unit>
-      <trans-unit id="MSC.mmNoUploads">
-        <source>No files uploaded.</source>
-        <target>Hiçbir dosya yüklenmedi.</target>
-      </trans-unit>
       <trans-unit id="MSC.mmUnknownError">
         <source>The file could not be uploaded for unknown reason. Please check the system log.</source>
         <target>Dosya bilinmeyen bir nedenle yüklenemedi. Lütfen sistem günlüğünü kontrol edin.</target>
@@ -148,14 +97,6 @@
       <trans-unit id="MSC.mmUpload">
         <source>Upload files</source>
         <target>Dosyaları yükle</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableRecords">
-        <source>Some records could not be deleted.</source>
-        <target>Bazı kayıtlar silinemedi.</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableUnpublished">
-        <source>Some records could not be deleted and have been unpublished instead.</source>
-        <target>Bazı kayıtlar silinemedi ve bunun yerine yayınlanmamış durumda.</target>
       </trans-unit>
       <trans-unit id="MSC.quantity">
         <source>Quantity</source>
@@ -217,10 +158,6 @@
         <source>No products have been found.</source>
         <target>Hiçbir ürün bulunamadı.</target>
       </trans-unit>
-      <trans-unit id="MSC.previousStep">
-        <source>Back</source>
-        <target>Geri</target>
-      </trans-unit>
       <trans-unit id="MSC.nextStep">
         <source>Continue</source>
         <target>Devam et</target>
@@ -228,14 +165,6 @@
       <trans-unit id="MSC.confirmOrder">
         <source>Order</source>
         <target>Sipariş</target>
-      </trans-unit>
-      <trans-unit id="MSC.noCategoriesAssociated">
-        <source>No categories are associated with this product.</source>
-        <target>Bu üründe kategori bulunmamaktadır.</target>
-      </trans-unit>
-      <trans-unit id="MSC.labelSubmit">
-        <source>Submit</source>
-        <target>Gönder</target>
       </trans-unit>
       <trans-unit id="MSC.noItemsInCart">
         <source>There are no items in your cart.</source>
@@ -252,14 +181,6 @@
       <trans-unit id="MSC.reorderConfirmation">
         <source>The products have been added to your shopping cart.</source>
       </trans-unit>
-      <trans-unit id="MSC.editProductLinkTitle">
-        <source>Edit %s</source>
-        <target>Düzenle %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.editProductLinkText">
-        <source>Edit</source>
-        <target>Düzenle</target>
-      </trans-unit>
       <trans-unit id="MSC.removeProductLinkText">
         <source>Remove</source>
         <target>Sil</target>
@@ -272,14 +193,6 @@
         <source>Order Subtotal: </source>
         <target>Sipariş Ara Tutarı:</target>
       </trans-unit>
-      <trans-unit id="MSC.shippingLabel">
-        <source>Shipping (%s)</source>
-        <target>Nakliye (%s)</target>
-      </trans-unit>
-      <trans-unit id="MSC.paymentLabel">
-        <source>Payment (%s)</source>
-        <target>Ödeme (%s)</target>
-      </trans-unit>
       <trans-unit id="MSC.grandTotalLabel">
         <source>Order Total: </source>
         <target>Sipariş Toplamı:</target>
@@ -291,14 +204,6 @@
       <trans-unit id="MSC.noShippingModules">
         <source>No shipping options are currently available.</source>
         <target>Şu anda hiçbir nakliye seçeneği mevcut değildir.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrderEmails">
-        <source>No orders emails found.</source>
-        <target>Hiçbir sipariş e-postası bulunamadı.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrders">
-        <source>No orders found.</source>
-        <target>Sipariş bulunamadı.</target>
       </trans-unit>
       <trans-unit id="MSC.cartBT">
         <source>Shopping Cart</source>
@@ -317,10 +222,6 @@
       </trans-unit>
       <trans-unit id="MSC.deliveryStatusHeadline">
         <source>Delivery Status: %s</source>
-      </trans-unit>
-      <trans-unit id="MSC.checkboutStepBack">
-        <source>Go back to step &quot;%s&quot;</source>
-        <target>&quot;%s&quot; adımına dön</target>
       </trans-unit>
       <trans-unit id="MSC.createNewAddressLabel">
         <source>Create New Address</source>
@@ -357,10 +258,6 @@
         <source>Do you really want to delete this address? This cannot be undone.</source>
         <target>Bu adresi gerçekten silmek istiyor musun? Bu geri alınamaz.</target>
       </trans-unit>
-      <trans-unit id="MSC.iso_invoice_title">
-        <source>Invoice</source>
-        <target>Fatura</target>
-      </trans-unit>
       <trans-unit id="MSC.iso_order_date">
         <source>Order date</source>
         <target>Sipariş tarihi</target>
@@ -368,10 +265,6 @@
       <trans-unit id="MSC.iso_order_document_number">
         <source>Order number</source>
         <target>Sipariş tarihi</target>
-      </trans-unit>
-      <trans-unit id="MSC.iso_order_status">
-        <source>Order status</source>
-        <target>Sipariş durumu</target>
       </trans-unit>
       <trans-unit id="MSC.iso_transaction_status">
         <source>Payment status</source>
@@ -446,18 +339,6 @@
         <source>Please click on the &quot;Pay now&quot; button to continue.</source>
         <target>Devam etmek için &quot;Şimdi öde&quot; tuşuna basın</target>
       </trans-unit>
-      <trans-unit id="MSC.paypalTransaction">
-        <source>Transaction ID: %s</source>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionOnline">
-        <source>You can view this PayPal transaction online.</source>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionButton">
-        <source>Open Website</source>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionDetails">
-        <source>PayPal transaction from %s</source>
-      </trans-unit>
       <trans-unit id="MSC.productSingle">
         <source>1 Product</source>
         <target>1 Ürün</target>
@@ -490,26 +371,6 @@
       <trans-unit id="MSC.member_address_error">
         <source>Your member address cannot be used or is missing required information.</source>
       </trans-unit>
-      <trans-unit id="MSC.shipping_method_message">
-        <source>Select a shipping method.</source>
-        <target>Bir nakliye şekli seçin</target>
-      </trans-unit>
-      <trans-unit id="MSC.shipping_method_missing">
-        <source>Please select a shipping method.</source>
-        <target>Lütfen bir nakliye şekli seçin</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_message">
-        <source>Enter your payment information.</source>
-        <target>Ödeme bilgilerinizi girin.</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_missing">
-        <source>Please select a payment method.</source>
-        <target>Lütfen bir ödeme şekli seçin.</target>
-      </trans-unit>
-      <trans-unit id="MSC.order_review_message">
-        <source>Review and confirm your order details.</source>
-        <target>Sipariş ayrıntılarınızı gözden geçirin ve onaylayın.</target>
-      </trans-unit>
       <trans-unit id="MSC.checkout_address">
         <source>Address</source>
         <target>Adres</target>
@@ -521,10 +382,6 @@
       <trans-unit id="MSC.checkout_payment">
         <source>Payment</source>
         <target>Ödeme</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkout_review">
-        <source>Review</source>
-        <target>Gözden Geçirme</target>
       </trans-unit>
       <trans-unit id="MSC.billing_address">
         <source>Billing Address</source>
@@ -558,57 +415,9 @@
         <source>Change</source>
         <target>Değiştir</target>
       </trans-unit>
-      <trans-unit id="MSC.cc_num">
-        <source>Credit card number</source>
-        <target>Kredi Kartı Numarası</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_type">
-        <source>Credit card type</source>
-        <target>Kredi Kartı tipi</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_ccv">
-        <source>CCV number (3 or 4 digit code)</source>
-        <target>CCV - güvenlik numarası (3 ya da 4 rakam olur)</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_month">
-        <source>Expiration month</source>
-        <target>Son kullanma ayı</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_year">
-        <source>Expiration year</source>
-        <target>Son kullanma yılı</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNotFound">
-        <source>Payment module not found!</source>
-        <target>Ödeme modülü bulunamadı!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNotFound">
-        <source>Shipping module not found!</source>
-        <target>Nakliye modülü bulunamadı!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNoInfo">
-        <source>This payment module does not provide additional information.</source>
-        <target>Bu ödeme modülü ek bilgi sağlamıyor.</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNoInfo">
-        <source>This shipping module does not provide additional information.</source>
-        <target>Bu nakliye modülü ek bilgi sağlamıyor.</target>
-      </trans-unit>
       <trans-unit id="MSC.useDefault">
         <source>Use default value</source>
         <target>Varsayılan değeri kullan</target>
-      </trans-unit>
-      <trans-unit id="MSC.activeStep">
-        <source>active step: </source>
-        <target>geçerli adım:</target>
-      </trans-unit>
-      <trans-unit id="MSC.loadingProductData">
-        <source>Loading product data …</source>
-        <target>Ürün bilgisi yükleniyor...</target>
-      </trans-unit>
-      <trans-unit id="MSC.templatesConfig">
-        <source>Store Config &quot;%s&quot;</source>
-        <target>Mağaza Yapılandırması &quot;%s&quot;</target>
       </trans-unit>
       <trans-unit id="MSC.splittedTaxRate">
         <source>Splitted</source>
@@ -617,34 +426,6 @@
       <trans-unit id="MSC.newOrders">
         <source>You have %s order(s) with status &quot;%s&quot;</source>
         <target>&quot;%s&quot; durumunda %s sipariş(ler)iniz var</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkoutStep">
-        <source>Step %s of %s (%s) - </source>
-        <target>%s adımdan %s  (%s) -</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.minutes">
-        <source>Minutes</source>
-        <target>Dakika</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.hours">
-        <source>Hours</source>
-        <target>Saat</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.days">
-        <source>Days</source>
-        <target>Gün</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.weeks">
-        <source>Weeks</source>
-        <target>Hafta</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.months">
-        <source>Months</source>
-        <target>Ay</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.years">
-        <source>Years</source>
-        <target>Yıl</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.0">
         <source>Welcome to Isotope eCommerce (Version: %s)</source>
@@ -856,14 +637,6 @@
       <trans-unit id="CTE.iso_relatedproducts.1">
         <source>List products related to the current one.</source>
         <target>Geçerli ürünle ilgili ürünleri listeleyin.</target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.0">
-        <source>Messages</source>
-        <target>Mesajlar</target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.1">
-        <source>Displays all Isotope messages if they have not been displayed elsewhere.</source>
-        <target>Başka bir yerde gösterilmediyse, tüm Isotope mesajlarını görüntüler.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_shipping.flat.0">
         <source>Flat-price shipping</source>

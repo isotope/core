@@ -85,17 +85,13 @@
         <source>Tax number entered in store config.</source>
         <target>Codice fiscale inserito nella configurazione del negozio.</target>
       </trans-unit>
-      <trans-unit id="nc_tokens.iso_order.log_shipping_tracking">
+      <trans-unit id="nc_tokens.iso_order.order_status_tracking_numbers">
         <source>Shipping tracking entered in order status log.</source>
         <target>Tracciamento della spedizione inserito nel registro dello stato dell&apos;ordine.</target>
       </trans-unit>
-      <trans-unit id="nc_tokens.iso_order.log_customer_notes">
+      <trans-unit id="nc_tokens.iso_order.order_status_notes">
         <source>Customer notes entered in order status log.</source>
         <target>Note del cliente inserite nel registro dello stato dell&apos;ordine.</target>
-      </trans-unit>
-      <trans-unit id="nc_tokens.iso_order.collection_*">
-        <source>All the collection/order column fields as stored in the database</source>
-        <target>Tutti i campi della colonna raccolta/ordine come memorizzati nella banca dati</target>
       </trans-unit>
       <trans-unit id="nc_tokens.iso_order.billing_address">
         <source>Formatted billing address.</source>

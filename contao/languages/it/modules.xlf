@@ -37,10 +37,6 @@
         <source>Setup and configure Isotope eCommerce to your needs.</source>
         <target>Installa e configura Isotope eCommerce in base alle tue esigenze.</target>
       </trans-unit>
-      <trans-unit id="FMD.isotope">
-        <source>Isotope eCommerce</source>
-        <target>Isotope eCommerce</target>
-      </trans-unit>
       <trans-unit id="IMD.product">
         <source>Products</source>
         <target>Prodotti</target>

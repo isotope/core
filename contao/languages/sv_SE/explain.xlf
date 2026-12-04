@@ -174,14 +174,6 @@ Välj vilka produktkategorier (sidor) som ska beaktas för produkterna. &lt;br&g
             </table>
         ]]></source>
       </trans-unit>
-      <trans-unit id="XPL.checkoutTargetFile">
-        <source>&lt;p class=&quot;tl_help_table&quot;&gt;Use these simple tokens to generate a dynamic file name.&lt;/p&gt;</source>
-        <target>&lt;p class=&quot;tl_help_table&quot;&gt;Använd dessa enkla tokens för att skapa ett dynamiskt filnamn.&lt;/p&gt;</target>
-      </trans-unit>
-      <trans-unit id="XPL.checkoutTargetFolder">
-        <source>&lt;p class=&quot;tl_help_table&quot;&gt;Use these simple tokens to generate a dynamic folder name.&lt;/p&gt;</source>
-        <target>&lt;p class=&quot;tl_help_table&quot;&gt;Använd dessa enkla tokens för att skapa ett dynamiskt mappnamn.&lt;/p&gt;</target>
-      </trans-unit>
     </body>
   </file>
 </xliff>

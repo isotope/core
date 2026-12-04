@@ -14,30 +14,9 @@
       <trans-unit id="ERR.invalidRuleCondition">
         <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
       </trans-unit>
-      <trans-unit id="ERR.noStoreConfigurationSet">
-        <source>No store configuration available</source>
-        <target>Конфигурация магазина недоступна</target>
-      </trans-unit>
-      <trans-unit id="ERR.noDefaultStoreConfiguration">
-        <source>Please create a default store configuration.</source>
-        <target>Пожалуйста, создайте конфигурацию магазина по умолчанию.</target>
-      </trans-unit>
       <trans-unit id="ERR.emptyOrderHistory">
         <source>You have not yet placed any orders.</source>
         <target>Вы еще не разместили ни одного заказа.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderNotFound">
-        <source>The requested order was not found.</source>
-        <target>Запрашиваемый заказ не найден.</target>
-      </trans-unit>
-      <trans-unit id="ERR.isoLoginRequired">
-        <source>You must be logged in to checkout.</source>
-        <target>Вы должны войти в систему для оформления заказа.</target>
-      </trans-unit>
-      <trans-unit id="ERR.variantDuplicate">
-        <source>A variant with this attributes is already available. Please select another combination.</source>
-        <target>Вариант с этими атрибутами уже есть.
-Пожалуйста, выберите другую комбинацию.</target>
       </trans-unit>
       <trans-unit id="ERR.discount">
         <source>Please enter whole numbers or decimals signed with + or - and optionally with a percentage.</source>
@@ -46,10 +25,6 @@
       <trans-unit id="ERR.surcharge">
         <source>Please enter whole numbers or decimals optionally with a percentage.</source>
         <target>Пожалуйста, введите целые или десятичные числа, или со знаком процента.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderFailed">
-        <source>Checkout failed. Please try again or choose another payment method.</source>
-        <target>Оформление заказа не удалось. Попробуйте еще раз позднее или выберите другой способ оплаты.</target>
       </trans-unit>
       <trans-unit id="ERR.noAddressBookEntries">
         <source>You have no address book entries.</source>
@@ -62,19 +37,9 @@
       <trans-unit id="ERR.imageInFallback">
         <source>This image has already been assigned to the fallback language.</source>
       </trans-unit>
-      <trans-unit id="ERR.datepickerRgxp">
-        <source>Select an appropriate field validation (date, time, date and time) to enable the date picker.</source>
-      </trans-unit>
-      <trans-unit id="ERR.checkoutNotAllowed">
-        <source>User checkout not allowed</source>
-      </trans-unit>
       <trans-unit id="ERR.collectionItemNotAvailable">
         <source>This product is no longer available.</source>
         <target>Товар недоступен.</target>
-      </trans-unit>
-      <trans-unit id="ERR.collectionErrorInItems">
-        <source>There are errors in your products.</source>
-        <target>Ошибки в товарах</target>
       </trans-unit>
       <trans-unit id="ERR.cartErrorInItems">
         <source>Please resolve the errors in your cart before checking out.</source>
@@ -82,9 +47,6 @@
       </trans-unit>
       <trans-unit id="ERR.cumulativeDuplicateAttribute">
         <source>You cannot configure the same attribute multiple times.</source>
-      </trans-unit>
-      <trans-unit id="ERR.rangeAttributeMax">
-        <source>Please select an &quot;Attribute to&quot; on row %s.</source>
       </trans-unit>
       <trans-unit id="PTY.iso_products.0">
         <source>Isotope Products</source>
@@ -99,10 +61,6 @@
       <trans-unit id="MSC.filterByPages">
         <source>Products of category</source>
       </trans-unit>
-      <trans-unit id="MSC.noVariants">
-        <source>There are no variants for this product.</source>
-        <target>Других вариантов товара не найдено.</target>
-      </trans-unit>
       <trans-unit id="MSC.copyFallback">
         <source>Duplicate Fallback</source>
         <target>Удвоенный запас</target>
@@ -110,10 +68,6 @@
       <trans-unit id="MSC.orderDetailsHeadline">
         <source>Order no %s / %s</source>
         <target>Заказ № %s / %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_processing">
-        <source>Your payment is being processed. Please be patient...</source>
-        <target>Ваш платеж обрабатывается. Пожалуйста, подождите...</target>
       </trans-unit>
       <trans-unit id="MSC.payment_failed">
         <source>Unfortunately, the payment was not successful. Please try again to complete your payment.</source>
@@ -130,10 +84,6 @@
       <trans-unit id="MSC.payment_cancel">
         <source>Cancel order</source>
       </trans-unit>
-      <trans-unit id="MSC.mmNoUploads">
-        <source>No files uploaded.</source>
-        <target>Файлы не загружены.</target>
-      </trans-unit>
       <trans-unit id="MSC.mmUnknownError">
         <source>The file could not be uploaded for unknown reason. Please check the system log.</source>
       </trans-unit>
@@ -144,13 +94,6 @@
       <trans-unit id="MSC.mmUpload">
         <source>Upload files</source>
         <target>Загруженные файлы</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableRecords">
-        <source>Some records could not be deleted.</source>
-        <target>Некоторые записи не могут быть удалены.</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableUnpublished">
-        <source>Some records could not be deleted and have been unpublished instead.</source>
       </trans-unit>
       <trans-unit id="MSC.quantity">
         <source>Quantity</source>
@@ -212,10 +155,6 @@
         <source>No products have been found.</source>
         <target>Товаров не найдено.</target>
       </trans-unit>
-      <trans-unit id="MSC.previousStep">
-        <source>Back</source>
-        <target>Назад</target>
-      </trans-unit>
       <trans-unit id="MSC.nextStep">
         <source>Continue</source>
         <target>Продолжить</target>
@@ -223,14 +162,6 @@
       <trans-unit id="MSC.confirmOrder">
         <source>Order</source>
         <target>Заказ</target>
-      </trans-unit>
-      <trans-unit id="MSC.noCategoriesAssociated">
-        <source>No categories are associated with this product.</source>
-        <target>Категории не связаны с этим товаром.</target>
-      </trans-unit>
-      <trans-unit id="MSC.labelSubmit">
-        <source>Submit</source>
-        <target>Отправить</target>
       </trans-unit>
       <trans-unit id="MSC.noItemsInCart">
         <source>There are no items in your cart.</source>
@@ -246,14 +177,6 @@
       <trans-unit id="MSC.reorderConfirmation">
         <source>The products have been added to your shopping cart.</source>
       </trans-unit>
-      <trans-unit id="MSC.editProductLinkTitle">
-        <source>Edit %s</source>
-        <target>Изменить %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.editProductLinkText">
-        <source>Edit</source>
-        <target>Изменить</target>
-      </trans-unit>
       <trans-unit id="MSC.removeProductLinkText">
         <source>Remove</source>
         <target>Удалить</target>
@@ -266,14 +189,6 @@
         <source>Order Subtotal: </source>
         <target>Предварительный итог заказа:</target>
       </trans-unit>
-      <trans-unit id="MSC.shippingLabel">
-        <source>Shipping (%s)</source>
-        <target>Доставка (%s)</target>
-      </trans-unit>
-      <trans-unit id="MSC.paymentLabel">
-        <source>Payment (%s)</source>
-        <target>Оплата (%s)</target>
-      </trans-unit>
       <trans-unit id="MSC.grandTotalLabel">
         <source>Order Total: </source>
         <target>Итого:</target>
@@ -285,14 +200,6 @@
       <trans-unit id="MSC.noShippingModules">
         <source>No shipping options are currently available.</source>
         <target>Опции доставки сейчас недоступны.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrderEmails">
-        <source>No orders emails found.</source>
-        <target>Электронные письма заказов не найдены.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrders">
-        <source>No orders found.</source>
-        <target>Заказов не найдено.</target>
       </trans-unit>
       <trans-unit id="MSC.cartBT">
         <source>Shopping Cart</source>
@@ -311,10 +218,6 @@
       </trans-unit>
       <trans-unit id="MSC.deliveryStatusHeadline">
         <source>Delivery Status: %s</source>
-      </trans-unit>
-      <trans-unit id="MSC.checkboutStepBack">
-        <source>Go back to step &quot;%s&quot;</source>
-        <target>Вернуться к шагу &quot;%s&quot;</target>
       </trans-unit>
       <trans-unit id="MSC.createNewAddressLabel">
         <source>Create New Address</source>
@@ -351,10 +254,6 @@
         <source>Do you really want to delete this address? This cannot be undone.</source>
         <target>Вы действительно хотите удалить этот адрес? Действие не может быть отменено.</target>
       </trans-unit>
-      <trans-unit id="MSC.iso_invoice_title">
-        <source>Invoice</source>
-        <target>Счет</target>
-      </trans-unit>
       <trans-unit id="MSC.iso_order_date">
         <source>Order date</source>
         <target>Дата заказа</target>
@@ -362,10 +261,6 @@
       <trans-unit id="MSC.iso_order_document_number">
         <source>Order number</source>
         <target>Номер заказа</target>
-      </trans-unit>
-      <trans-unit id="MSC.iso_order_status">
-        <source>Order status</source>
-        <target>Статус заказа</target>
       </trans-unit>
       <trans-unit id="MSC.iso_transaction_status">
         <source>Payment status</source>
@@ -440,20 +335,6 @@
         <source>Please click on the &quot;Pay now&quot; button to continue.</source>
         <target>Пожалуйста, нажмите на кнопку &quot;Оплатить сейчас&quot;, чтобы продолжить.</target>
       </trans-unit>
-      <trans-unit id="MSC.paypalTransaction">
-        <source>Transaction ID: %s</source>
-        <target>ID транзакции: %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionOnline">
-        <source>You can view this PayPal transaction online.</source>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionButton">
-        <source>Open Website</source>
-        <target>Открыть сайт</target>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionDetails">
-        <source>PayPal transaction from %s</source>
-      </trans-unit>
       <trans-unit id="MSC.productSingle">
         <source>1 Product</source>
         <target>1 товар</target>
@@ -486,26 +367,6 @@
       <trans-unit id="MSC.member_address_error">
         <source>Your member address cannot be used or is missing required information.</source>
       </trans-unit>
-      <trans-unit id="MSC.shipping_method_message">
-        <source>Select a shipping method.</source>
-        <target>Выберите метод доставки.</target>
-      </trans-unit>
-      <trans-unit id="MSC.shipping_method_missing">
-        <source>Please select a shipping method.</source>
-        <target>Выберите метод доставки</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_message">
-        <source>Enter your payment information.</source>
-        <target>Введите вашу платежную информацию.</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_missing">
-        <source>Please select a payment method.</source>
-        <target>Пожалуйста, выберите способ оплаты.</target>
-      </trans-unit>
-      <trans-unit id="MSC.order_review_message">
-        <source>Review and confirm your order details.</source>
-        <target>Просмотрите и подтвердите детали заказа.</target>
-      </trans-unit>
       <trans-unit id="MSC.checkout_address">
         <source>Address</source>
         <target>Адрес</target>
@@ -517,10 +378,6 @@
       <trans-unit id="MSC.checkout_payment">
         <source>Payment</source>
         <target>Оплата</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkout_review">
-        <source>Review</source>
-        <target>Обзор</target>
       </trans-unit>
       <trans-unit id="MSC.billing_address">
         <source>Billing Address</source>
@@ -554,53 +411,9 @@
         <source>Change</source>
         <target>Изменить</target>
       </trans-unit>
-      <trans-unit id="MSC.cc_num">
-        <source>Credit card number</source>
-        <target>номер кредитной карты</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_type">
-        <source>Credit card type</source>
-        <target>Тип кредитной карты</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_ccv">
-        <source>CCV number (3 or 4 digit code)</source>
-        <target>номер CCV (3-х или 4-хзначный код)</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_month">
-        <source>Expiration month</source>
-        <target>Месяц истечения</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_year">
-        <source>Expiration year</source>
-        <target>Год истечения</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNotFound">
-        <source>Payment module not found!</source>
-        <target>Платежный модуль не найден!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNotFound">
-        <source>Shipping module not found!</source>
-        <target>Модуль доставки не найден!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNoInfo">
-        <source>This payment module does not provide additional information.</source>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNoInfo">
-        <source>This shipping module does not provide additional information.</source>
-      </trans-unit>
       <trans-unit id="MSC.useDefault">
         <source>Use default value</source>
         <target>Использовать значение по умолчанию</target>
-      </trans-unit>
-      <trans-unit id="MSC.activeStep">
-        <source>active step: </source>
-      </trans-unit>
-      <trans-unit id="MSC.loadingProductData">
-        <source>Loading product data …</source>
-        <target>Загрузка данных о товаре...</target>
-      </trans-unit>
-      <trans-unit id="MSC.templatesConfig">
-        <source>Store Config &quot;%s&quot;</source>
       </trans-unit>
       <trans-unit id="MSC.splittedTaxRate">
         <source>Splitted</source>
@@ -608,34 +421,6 @@
       <trans-unit id="MSC.newOrders">
         <source>You have %s order(s) with status &quot;%s&quot;</source>
         <target>У вас %s заказ(ов) со статусом &quot;%s&quot;</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkoutStep">
-        <source>Step %s of %s (%s) - </source>
-        <target>Шаг %s из %s (%s) -</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.minutes">
-        <source>Minutes</source>
-        <target>Минуты</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.hours">
-        <source>Hours</source>
-        <target>Часы</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.days">
-        <source>Days</source>
-        <target>Дни</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.weeks">
-        <source>Weeks</source>
-        <target>Недели</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.months">
-        <source>Months</source>
-        <target>Месяцы</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.years">
-        <source>Years</source>
-        <target>Годы</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.0">
         <source>Welcome to Isotope eCommerce (Version: %s)</source>
@@ -841,13 +626,6 @@
       <trans-unit id="CTE.iso_relatedproducts.1">
         <source>List products related to the current one.</source>
         <target>Список товаров, сопутствующих текущему товару.</target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.0">
-        <source>Messages</source>
-        <target>Сообщения</target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.1">
-        <source>Displays all Isotope messages if they have not been displayed elsewhere.</source>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_shipping.flat.0">
         <source>Flat-price shipping</source>

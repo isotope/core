@@ -16,29 +16,9 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="ERR.invalidRuleCondition">
         <source><![CDATA[<i>Invalid rule condition (type "%s")</i>]]></source>
       </trans-unit>
-      <trans-unit id="ERR.noStoreConfigurationSet">
-        <source>No store configuration available</source>
-        <target>Configurazione negozio non disponibile.</target>
-      </trans-unit>
-      <trans-unit id="ERR.noDefaultStoreConfiguration">
-        <source>Please create a default store configuration.</source>
-        <target>Si prega di creare una configurazione preimpostata del negozio.</target>
-      </trans-unit>
       <trans-unit id="ERR.emptyOrderHistory">
         <source>You have not yet placed any orders.</source>
         <target>Non ha ancora fatto nessun ordine.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderNotFound">
-        <source>The requested order was not found.</source>
-        <target>L&apos;ordine richiesto non è stato trovato.</target>
-      </trans-unit>
-      <trans-unit id="ERR.isoLoginRequired">
-        <source>You must be logged in to checkout.</source>
-        <target>Deve essere autenticato per procedere al checkout.</target>
-      </trans-unit>
-      <trans-unit id="ERR.variantDuplicate">
-        <source>A variant with this attributes is already available. Please select another combination.</source>
-        <target>Una variante con questi attributi è già disponibile. Si prega di scegliere una combinazione diversa.</target>
       </trans-unit>
       <trans-unit id="ERR.discount">
         <source>Please enter whole numbers or decimals signed with + or - and optionally with a percentage.</source>
@@ -47,10 +27,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="ERR.surcharge">
         <source>Please enter whole numbers or decimals optionally with a percentage.</source>
         <target>Si prega di inserire numeri interi o decimali, facoltativamente con una percentuale.</target>
-      </trans-unit>
-      <trans-unit id="ERR.orderFailed">
-        <source>Checkout failed. Please try again or choose another payment method.</source>
-        <target>Checkout fallito. Si prega di riprovare o di scegliere un altro metodo di pagamento.</target>
       </trans-unit>
       <trans-unit id="ERR.noAddressBookEntries">
         <source>You have no address book entries.</source>
@@ -64,21 +40,9 @@ Si prega di scegliere un nome diverso.</target>
         <source>This image has already been assigned to the fallback language.</source>
         <target>Questa immagine è già stata assegnata alla lingua di riserva.</target>
       </trans-unit>
-      <trans-unit id="ERR.datepickerRgxp">
-        <source>Select an appropriate field validation (date, time, date and time) to enable the date picker.</source>
-        <target>Selezionare un&apos;appropriata convalida del campo (data, ora, data e ora) per abilitare il selezionatore di data.</target>
-      </trans-unit>
-      <trans-unit id="ERR.checkoutNotAllowed">
-        <source>User checkout not allowed</source>
-        <target>Il checkout utente non è consentito</target>
-      </trans-unit>
       <trans-unit id="ERR.collectionItemNotAvailable">
         <source>This product is no longer available.</source>
         <target>Questo prodotto non è più disponibile.</target>
-      </trans-unit>
-      <trans-unit id="ERR.collectionErrorInItems">
-        <source>There are errors in your products.</source>
-        <target>Ci sono errori nei vostri prodotti.</target>
       </trans-unit>
       <trans-unit id="ERR.cartErrorInItems">
         <source>Please resolve the errors in your cart before checking out.</source>
@@ -87,10 +51,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="ERR.cumulativeDuplicateAttribute">
         <source>You cannot configure the same attribute multiple times.</source>
         <target>Non è possibile configurare lo stesso attributo più volte.</target>
-      </trans-unit>
-      <trans-unit id="ERR.rangeAttributeMax">
-        <source>Please select an &quot;Attribute to&quot; on row %s.</source>
-        <target>Selezionare un &quot;attributo a&quot; nella riga %s.</target>
       </trans-unit>
       <trans-unit id="PTY.iso_products.0">
         <source>Isotope Products</source>
@@ -108,10 +68,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Products of category</source>
         <target>Prodotti della categoria</target>
       </trans-unit>
-      <trans-unit id="MSC.noVariants">
-        <source>There are no variants for this product.</source>
-        <target>Nessuna versione di prodotto trovata.</target>
-      </trans-unit>
       <trans-unit id="MSC.copyFallback">
         <source>Duplicate Fallback</source>
         <target>Duplica la lingua preimpostata</target>
@@ -119,10 +75,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.orderDetailsHeadline">
         <source>Order no %s / %s</source>
         <target>Ordine no %s / %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_processing">
-        <source>Your payment is being processed. Please be patient...</source>
-        <target>Stiamo processando il suo pagamento. Si prega di avere un attimo di pazienza...</target>
       </trans-unit>
       <trans-unit id="MSC.payment_failed">
         <source>Unfortunately, the payment was not successful. Please try again to complete your payment.</source>
@@ -144,10 +96,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Cancel order</source>
         <target>Annulla l&apos;ordine</target>
       </trans-unit>
-      <trans-unit id="MSC.mmNoUploads">
-        <source>No files uploaded.</source>
-        <target>Nessun file caricato.</target>
-      </trans-unit>
       <trans-unit id="MSC.mmUnknownError">
         <source>The file could not be uploaded for unknown reason. Please check the system log.</source>
         <target>Il file non può essere caricato per ragioni ignote. Si prega di controllare il registro di sistema.</target>
@@ -159,14 +107,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.mmUpload">
         <source>Upload files</source>
         <target>Caricare i file</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableRecords">
-        <source>Some records could not be deleted.</source>
-        <target>Alcuni dati non hanno potuto essere cancellati.</target>
-      </trans-unit>
-      <trans-unit id="MSC.undeletableUnpublished">
-        <source>Some records could not be deleted and have been unpublished instead.</source>
-        <target>Alcuni dati non potevano essere cancellati e sono stati invece non pubblicati.</target>
       </trans-unit>
       <trans-unit id="MSC.quantity">
         <source>Quantity</source>
@@ -228,10 +168,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>No products have been found.</source>
         <target>Nessun prodotto trovato.</target>
       </trans-unit>
-      <trans-unit id="MSC.previousStep">
-        <source>Back</source>
-        <target>Indietro</target>
-      </trans-unit>
       <trans-unit id="MSC.nextStep">
         <source>Continue</source>
         <target>Continuare</target>
@@ -239,14 +175,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.confirmOrder">
         <source>Order</source>
         <target>Ordine</target>
-      </trans-unit>
-      <trans-unit id="MSC.noCategoriesAssociated">
-        <source>No categories are associated with this product.</source>
-        <target>Nessuna categoria è associata a questo prodotto.</target>
-      </trans-unit>
-      <trans-unit id="MSC.labelSubmit">
-        <source>Submit</source>
-        <target>Inviare</target>
       </trans-unit>
       <trans-unit id="MSC.noItemsInCart">
         <source>There are no items in your cart.</source>
@@ -264,14 +192,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>The products have been added to your shopping cart.</source>
         <target>I prodotti sono stati aggiunti al tuo carrello.</target>
       </trans-unit>
-      <trans-unit id="MSC.editProductLinkTitle">
-        <source>Edit %s</source>
-        <target>Modifica %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.editProductLinkText">
-        <source>Edit</source>
-        <target>Modificare</target>
-      </trans-unit>
       <trans-unit id="MSC.removeProductLinkText">
         <source>Remove</source>
         <target>Togliere</target>
@@ -284,14 +204,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Order Subtotal: </source>
         <target>Subtotale ordine:</target>
       </trans-unit>
-      <trans-unit id="MSC.shippingLabel">
-        <source>Shipping (%s)</source>
-        <target>Livraison (%s)</target>
-      </trans-unit>
-      <trans-unit id="MSC.paymentLabel">
-        <source>Payment (%s)</source>
-        <target>Pagamento (%s)</target>
-      </trans-unit>
       <trans-unit id="MSC.grandTotalLabel">
         <source>Order Total: </source>
         <target>Totale Ordine:</target>
@@ -303,14 +215,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.noShippingModules">
         <source>No shipping options are currently available.</source>
         <target>Nessun opzione di spedizione è disponibile al momento.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrderEmails">
-        <source>No orders emails found.</source>
-        <target>Nessun ordine per email trovato.</target>
-      </trans-unit>
-      <trans-unit id="MSC.noOrders">
-        <source>No orders found.</source>
-        <target>Nessun ordine trovato.</target>
       </trans-unit>
       <trans-unit id="MSC.cartBT">
         <source>Shopping Cart</source>
@@ -331,10 +235,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.deliveryStatusHeadline">
         <source>Delivery Status: %s</source>
         <target>Stato della consegna: %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkboutStepBack">
-        <source>Go back to step &quot;%s&quot;</source>
-        <target>Indietro al passo &quot;%s&quot;</target>
       </trans-unit>
       <trans-unit id="MSC.createNewAddressLabel">
         <source>Create New Address</source>
@@ -372,10 +272,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Do you really want to delete this address? This cannot be undone.</source>
         <target>Volete davvero cancellare questo indirizzo? Questo non può essere annullato.</target>
       </trans-unit>
-      <trans-unit id="MSC.iso_invoice_title">
-        <source>Invoice</source>
-        <target>Fattura</target>
-      </trans-unit>
       <trans-unit id="MSC.iso_order_date">
         <source>Order date</source>
         <target>Data dell&apos;ordine</target>
@@ -383,10 +279,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.iso_order_document_number">
         <source>Order number</source>
         <target>Numero ordine</target>
-      </trans-unit>
-      <trans-unit id="MSC.iso_order_status">
-        <source>Order status</source>
-        <target>Stato ordine</target>
       </trans-unit>
       <trans-unit id="MSC.iso_transaction_status">
         <source>Payment status</source>
@@ -464,22 +356,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Please click on the &quot;Pay now&quot; button to continue.</source>
         <target>Cliccare sul pulsante &quot;Paga ora&quot; per continuare.</target>
       </trans-unit>
-      <trans-unit id="MSC.paypalTransaction">
-        <source>Transaction ID: %s</source>
-        <target>Identificazione della transazione:  %s</target>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionOnline">
-        <source>You can view this PayPal transaction online.</source>
-        <target>È possibile visualizzare questa transazione su PayPal online.</target>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionButton">
-        <source>Open Website</source>
-        <target>Apri il sito web</target>
-      </trans-unit>
-      <trans-unit id="MSC.paypalTransactionDetails">
-        <source>PayPal transaction from %s</source>
-        <target>Transazione PayPal da %s</target>
-      </trans-unit>
       <trans-unit id="MSC.productSingle">
         <source>1 Product</source>
         <target>1 prodotto</target>
@@ -520,26 +396,6 @@ Si prega di scegliere un nome diverso.</target>
         <source>Your member address cannot be used or is missing required information.</source>
         <target>L&apos;indirizzo del socio non può essere utilizzato oppure mancano alcune informazioni obbligatorie.</target>
       </trans-unit>
-      <trans-unit id="MSC.shipping_method_message">
-        <source>Select a shipping method.</source>
-        <target>Selezionare un metodo di spedizione.</target>
-      </trans-unit>
-      <trans-unit id="MSC.shipping_method_missing">
-        <source>Please select a shipping method.</source>
-        <target>Si prega di selezionare un metodo di spedizione.</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_message">
-        <source>Enter your payment information.</source>
-        <target>Inserisci i tuoi dati di pagamento.</target>
-      </trans-unit>
-      <trans-unit id="MSC.payment_method_missing">
-        <source>Please select a payment method.</source>
-        <target>Si prega di selezionare un metodo di pagamento.</target>
-      </trans-unit>
-      <trans-unit id="MSC.order_review_message">
-        <source>Review and confirm your order details.</source>
-        <target>Rivedere e confermare i dettagli dell&apos;ordine.</target>
-      </trans-unit>
       <trans-unit id="MSC.checkout_address">
         <source>Address</source>
         <target>Indirizzo</target>
@@ -551,10 +407,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.checkout_payment">
         <source>Payment</source>
         <target>Pagamento</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkout_review">
-        <source>Review</source>
-        <target>Recensione</target>
       </trans-unit>
       <trans-unit id="MSC.billing_address">
         <source>Billing Address</source>
@@ -588,57 +440,9 @@ Si prega di scegliere un nome diverso.</target>
         <source>Change</source>
         <target>Cambio</target>
       </trans-unit>
-      <trans-unit id="MSC.cc_num">
-        <source>Credit card number</source>
-        <target>Numero carta di credito</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_type">
-        <source>Credit card type</source>
-        <target>Tipo di carta di credito</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_ccv">
-        <source>CCV number (3 or 4 digit code)</source>
-        <target>Numero CCV (codice a 3 o 4 cifre)</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_month">
-        <source>Expiration month</source>
-        <target>Mese di scadenza</target>
-      </trans-unit>
-      <trans-unit id="MSC.cc_exp_year">
-        <source>Expiration year</source>
-        <target>Anno di scadenza</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNotFound">
-        <source>Payment module not found!</source>
-        <target>Modulo di pagamento non trovato!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNotFound">
-        <source>Shipping module not found!</source>
-        <target>Modulo di spedizione non trovato!</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendPaymentNoInfo">
-        <source>This payment module does not provide additional information.</source>
-        <target>Questo modulo di pagamento non fornisce informazioni aggiuntive.</target>
-      </trans-unit>
-      <trans-unit id="MSC.backendShippingNoInfo">
-        <source>This shipping module does not provide additional information.</source>
-        <target>Questo modulo di spedizione non fornisce informazioni aggiuntive.</target>
-      </trans-unit>
       <trans-unit id="MSC.useDefault">
         <source>Use default value</source>
         <target>Utilizzare il valore predefinito</target>
-      </trans-unit>
-      <trans-unit id="MSC.activeStep">
-        <source>active step: </source>
-        <target>passo attivo:</target>
-      </trans-unit>
-      <trans-unit id="MSC.loadingProductData">
-        <source>Loading product data …</source>
-        <target>Caricamento prodotti...</target>
-      </trans-unit>
-      <trans-unit id="MSC.templatesConfig">
-        <source>Store Config &quot;%s&quot;</source>
-        <target>Memorizza configurazione &quot;%s&quot;</target>
       </trans-unit>
       <trans-unit id="MSC.splittedTaxRate">
         <source>Splitted</source>
@@ -647,34 +451,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="MSC.newOrders">
         <source>You have %s order(s) with status &quot;%s&quot;</source>
         <target>Avete %s ordine/ordini (i) con lo stato &quot;%s&quot;.</target>
-      </trans-unit>
-      <trans-unit id="MSC.checkoutStep">
-        <source>Step %s of %s (%s) - </source>
-        <target>Passo %s di %s (%s) - </target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.minutes">
-        <source>Minutes</source>
-        <target>Minuti</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.hours">
-        <source>Hours</source>
-        <target>Ore</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.days">
-        <source>Days</source>
-        <target>Giorni</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.weeks">
-        <source>Weeks</source>
-        <target>Settimane</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.months">
-        <source>Months</source>
-        <target>Mesi</target>
-      </trans-unit>
-      <trans-unit id="MSC.timePeriod.years">
-        <source>Years</source>
-        <target>Anni</target>
       </trans-unit>
       <trans-unit id="MSC.isotopeIntroduction.0">
         <source>Welcome to Isotope eCommerce (Version: %s)</source>
@@ -897,14 +673,6 @@ Si prega di scegliere un nome diverso.</target>
       <trans-unit id="CTE.iso_relatedproducts.1">
         <source>List products related to the current one.</source>
         <target>Elenco dei prodotti correlati al presente.</target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.0">
-        <source>Messages</source>
-        <target>Messaggi </target>
-      </trans-unit>
-      <trans-unit id="CTE.iso_messages.1">
-        <source>Displays all Isotope messages if they have not been displayed elsewhere.</source>
-        <target>Visualizza tutti i messaggi Isotope se non sono stati visualizzati altrove.</target>
       </trans-unit>
       <trans-unit id="MODEL.tl_iso_shipping.flat.0">
         <source>Flat-price shipping</source>

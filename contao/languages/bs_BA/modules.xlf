@@ -31,10 +31,6 @@
       <trans-unit id="MOD.iso_setup.1">
         <source>Setup and configure Isotope eCommerce to your needs.</source>
       </trans-unit>
-      <trans-unit id="FMD.isotope">
-        <source>Isotope eCommerce</source>
-        <target>Isotope eCommerce</target>
-      </trans-unit>
       <trans-unit id="IMD.product">
         <source>Products</source>
         <target>Proizvodi</target>

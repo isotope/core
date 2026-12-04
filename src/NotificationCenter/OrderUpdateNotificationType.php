@@ -31,8 +31,9 @@ class OrderUpdateNotificationType extends OrderNotificationType
             $this->create(AnythingTokenDefinition::class, 'previous_transaction_status_*'), // All the order status model fields
             $this->create(TextTokenDefinition::class, 'previous_delivery_status'),
             $this->create(AnythingTokenDefinition::class, 'previous_delivery_status_*'), // All the order status model fields
-            $this->create(TextTokenDefinition::class, 'tracking_numbers'),
-            $this->create(TextTokenDefinition::class, 'customer_notes'),
+            $this->create(TextTokenDefinition::class, 'order_status_tracking_numbers'),
+            $this->create(TextTokenDefinition::class, 'order_status_tracking_urls'),
+            $this->create(TextTokenDefinition::class, 'order_status_notes'),
         ];
     }
 }
