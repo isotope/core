@@ -26,7 +26,7 @@ class CollectionItemMigration extends AbstractMigration
     {
         $schemaManager = $this->connection->createSchemaManager();
 
-        if (!$schemaManager->tablesExist(['tl_iso_product_collection_surcharge', 'tl_iso_product_collection_item'])) {
+        if (!$schemaManager->tablesExist(['tl_iso_product_collection_surcharge', 'tl_iso_product_collection_item', 'tl_iso_config'])) {
             return false;
         }
 
@@ -66,7 +66,12 @@ class CollectionItemMigration extends AbstractMigration
         $orderSurcharges = [];
 
         $orders = $this->connection->fetchAllAssociativeIndexed(
-            "SELECT id, subtotal, total FROM tl_iso_product_collection WHERE type='order' AND locked IS NOT NULL",
+            <<<'SQL'
+                SELECT o.id, o.subtotal, o.total, c.priceRoundPrecision, c.priceRoundIncrement
+                FROM tl_iso_product_collection o
+                LEFT JOIN tl_iso_config c ON c.id = o.config_id
+                WHERE o.type = 'order' AND o.locked IS NOT NULL
+                SQL,
         );
 
         $surcharges = $this->connection->fetchAllAssociative('SELECT * FROM tl_iso_product_collection_surcharge ORDER BY pid, sorting');
@@ -104,7 +109,7 @@ class CollectionItemMigration extends AbstractMigration
         }
 
         foreach ($orders as $id => $order) {
-            $this->migrateOrder((int) $id, (float) $order['subtotal'], (float) $order['total'], $orderSurcharges[$id] ?? []);
+            $this->migrateOrder((int) $id, $order, $orderSurcharges[$id] ?? []);
         }
 
         $this->connection->executeStatement('DROP TABLE tl_iso_product_collection_surcharge');
@@ -112,8 +117,10 @@ class CollectionItemMigration extends AbstractMigration
         return $this->createResult(true);
     }
 
-    private function migrateOrder(int $orderId, float $subtotal, float $total, array $surcharges): void
+    private function migrateOrder(int $orderId, array $order, array $surcharges): void
     {
+        $subtotal = (float) $order['subtotal'];
+        $total = (float) $order['total'];
         $taxSurcharges = [];
         $charges = [];
 
@@ -186,10 +193,23 @@ class CollectionItemMigration extends AbstractMigration
         $totalPrice = new CalculatedPrice($total, $total);
         $levelPrice = new CalculatedPrice($levelSubtotal, $levelSubtotal);
 
-        // Only the tax surcharge stores the exact booked amount for each tax.
+        // Use the saved tax surcharge and reproduce its legacy display rounding.
         foreach ($taxSurcharges as $number => $surcharge) {
             $base = $orderTaxes->get((string) $number)?->getPrice() ?? 0.0;
-            $tax = $this->addTax($totalPrice, $surcharge, (float) $surcharge['total_price'], $base);
+            $amount = (float) $surcharge['total_price'];
+
+            if (null !== $order['priceRoundPrecision']) {
+                $increment = (float) $order['priceRoundIncrement'];
+
+                // Apply the optional cash increment before rounding to the configured precision.
+                if (!empty($surcharge['applyRoundingIncrement']) && $increment > 0) {
+                    $amount = round($amount / $increment) * $increment;
+                }
+
+                $amount = round($amount, (int) $order['priceRoundPrecision']);
+            }
+
+            $tax = $this->addTax($totalPrice, $surcharge, $amount, $base);
             $levelPrice->getCalculatedTaxes()->put($tax->getId(), $tax);
         }
 
