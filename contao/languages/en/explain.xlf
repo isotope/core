@@ -151,12 +151,6 @@
             </table>
         ]]></source>
       </trans-unit>
-      <trans-unit id="XPL.checkoutTargetFile">
-        <source>&lt;p class="tl_help_table"&gt;Use these simple tokens to generate a dynamic file name.&lt;/p&gt;</source>
-      </trans-unit>
-      <trans-unit id="XPL.checkoutTargetFolder">
-        <source>&lt;p class="tl_help_table"&gt;Use these simple tokens to generate a dynamic folder name.&lt;/p&gt;</source>
-      </trans-unit>
     </body>
   </file>
 </xliff>

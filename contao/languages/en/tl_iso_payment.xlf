@@ -95,18 +95,6 @@
       <trans-unit id="tl_iso_payment.no_shipping">
         <source>Orders without shipping</source>
       </trans-unit>
-      <trans-unit id="tl_iso_payment.onlyAvailable">
-        <source>Enable if only these product types are in cart</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_payment.notAvailable">
-        <source>Disable if one of these product types are in cart</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_payment.allAvailable">
-        <source>Enable if all these product types are in cart</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_payment.oneAvailable">
-        <source>Enable if one of these product types is in cart</source>
-      </trans-unit>
       <trans-unit id="tl_iso_payment.type_legend">
         <source>Name &amp; Type</source>
       </trans-unit>

@@ -17,12 +17,6 @@
       <trans-unit id="tl_iso_document.type.1">
         <source>Select a particular document rendering class.</source>
       </trans-unit>
-      <trans-unit id="tl_iso_document.logo.0">
-        <source>Logo</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_document.logo.1">
-        <source>Select a logo.</source>
-      </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.0">
         <source>Document title</source>
       </trans-unit>

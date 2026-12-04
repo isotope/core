@@ -21,14 +21,6 @@
         <source>Select a particular document rendering class.</source>
         <target>Välj en viss dokument renderingsklass.</target>
       </trans-unit>
-      <trans-unit id="tl_iso_document.logo.0">
-        <source>Logo</source>
-        <target>Logotyp</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_document.logo.1">
-        <source>Select a logo.</source>
-        <target>Välj en logotyp.</target>
-      </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.0">
         <source>Document title</source>
         <target>Dokument titel</target>

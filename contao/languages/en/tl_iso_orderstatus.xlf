@@ -98,9 +98,6 @@
       <trans-unit id="tl_iso_orderstatus.name_legend">
         <source>Name</source>
       </trans-unit>
-      <trans-unit id="tl_iso_orderstatus.order_legend">
-        <source>Order state</source>
-      </trans-unit>
       <trans-unit id="tl_iso_orderstatus.workflow_legend">
         <source>Workflow</source>
       </trans-unit>

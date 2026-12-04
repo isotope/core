@@ -46,8 +46,8 @@ class AdvancedFilterPanelListener
                     'label' => $this->translator->trans('tl_iso_product.filter_noimages', [], 'contao_tl_iso_product'),
                     'value' => $session['filter']['tl_iso_product']['iso_noimages'] ?? null,
                     'options' => [
-                        ['value' => '', 'label' => $this->translator->trans('MSC.no', [], 'contao_tl_iso_product')],
-                        ['value' => '1', 'label' => $this->translator->trans('MSC.yes', [], 'contao_tl_iso_product')],
+                        ['value' => '', 'label' => $this->translator->trans('MSC.no', [], 'contao_default')],
+                        ['value' => '1', 'label' => $this->translator->trans('MSC.yes', [], 'contao_default')],
                     ],
                 ],
                 [
@@ -55,8 +55,8 @@ class AdvancedFilterPanelListener
                     'label' => $this->translator->trans('tl_iso_product.filter_nocategory', [], 'contao_tl_iso_product'),
                     'value' => $session['filter']['tl_iso_product']['iso_nocategory'] ?? null,
                     'options' => [
-                        ['value' => '', 'label' => $this->translator->trans('MSC.no', [], 'contao_tl_iso_product'), 'selected' => false],
-                        ['value' => '1', 'label' => $this->translator->trans('MSC.yes', [], 'contao_tl_iso_product'), 'selected' => false],
+                        ['value' => '', 'label' => $this->translator->trans('MSC.no', [], 'contao_default'), 'selected' => false],
+                        ['value' => '1', 'label' => $this->translator->trans('MSC.yes', [], 'contao_default'), 'selected' => false],
                     ],
                 ],
             ],

@@ -170,9 +170,6 @@
       <trans-unit id="tl_iso_shipping.note_legend">
         <source>Shipping note</source>
       </trans-unit>
-      <trans-unit id="tl_iso_shipping.api_legend">
-        <source>API Configuration</source>
-      </trans-unit>
       <trans-unit id="tl_iso_shipping.config_legend">
         <source>Configuration</source>
       </trans-unit>
@@ -181,9 +178,6 @@
       </trans-unit>
       <trans-unit id="tl_iso_shipping.price_legend">
         <source>Price and Weight</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_shipping.expert_legend">
-        <source>Expert settings</source>
       </trans-unit>
       <trans-unit id="tl_iso_shipping.enabled_legend">
         <source>Approval</source>

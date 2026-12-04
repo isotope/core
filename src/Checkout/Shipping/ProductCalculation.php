@@ -18,6 +18,6 @@ enum ProductCalculation: string implements TranslatableLabelInterface
 
     public function label(): TranslatableMessage
     {
-        return new TranslatableMessage('tl_iso_shipping.productCalculationOptions.'.$this->value, [], 'contao_tl_iso_shipping');
+        return new TranslatableMessage('tl_iso_shipping.productCalculationOptions.'.$this->value.'.0', [], 'contao_tl_iso_shipping');
     }
 }

@@ -230,18 +230,6 @@
       <trans-unit id="tl_iso_config.payment_ids.1">
         <source>Select one or more payment methods for the checkout.</source>
       </trans-unit>
-      <trans-unit id="tl_iso_config.default_shipping.0">
-        <source>Default shipping method</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_shipping.1">
-        <source>Optionally select a default shipping method that should be applied to new carts.</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_payment.0">
-        <source>Default payment method</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_payment.1">
-        <source>Optionally select a default payment method that should be applied to new carts.</source>
-      </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.0">
         <source>Price display</source>
       </trans-unit>
@@ -341,30 +329,6 @@
         <source>To the right of price</source>
         <target>Po prawej stronie ceny</target>
       </trans-unit>
-      <trans-unit id="tl_iso_config.iwName.0">
-        <source>Name</source>
-        <target>Nazwa</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwWidth.0">
-        <source>Width</source>
-        <target>Szerokość</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwHeight.0">
-        <source>Height</source>
-        <target>Wysokość</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwMode.0">
-        <source>Mode</source>
-        <target>Tryb</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.ecb_int">
-        <source>European Central Bank</source>
-        <target>Centralny Bank Europejski</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.admin_ch">
-        <source>Swiss Federal Department of Finance</source>
-        <target>Szwajcarski Federalny Departament Finansów</target>
-      </trans-unit>
       <trans-unit id="tl_iso_config.name_legend">
         <source>Name</source>
         <target>Nazwa</target>
@@ -372,10 +336,6 @@
       <trans-unit id="tl_iso_config.address_legend">
         <source>Address configuration</source>
         <target>Konfiguracja adresu</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.config_legend">
-        <source>Configuration</source>
-        <target>Konfiguracja</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.checkout_legend">
         <source>Checkout – Address</source>
@@ -399,21 +359,6 @@
       <trans-unit id="tl_iso_config.order_legend">
         <source>Orders</source>
         <target>Zamówienia</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.images_legend">
-        <source>Images</source>
-        <target>Obrazki</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.url_legend">
-        <source>URL settings</source>
-        <target>Ustawienia URL</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.products_legend">
-        <source>Products</source>
-        <target>Produkty</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.analytics_legend">
-        <source>Analytics</source>
       </trans-unit>
     </body>
   </file>

@@ -241,22 +241,6 @@
         <source>Select one or more payment methods for the checkout.</source>
         <target>Wählen Sie eine oder mehrere Zahlungsmethoden für den Bezahlvorgang aus.</target>
       </trans-unit>
-      <trans-unit id="tl_iso_config.default_shipping.0">
-        <source>Default shipping method</source>
-        <target>Standardversandart</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_shipping.1">
-        <source>Optionally select a default shipping method that should be applied to new carts.</source>
-        <target>Wählen Sie optional eine Standardversandart aus, die auf neue Warenkörbe angewendet werden soll.</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_payment.0">
-        <source>Default payment method</source>
-        <target>Standardzahlungsmethode</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.default_payment.1">
-        <source>Optionally select a default payment method that should be applied to new carts.</source>
-        <target>Wählen Sie optional eine Standardzahlungsmethode aus, die für neue Warenkörbe verwendet werden soll.</target>
-      </trans-unit>
       <trans-unit id="tl_iso_config.priceDisplay.0">
         <source>Price display</source>
         <target>Preisanzeige</target>
@@ -361,30 +345,6 @@
         <source>To the right of price</source>
         <target>Rechts vom Preis</target>
       </trans-unit>
-      <trans-unit id="tl_iso_config.iwName.0">
-        <source>Name</source>
-        <target>Name</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwWidth.0">
-        <source>Width</source>
-        <target>Breite</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwHeight.0">
-        <source>Height</source>
-        <target>Höhe</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.iwMode.0">
-        <source>Mode</source>
-        <target>Modus</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.ecb_int">
-        <source>European Central Bank</source>
-        <target>European Central Bank</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.admin_ch">
-        <source>Swiss Federal Department of Finance</source>
-        <target>Swiss Federal Department of Finance</target>
-      </trans-unit>
       <trans-unit id="tl_iso_config.name_legend">
         <source>Name</source>
         <target>Name</target>
@@ -392,10 +352,6 @@
       <trans-unit id="tl_iso_config.address_legend">
         <source>Address configuration</source>
         <target>Adresse</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.config_legend">
-        <source>Configuration</source>
-        <target>Konfiguration</target>
       </trans-unit>
       <trans-unit id="tl_iso_config.checkout_legend">
         <source>Checkout – Address</source>
@@ -424,22 +380,6 @@
       <trans-unit id="tl_iso_config.order_legend">
         <source>Orders</source>
         <target>Bestellungen</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.images_legend">
-        <source>Images</source>
-        <target>Bilder</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.url_legend">
-        <source>URL settings</source>
-        <target>URL-Einstellungen</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.products_legend">
-        <source>Products</source>
-        <target>Produkte</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_config.analytics_legend">
-        <source>Analytics</source>
-        <target>Analysen</target>
       </trans-unit>
     </body>
   </file>

@@ -25,14 +25,6 @@
         <source>Select a gallery to render images (overrides the product type config).</source>
         <target>Resimleri oluşturmak için bir galeri seçin (ürün tipi yapılandırmasını geçersiz kılar).</target>
       </trans-unit>
-      <trans-unit id="tl_content.iso_filterTpl.0">
-        <source>Filter template</source>
-        <target>Filtre şablonu</target>
-      </trans-unit>
-      <trans-unit id="tl_content.iso_filterTpl.1">
-        <source>Please choose a filter template. Filter template files start with &lt;em&gt;iso_filter_&lt;/em&gt;.</source>
-        <target>Lütfen bir filtre şablonu seçin. Filtre şablonu &lt;em&gt;iso_filter_&lt;/em&gt; dosyaları başlamaktadır.</target>
-      </trans-unit>
       <trans-unit id="tl_content.iso_jump_first.0">
         <source>Redirect to first product</source>
         <target>İlk ürüne yönlendirme</target>
@@ -246,18 +238,6 @@
       <trans-unit id="tl_content.iso_order_conditions.position.after">
         <source>After step</source>
       </trans-unit>
-      <trans-unit id="tl_content.iso_order_conditions_position.top">
-        <source>On top (before address)</source>
-        <target>Yukarıda (adres öncesi)</target>
-      </trans-unit>
-      <trans-unit id="tl_content.iso_order_conditions_position.before">
-        <source>Before products list</source>
-        <target>Ürünlerin listesinden önce</target>
-      </trans-unit>
-      <trans-unit id="tl_content.iso_order_conditions_position.after">
-        <source>After products list</source>
-        <target>Ürünlerin listesinden sonra</target>
-      </trans-unit>
       <trans-unit id="tl_content.iso_emptyMessage.0">
         <source>Define empty message</source>
         <target>Boş mesajı tanımla</target>
@@ -351,14 +331,6 @@
       </trans-unit>
       <trans-unit id="tl_content.iso_filterQuery.1">
         <source>Enter a product query to filter the products. See the help wizard for details about the syntax.</source>
-      </trans-unit>
-      <trans-unit id="tl_content.iso_filterModules.0">
-        <source>Filter modules</source>
-        <target>Filtre modülleri</target>
-      </trans-unit>
-      <trans-unit id="tl_content.iso_filterModules.1">
-        <source>Select the filter modules you want to consider for this product list.</source>
-        <target>Bu ürün listesi için göz önüne getirmek istediğiniz filtre modüllerini seçin.</target>
       </trans-unit>
       <trans-unit id="tl_content.iso_filterFields.0">
         <source>Enabled filters</source>

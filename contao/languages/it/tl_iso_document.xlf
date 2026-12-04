@@ -21,14 +21,6 @@
         <source>Select a particular document rendering class.</source>
         <target>Selezionare una determinata classe di rendering del documento.</target>
       </trans-unit>
-      <trans-unit id="tl_iso_document.logo.0">
-        <source>Logo</source>
-        <target>Logo</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_document.logo.1">
-        <source>Select a logo.</source>
-        <target>Seleziona un logo.</target>
-      </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.0">
         <source>Document title</source>
         <target>Titolo documento.</target>

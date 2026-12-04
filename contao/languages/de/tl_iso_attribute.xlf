@@ -433,10 +433,6 @@
         <source>Checks whether the input is a valid surcharge.&lt;br /&gt;Example: 10.00, 10%</source>
         <target>Prüft ob die Eingabe ein gültiger Preisaufschlag ist.&lt;br /&gt;Beispiel: 10.00, 10%</target>
       </trans-unit>
-      <trans-unit id="tl_iso_attribute.deleteConfirm">
-        <source>Do you really want to delete attribute ID %s? The database column will not be deleted, you need to manually update the database using the Contao Manager.</source>
-        <target>Möchten Sie wirklich das Attribut mit der ID %s löschen? Die Datenbank-Spalte wird nicht gelöscht. Sie müssen die Datenbank manuell aktualisieren indem Sie den Contao Manager benutzen.</target>
-      </trans-unit>
       <trans-unit id="tl_iso_attribute.attribute_legend">
         <source>Attribute name &amp; type</source>
         <target>Attribut-Name &amp; -Typ</target>
@@ -456,10 +452,6 @@
       <trans-unit id="tl_iso_attribute.search_filters_legend">
         <source>Search &amp; Filtering Settings</source>
         <target>Suche- &amp; Filter-Einstellungen</target>
-      </trans-unit>
-      <trans-unit id="tl_iso_attribute.store_legend">
-        <source>Store file</source>
-        <target>Datei speichern</target>
       </trans-unit>
       <trans-unit id="tl_iso_attribute.template_legend">
         <source>Template settings</source>

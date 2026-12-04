@@ -115,15 +115,15 @@
             <fieldset class="radio_container"{% if is_language %} disabled{% endif %}>
                 <span>
                     <input id="{{ name }}_{{ key }}_translate_none" name="{{ name }}[{{ key }}][translate]" type="radio" class="tl_radio" value="none"{% if translate == 'none' %} checked{% endif %}>
-                    <label for="{{ name }}_{{ key }}_translate_none" title="'.$GLOBALS['TL_LANG'][$this->strTable]['mmTranslateNone'][1].'">{{ 'tl_iso_product.mmTranslateNone.0'|trans }}</label>
+                    <label for="{{ name }}_{{ key }}_translate_none" title="{{ 'tl_iso_product.mmTranslateNone.1'|trans }}">{{ 'tl_iso_product.mmTranslateNone.0'|trans }}</label>
                 </span>
                 <span>
                     <input id="{{ name }}_{{ key }}_translate_text" name="{{ name }}[{{ key }}][translate]" type="radio" class="tl_radio" value="text"{% if translate == 'text' %} checked{% endif %}>
-                    <label for="{{ name }}_{{ key }}_translate_text" title="'.$GLOBALS['TL_LANG'][$this->strTable]['mmTranslateText'][1].'">{{ 'tl_iso_product.mmTranslateText.0'|trans }}</label>
+                    <label for="{{ name }}_{{ key }}_translate_text" title="{{ 'tl_iso_product.mmTranslateText.1'|trans }}">{{ 'tl_iso_product.mmTranslateText.0'|trans }}</label>
                 </span>
                 <span>
                     <input id="{{ name }}_{{ key }}_translate_all" name="{{ name }}[{{ key }}][translate]" type="radio" class="tl_radio" value="all"{% if translate == 'all' %} checked{% endif %}>
-                    <label for="{{ name }}_{{ key }}_translate_all" title="'.$GLOBALS['TL_LANG'][$this->strTable]['mmTranslateAll'][1].'">{{ 'tl_iso_product.mmTranslateAll.0'|trans }}</label>
+                    <label for="{{ name }}_{{ key }}_translate_all" title="{{ 'tl_iso_product.mmTranslateAll.1'|trans }}">{{ 'tl_iso_product.mmTranslateAll.0'|trans }}</label>
                 </span>
             </fieldset>
         </td>

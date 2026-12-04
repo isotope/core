@@ -164,12 +164,6 @@
       <trans-unit id="tl_iso_product_collection.orderStatusNotificationError">
         <source>Notifications (e.g. email to client) could not be sent. Check the system log for details.</source>
       </trans-unit>
-      <trans-unit id="tl_iso_product_collection.noEmailData">
-        <source>No additional email data available.</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.updateOrderStatus">
-        <source>Update order status</source>
-      </trans-unit>
       <trans-unit id="tl_iso_product_collection.noLogData">
         <source>No order logs are available.</source>
       </trans-unit>
@@ -182,26 +176,8 @@
       <trans-unit id="tl_iso_product_collection.details_legend">
         <source>Order details</source>
       </trans-unit>
-      <trans-unit id="tl_iso_product_collection.show_legend">
-        <source>Order information</source>
-      </trans-unit>
       <trans-unit id="tl_iso_product_collection.transaction_legend">
         <source>Transactions</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.email_legend">
-        <source>Email data</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.billing_address_legend">
-        <source>Billing address data</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.billing_address_empty">
-        <source>This order does not have any billing address data.</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.shipping_address_legend">
-        <source>Shipping address data</source>
-      </trans-unit>
-      <trans-unit id="tl_iso_product_collection.shipping_address_empty">
-        <source>This order does not have any shipping address data.</source>
       </trans-unit>
     </body>
   </file>

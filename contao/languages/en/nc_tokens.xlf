@@ -71,9 +71,6 @@
       <trans-unit id="nc_tokens.iso_order.log_customer_notes">
         <source>Customer notes entered in order status log.</source>
       </trans-unit>
-      <trans-unit id="nc_tokens.iso_order.collection_*">
-        <source>All the collection/order column fields as stored in the database</source>
-      </trans-unit>
       <trans-unit id="nc_tokens.iso_order.billing_address">
         <source>Formatted billing address.</source>
       </trans-unit>
