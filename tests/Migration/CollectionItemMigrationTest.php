@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 final class CollectionItemMigrationTest extends TestCase
 {
     #[DataProvider('taxScenarios')]
-    public function testMigratesTaxes(float $unitPrice, float $legacyNet, string $rate, bool $added, bool $multiple, float $expectedBase, float $expectedTax): void
+    public function testMigratesTaxes(float $unitPrice, float $legacyNet, string $rate, bool $added, bool $multiple, float $expectedBase, float $expectedTax, string $bookedTax = '24.30', string $applyRoundingIncrement = '1', string|null $roundingIncrement = '0.01', int|null $roundingPrecision = 2, float|null $expectedMigratedTax = null): void
     {
         $table = new Table('tl_iso_product_collection_item');
         $table->addColumn('sorting', 'integer');
@@ -35,8 +35,9 @@ final class CollectionItemMigrationTest extends TestCase
             'label' => 'Historical tax',
             'price' => $rate,
             'tax_id' => '7',
-            'total_price' => '24.30',
+            'total_price' => $bookedTax,
             'addToTotal' => $added,
+            'applyRoundingIncrement' => $applyRoundingIncrement,
         ];
 
         $numbers = $multiple ? '7,8' : '7';
@@ -66,7 +67,14 @@ final class CollectionItemMigrationTest extends TestCase
         ;
         $connection
             ->method('fetchAllAssociativeIndexed')
-            ->willReturn([1 => ['subtotal' => $unitPrice * 2, 'total' => '999.00']])
+            ->willReturn([
+                1 => [
+                    'subtotal' => $unitPrice * 2,
+                    'total' => '999.00',
+                    'priceRoundIncrement' => $roundingIncrement,
+                    'priceRoundPrecision' => $roundingPrecision,
+                ],
+            ])
         ;
         $connection
             ->method('fetchAllAssociative')
@@ -122,7 +130,12 @@ final class CollectionItemMigrationTest extends TestCase
 
         $this->assertEqualsWithDelta($expectedTax * 2, $inserted['subtotal.0']->getCalculatedTaxes()->get('7')->getAmount(), 0.00001);
         $this->assertEqualsWithDelta(999.0, $inserted['total.0']->getTotalPrice(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(24.3, $inserted['total.0']->getCalculatedTaxes()->get('7')->getAmount(), PHP_FLOAT_EPSILON);
+
+        foreach ([$inserted['total.0'], $inserted['subtotal.1']] as $price) {
+            $tax = $price->getCalculatedTaxes()->get('7');
+            $this->assertInstanceOf(CalculatedTax::class, $tax);
+            $this->assertSame($expectedMigratedTax ?? (float) $bookedTax, $tax->getAmount());
+        }
     }
 
     public static function taxScenarios(): iterable
@@ -134,5 +147,11 @@ final class CollectionItemMigrationTest extends TestCase
         yield 'multiple taxes retain legacy net' => [108.1, 50.0, '8.1%', false, true, 50.0, 4.05];
         yield 'fixed tax retains legacy difference' => [108.1, 100.0, '8.10', false, false, 100.0, 8.1];
         yield 'invalid percentage retains fallback' => [100.0, 40.0, '-100%', false, false, 40.0, 60.0];
+        yield 'cash increment applied' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '1', '0.05', 2, 10.65];
+        yield 'cash increment disabled' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '', '0.05'];
+        yield 'custom cash increment' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '1', '0.10', 2, 10.6];
+        yield 'zero cash increment' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '1', '0.00'];
+        yield 'cash increment precedes precision rounding' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '1', '0.05', 1, 10.7];
+        yield 'missing shop configuration' => [108.1, 100.0, '8.1%', false, false, 100.0, 8.1, '10.63', '1', null, null];
     }
 }
