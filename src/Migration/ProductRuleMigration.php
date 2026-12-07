@@ -93,6 +93,7 @@ class ProductRuleMigration extends AbstractMigration
 
                 $pricesByProduct[$product['id']]['type'] = $product['type'];
                 $pricesByProduct[$product['id']]['base'] = $base;
+
                 $pricesByProduct[$product['id']]['rules'][] = [
                     'price_tiers' => [1 => number_format(self::applyDiscount((float) $base['price'], $rule['discount'], $rule['rounding']), 2, '.', '')],
                     'tax_class' => $base['tax_class'] ?? '',

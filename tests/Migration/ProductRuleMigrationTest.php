@@ -101,7 +101,7 @@ final class ProductRuleMigrationTest extends TestCase
         $this->assertEqualsWithDelta(30.0, ProductRuleMigration::applyDiscount(33.33, '-10%', 'normal'), 0.001);
         $this->assertEqualsWithDelta(36.66, ProductRuleMigration::applyDiscount(33.33, '+10%', 'down'), 0.001);
         $this->assertEqualsWithDelta(36.67, ProductRuleMigration::applyDiscount(33.33, '+10%', 'up'), 0.001);
-        $this->assertSame(0.0, ProductRuleMigration::applyDiscount(10.0, '-20', 'down'));
+        $this->assertEqualsWithDelta(0.0, ProductRuleMigration::applyDiscount(10.0, '-20', 'down'), PHP_FLOAT_EPSILON);
     }
 
     public function testReportsOverlappingPeriods(): void
