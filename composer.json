@@ -86,6 +86,7 @@
         "terminal42/contao-build-tools": "dev-main",
         "contao/test-case": "5.7.*",
         "doctrine/doctrine-bundle": "^2.15",
+        "dompdf/dompdf": "^3.1",
         "knplabs/knp-menu-bundle": "^3.0",
         "phpunit/phpunit": "^12.4",
         "scheb/2fa-bundle": "^7.0 || ^8.0",
@@ -97,8 +98,12 @@
         "terminal42/contao-changelanguage": "^3.8",
         "web-auth/webauthn-symfony-bundle": "^5.0"
     },
+    "suggest": {
+        "dompdf/dompdf": "To attach documents as PDF to notifications"
+    },
     "conflict": {
         "contao/manager-plugin": "<2.0 || >= 3.0",
+        "dompdf/dompdf": "<3.1",
         "terminal42/contao-changelanguage": "< 3.8 || >= 4.0",
         "isotope/isotope_documents": "*"
     },

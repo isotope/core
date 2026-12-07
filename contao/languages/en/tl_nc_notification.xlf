@@ -20,6 +20,12 @@
       <trans-unit id="tl_nc_notification.iso_gallery.1">
         <source>Select a gallery to render images.</source>
       </trans-unit>
+      <trans-unit id="tl_nc_notification.iso_document.0">
+        <source>Document</source>
+      </trans-unit>
+      <trans-unit id="tl_nc_notification.iso_document.1">
+        <source>Select a document (e.g. an invoice) to attach. Add the ##document## token to "Attachments from tokens" of the message. The document is attached as PDF if dompdf/dompdf is installed, as HTML otherwise.</source>
+      </trans-unit>
       <trans-unit id="tl_nc_notification.type.iso_order.0">
         <source>New Order (Isotope eCommerce)</source>
       </trans-unit>
