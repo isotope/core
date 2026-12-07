@@ -6,6 +6,7 @@ namespace Isotope\CoreBundle\Test\Migration;
 
 use Doctrine\DBAL\DriverManager;
 use Isotope\CoreBundle\Migration\Event\ModuleToElementMigrationEvent;
+use Isotope\CoreBundle\Migration\EventListener\CheckoutMethodsListener;
 use Isotope\CoreBundle\Migration\EventListener\OrderConditionListener;
 use Isotope\CoreBundle\Migration\ModuleToElementMigration;
 use PHPUnit\Framework\TestCase;
@@ -29,6 +30,38 @@ final class ModuleToElementMigrationTest extends TestCase
             serialize([['step' => 'shipping', 'form' => 5, 'position' => 'before']]),
             $event->jsonData['iso_order_conditions'],
         );
+    }
+
+    public function testCheckoutMethodsAreMovedToTheStoreConfigs(): void
+    {
+        $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $connection->executeStatement('CREATE TABLE tl_iso_config (id INTEGER PRIMARY KEY, name TEXT)');
+        $connection->insert('tl_iso_config', ['id' => 1, 'name' => 'Shop']);
+        $connection->insert('tl_iso_config', ['id' => 2, 'name' => 'Other shop']);
+
+        $listener = new CheckoutMethodsListener($connection);
+
+        try {
+            foreach ([[['3', '5'], ['2']], [['5', '7'], []]] as [$payments, $shippings]) {
+                $data = ['type' => 'iso_checkout', 'iso_payment_modules' => serialize($payments), 'iso_shipping_modules' => serialize($shippings)];
+                $event = new ModuleToElementMigrationEvent($data, ['type' => 'iso_checkout'], $data);
+
+                $listener($event);
+
+                $this->assertArrayNotHasKey('iso_payment_modules', $event->jsonData);
+                $this->assertArrayNotHasKey('iso_shipping_modules', $event->jsonData);
+            }
+
+            $this->assertSame(
+                [
+                    ['id' => 1, 'payment_ids' => '3,5,7', 'shipping_ids' => '2'],
+                    ['id' => 2, 'payment_ids' => '3,5,7', 'shipping_ids' => '2'],
+                ],
+                $connection->fetchAllAssociative('SELECT id, payment_ids, shipping_ids FROM tl_iso_config ORDER BY id'),
+            );
+        } finally {
+            $connection->close();
+        }
     }
 
     public function testListenerJsonReplacesAnExistingJsonColumn(): void
