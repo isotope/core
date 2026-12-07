@@ -24,9 +24,26 @@ use Doctrine\DBAL\Connection;
 class ProductRuleMigration extends AbstractMigration
 {
     private const array LEGACY_COLUMNS = [
-        'type', 'discount', 'applyto', 'rounding', 'startdate', 'enddate', 'starttime', 'endtime', 'enablecode', 'memberrestrictions',
-        'productrestrictions', 'productcondition', 'configrestrictions', 'attributename', 'minitemquantity', 'maxitemquantity',
-        'minsubtotal', 'maxsubtotal', 'limitpermember', 'limitperconfig',
+        'type',
+        'discount',
+        'applyto',
+        'rounding',
+        'startdate',
+        'enddate',
+        'starttime',
+        'endtime',
+        'enablecode',
+        'memberrestrictions',
+        'productrestrictions',
+        'productcondition',
+        'configrestrictions',
+        'attributename',
+        'minitemquantity',
+        'maxitemquantity',
+        'minsubtotal',
+        'maxsubtotal',
+        'limitpermember',
+        'limitperconfig',
     ];
 
     public function __construct(private readonly Connection $connection)

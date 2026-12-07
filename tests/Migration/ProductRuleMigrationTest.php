@@ -25,6 +25,7 @@ final class ProductRuleMigrationTest extends TestCase
                 )
                 SQL,
         );
+
         $connection->executeStatement('CREATE TABLE tl_iso_rule_restriction (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, type TEXT, object_id INTEGER)');
         $connection->executeStatement('CREATE TABLE tl_iso_rule_condition (id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, tstamp INTEGER, sorting INTEGER, type TEXT, start TEXT, stop TEXT)');
         $connection->executeStatement('CREATE TABLE tl_iso_producttype (id INTEGER PRIMARY KEY, prices INTEGER DEFAULT 0)');
