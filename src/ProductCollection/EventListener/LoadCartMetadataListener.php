@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Isotope\CoreBundle\ProductCollection\EventListener;
 
+use Contao\CoreBundle\Framework\ContaoFramework;
 use Isotope\CoreBundle\Model\AddressModel;
 use Isotope\CoreBundle\Model\PaymentModel;
 use Isotope\CoreBundle\Model\ShippingModel;
@@ -19,6 +20,7 @@ class LoadCartMetadataListener
     public function __construct(
         private readonly PaymentRegistry $paymentRegistry,
         private readonly ShippingRegistry $shippingRegistry,
+        private readonly ContaoFramework $framework,
     ) {
     }
 
@@ -32,7 +34,7 @@ class LoadCartMetadataListener
             return;
         }
 
-        $cart->setBillingAddress(fn () => $this->loadAddress((int) $cartModel->billing_address_id, $context->getDefaultBillingAddress()));
+        $cart->setBillingAddress(fn () => $this->loadAddress((int) $cartModel->billing_address_id));
         $cart->setShippingAddress(fn () => $this->loadAddress((int) $cartModel->shipping_address_id));
 
         if ($paymentId = $cartModel->payment_id) {
@@ -44,12 +46,8 @@ class LoadCartMetadataListener
         }
     }
 
-    private function loadAddress(int $id, AddressModel|null $default = null): AddressModel|null
+    private function loadAddress(int $id): AddressModel|null
     {
-        if (!$id) {
-            return $default;
-        }
-
-        return AddressModel::findById($id) ?? $default;
+        return $id ? $this->framework->getAdapter(AddressModel::class)->findById($id) : null;
     }
 }

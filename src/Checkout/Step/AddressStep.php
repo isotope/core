@@ -73,7 +73,7 @@ class AddressStep extends AbstractCheckoutStep
             $billingAddressConfig = $billingAddressConfig->mergeWith($context->getShippingAddressConfig());
         }
 
-        $billingAddress = $cart->getBillingAddress() ?? new AddressModel();
+        $billingAddress = $cart->getBillingAddress() ?? clone ($context->getDefaultBillingAddress() ?? new AddressModel());
         $billingForm = $this->formBuilder->build($request, $billingAddress, $billingAddressConfig, 'billing_');
 
         $addShipping = null !== $cart->getShippingAddress();
