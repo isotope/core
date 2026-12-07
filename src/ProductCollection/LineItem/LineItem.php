@@ -45,7 +45,7 @@ class LineItem
     private Weight|null $weight = null;
 
     /**
-     * @var list<TranslatableInterface>
+     * @var array<int|string, TranslatableInterface>
      */
     private array $errors = [];
 
@@ -237,12 +237,23 @@ class LineItem
         return $this;
     }
 
+    public function setError(string $key, TranslatableInterface|null $message): void
+    {
+        if (null === $message) {
+            unset($this->errors[$key]);
+
+            return;
+        }
+
+        $this->errors[$key] = $message;
+    }
+
     /**
      * @return list<TranslatableInterface>
      */
     public function getErrors(): array
     {
-        return $this->errors;
+        return array_values($this->errors);
     }
 
     public function getHashData(): array

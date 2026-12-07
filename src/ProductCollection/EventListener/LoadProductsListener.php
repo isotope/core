@@ -30,8 +30,12 @@ class LoadProductsListener
         foreach ($lineItems as $item) {
             $product = $products->findByIdentifier($item->getIdentifier());
 
+            $item->setError(
+                'ERR.collectionItemNotAvailable',
+                $product ? null : new TranslatableMessage('ERR.collectionItemNotAvailable', [], 'contao_default'),
+            );
+
             if (!$product) {
-                $item->addError(new TranslatableMessage('ERR.collectionItemNotAvailable', [], 'contao_default'));
                 continue;
             }
 

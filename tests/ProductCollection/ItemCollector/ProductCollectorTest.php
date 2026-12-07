@@ -39,7 +39,9 @@ final class ProductCollectorTest extends TestCase
         ;
         $product
             ->method('getExtension')
-            ->willReturn(new ShippingExtension(false, false, $weight, null))
+            ->willReturnMap([
+                [ShippingExtension::class, new ShippingExtension(false, false, $weight, null)],
+            ])
         ;
 
         $item = (new LineItem(LineItem::TYPE_PRODUCT, 'tl_iso_product.42', 2))->setProduct($product);
