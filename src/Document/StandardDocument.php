@@ -33,19 +33,27 @@ class StandardDocument extends AbstractDocument implements ContainerAwareInterfa
 
     public function createFile(Order $order, string $documentNumber, \DateTimeInterface $createdAt): OrderDocument
     {
+        $tokens = [
+            '##document_number##' => $documentNumber,
+            '##collection_document_number##' => (string) $order->getDocumentNumber(),
+        ];
+
+        $documentTitle = strtr($this->getDocumentTitle(), $tokens);
+        $fileTitle = strtr($this->getFileTitle(), $tokens);
+
         $contents = $this->get(ProductCollectionRenderer::class)->renderCollection(
             $this->template,
             [
                 'created_at' => $createdAt,
                 'document_number' => $documentNumber,
-                'document_title' => $this->getDocumentTitle(),
-                'file_title' => $this->getFileTitle(),
+                'document_title' => $documentTitle,
+                'file_title' => $fileTitle,
             ],
             $order,
             $order->getContext(),
             $this->getGalleryId(),
         );
 
-        return new OrderDocument($documentNumber, $createdAt, $this->getFileTitle(), 'text/html', $contents);
+        return new OrderDocument($documentNumber, $createdAt, $fileTitle, 'text/html', $contents);
     }
 }
