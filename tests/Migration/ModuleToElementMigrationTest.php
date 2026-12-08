@@ -7,12 +7,43 @@ namespace Isotope\CoreBundle\Test\Migration;
 use Doctrine\DBAL\DriverManager;
 use Isotope\CoreBundle\Migration\Event\ModuleToElementMigrationEvent;
 use Isotope\CoreBundle\Migration\EventListener\OrderConditionListener;
+use Isotope\CoreBundle\Migration\EventListener\ProductFilterSearchListener;
 use Isotope\CoreBundle\Migration\ModuleToElementMigration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
 final class ModuleToElementMigrationTest extends TestCase
 {
+    #[DataProvider('productFilterSearchSettings')]
+    public function testProductFilterSearchIsEnabledWhenConfigured(string $type, string|null $fields, string|null $expected): void
+    {
+        $event = new ModuleToElementMigrationEvent(
+            ['type' => $type, 'iso_searchFields' => $fields],
+            ['type' => $type],
+            ['iso_searchFields' => $fields],
+        );
+
+        (new ProductFilterSearchListener())($event);
+
+        $expectedJsonData = ['iso_searchFields' => $fields];
+
+        if (null !== $expected) {
+            $expectedJsonData['iso_enableSearch'] = $expected;
+        }
+
+        $this->assertSame($expectedJsonData, $event->jsonData);
+    }
+
+    public static function productFilterSearchSettings(): iterable
+    {
+        yield 'configured fields' => ['iso_productfilter', 'name,description', '1'];
+        yield 'no fields' => ['iso_productfilter', '', null];
+        yield 'unset fields' => ['iso_productfilter', null, null];
+        yield 'serialized empty selection' => ['iso_productfilter', serialize([]), null];
+        yield 'other module type' => ['iso_productlist', 'name', null];
+    }
+
     public function testCheckoutConditionStepsAreMigrated(): void
     {
         $conditions = serialize([['step' => 'ShippingMethod', 'form' => 5, 'position' => 'before']]);
