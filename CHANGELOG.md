@@ -2,6 +2,32 @@
 
 Isotope eCommerce follows [semantic versioning](VERSIONING.md). See the [upgrade guide](UPGRADE.md) when moving from Isotope 2.9 to 3.0.
 
+
+## 3.0.1 (2026-12-09)
+
+### Storefront and checkout
+
+- The cart shows an error when a product quantity falls below its configured minimum.
+- Checkout prefills the billing form with the default billing address and saves the address to the cart only after the form is submitted (#2609).
+
+### Catalog and order management
+
+- Prevented deletion of product types that are still used by products.
+- Fixed the default date added when creating products (#2613).
+- Fixed the display of inherited values and grouped option labels in the backend variant list (#2630).
+- Restored the order status notification tokens for tracking numbers, tracking URLs and notes.
+
+### Migration from Isotope 2
+
+- Preserved the configured tax rounding when migrating historical orders (#2612).
+- Enabled search on migrated product filters that had search fields configured (#2626).
+
+### Translations
+
+- Updated French, Italian and Spanish translations and removed obsolete translation entries.
+- Fixed translated labels in the backend product filters and shipping settings, and translated tooltips in the media manager.
+
+
 ## 3.0.0 (2026-12-01)
 
 ### Storefront and catalog
