@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Isotope\CoreBundle\EventListener\DataContainer\Product;
 
 use Codefog\HasteBundle\Formatter;
+use Contao\CoreBundle\DataContainer\ValueFormatter;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
+use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\DataContainer;
 use Contao\StringUtil;
@@ -16,6 +18,7 @@ use Isotope\CoreBundle\Product\DefaultPriceFactory;
 use Isotope\CoreBundle\Store\Context\StoreContextFactory;
 use Isotope\CoreBundle\Store\Price\MoneyFormat;
 use Isotope\CoreBundle\Store\Price\PriceDefinitionCollection;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -23,13 +26,15 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class LabelListener
 {
     public function __construct(
+        private readonly ContaoFramework $framework,
+        private readonly StoreContextFactory $storeContextFactory,
         private readonly Connection $connection,
         private readonly Studio $imageStudio,
         private readonly Formatter $formatter,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly TranslatorInterface $translator,
         private readonly DefaultPriceFactory $priceFactory,
-        private readonly StoreContextFactory $storeContextFactory,
+        #[Autowire(service: 'contao.data_container.value_formatter')] private readonly ValueFormatter $valueFormatter,
     ) {
     }
 
@@ -39,6 +44,12 @@ class LabelListener
         if (!\is_array($args)) {
             $args = [];
         }
+
+        $isVariant = $row['pid'] > 0;
+        $parent = $isVariant ? $dc->getCurrentRecord($row['pid']) : null;
+        $typeId = $isVariant ? ($parent['type'] ?? null) : $row['type'];
+        $productType = $typeId ? $this->framework->getAdapter(ProductTypeModel::class)->findById($typeId) : null;
+        $row = array_replace($row, $parent ? $this->getInheritedValues($row, $parent) : []);
 
         foreach ($GLOBALS['TL_DCA']['tl_iso_product']['list']['label']['fields'] as $i => $field) {
             switch ($field) {
@@ -51,20 +62,20 @@ class LabelListener
                     break;
 
                 case 'price':
-                    $args[$i] = $this->generatePrice($row);
+                    $args[$i] = $this->generatePrice($row, $productType);
                     break;
 
                 case 'variantFields':
-                    $args[$i] = $this->generateVariantFields($row);
+                    $args[$i] = $this->generateVariantFields($row, $dc);
                     break;
 
                 default:
-                    $objProductType = ProductTypeModel::findById($row['type']);
                     if (
-                        $objProductType
-                        && $objProductType->hasVariants()
-                        && !\in_array($field, $objProductType->getAttributes(), true)
-                        && \in_array($field, $objProductType->getVariantAttributes(), true)
+                        !$isVariant
+                        && $productType
+                        && $productType->hasVariants()
+                        && !\in_array($field, $productType->getAttributes(), true)
+                        && \in_array($field, $productType->getVariantAttributes(), true)
                     ) {
                         $values = $this->connection->fetchFirstColumn("SELECT $field FROM tl_iso_product WHERE pid=? AND language=''", [$row['id']]);
                         $values = array_unique(array_filter($values));
@@ -77,12 +88,20 @@ class LabelListener
                             $args[$i] .= '<br><span title="'.StringUtil::specialchars(implode(', ', $removed)).'">…</span><span class="invisible">'.StringUtil::specialchars(implode(', ', $removed)).'</span>';
                         }
                     } else {
-                        $args[$i] ??= $row[$field] ?? null;
+                        // Contao formatted this column before inherited values were applied.
+                        $args[$i] = $this->valueFormatter->formatListing('tl_iso_product', $field, $row, $dc);
                     }
             }
         }
 
         return $args;
+    }
+
+    private function getInheritedValues(array $row, array $parent): array
+    {
+        $inherit = StringUtil::deserialize($row['inherit'] ?? null);
+
+        return \is_array($inherit) ? array_intersect_key($parent, array_flip($inherit)) : [];
     }
 
     public function generateImage(array $row): string
@@ -138,17 +157,11 @@ class LabelListener
     /**
      * Generate price label for product.
      */
-    private function generatePrice(array $row): string
+    private function generatePrice(array $row, ProductTypeModel|null $type): string
     {
         $priceDefinition = null;
         $fromPrice = false;
         $context = $this->storeContextFactory->createBackend();
-
-        if (0 === $row['pid']) {
-            $type = ProductTypeModel::findById($row['type']);
-        } else {
-            $type = ProductTypeModel::findById($this->connection->fetchOne('SELECT type FROM tl_iso_product WHERE id=?', [$row['pid']]));
-        }
 
         if (
             0 === $row['pid']
@@ -197,15 +210,15 @@ class LabelListener
     /**
      * Generate variant fields for product.
      */
-    private function generateVariantFields(array $row): string
+    private function generateVariantFields(array $row, DataContainer $dc): string
     {
         $attributes = [];
 
         foreach ($GLOBALS['TL_DCA']['tl_iso_product']['list']['label']['variantFields'] as $variantField) {
             $attributes[] = \sprintf(
                 '<strong>%s:</strong>&nbsp;%s',
-                $this->formatter->dcaLabel('tl_iso_product', $variantField),
-                $this->formatter->dcaValue('tl_iso_product', $variantField, $row[$variantField] ?? null),
+                $this->formatter->dcaLabel('tl_iso_product', explode(':', $variantField, 2)[0]),
+                $this->valueFormatter->formatListing('tl_iso_product', $variantField, $row, $dc),
             );
         }
 

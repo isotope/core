@@ -224,23 +224,25 @@ class AttributeListener
 
             $variantOptionFields = array_diff($variantOptionFields, $columnFields);
 
-            // Limit the number of columns if there are more than 2
+            foreach ($variantOptionFields as &$name) {
+                $attribute = $this->attributeRegistry->get($name);
+
+                if (
+                    $attribute instanceof OptionsAttributeInterface
+                    && OptionsSource::Table === $attribute->getOptionsSource()
+                ) {
+                    $name .= ':tl_iso_attribute_option.label';
+                }
+            }
+
+            unset($name);
+
+            // Group variant fields if there are more than four.
             if (\count($variantOptionFields) > 4) {
                 $columnFields[] = 'variantFields';
                 $GLOBALS['TL_DCA']['tl_iso_product']['list']['label']['variantFields'] = $variantOptionFields;
             } else {
-                foreach (array_merge($variantOptionFields) as $name) {
-                    $attribute = $this->attributeRegistry->get($name);
-
-                    if (
-                        $attribute instanceof OptionsAttributeInterface
-                        && OptionsSource::Table === $attribute->getOptionsSource()
-                    ) {
-                        $name .= ':tl_iso_attribute_option.label';
-                    }
-
-                    $columnFields[] = $name;
-                }
+                $columnFields = array_merge($columnFields, $variantOptionFields);
             }
 
             if (\in_array('price', $variantAttributes, true)) {
