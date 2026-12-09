@@ -126,10 +126,6 @@
         <source>Name</source>
         <target>Namn</target>
       </trans-unit>
-      <trans-unit id="tl_iso_orderstatus.order_legend">
-        <source>Order state</source>
-        <target>Orderstatus</target>
-      </trans-unit>
       <trans-unit id="tl_iso_orderstatus.workflow_legend">
         <source>Workflow</source>
         <target>Arbetsflöde</target>
