@@ -32,7 +32,7 @@
                         </table>
                     </div>
 
-                    {% if records|length %}
+                    {% if records|default|length %}
                         {% set table_attributes = attrs()
                             .addClass('tl_listing')
                             .addClass('showColumns', show_columns)
