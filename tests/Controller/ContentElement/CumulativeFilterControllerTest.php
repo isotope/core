@@ -43,7 +43,7 @@ final class CumulativeFilterControllerTest extends TestCase
     }
 
     #[DataProvider('countProvider')]
-    public function testCountsAndLinks(string $queryType, string $countType, bool $selected, int|null $expectedCount, string $expectedFilter, string $filterQuery = '', bool $multiple = false): void
+    public function testCountsAndLinks(string $queryType, string $countType, bool $selected, int|null $expectedCount, string $expectedFilter, string $filterQuery = '', bool $multiple = false, string $expectedClass = ''): void
     {
         $GLOBALS['TL_DCA']['tl_iso_product']['fields']['color']['eval']['multiple'] = $multiple;
         $GLOBALS['TL_DCA']['tl_iso_product']['fields']['color']['eval']['csv'] = ',';
@@ -105,6 +105,7 @@ final class CumulativeFilterControllerTest extends TestCase
         ;
 
         $queryFactory = new ProductQueryFactory([':' => EqualFilter::class, '!' => NotEqualFilter::class], $attributes, $stack);
+        $template = new FragmentTemplate('content_element/iso_cumulativefilter', static fn () => new Response());
 
         $controller = $this->getMockBuilder(CumulativeFilterController::class)
             ->setConstructorArgs([
@@ -113,7 +114,7 @@ final class CumulativeFilterControllerTest extends TestCase
                 $queryFactory,
                 new UrlParser($stack),
             ])
-            ->onlyMethods(['getCategories', 'getProductQuery'])
+            ->onlyMethods(['getCategories', 'getProductQuery', 'createTemplate', 'getType', 'isBackendScope', 'tagResponse'])
             ->getMock()
         ;
         $controller
@@ -125,22 +126,31 @@ final class CumulativeFilterControllerTest extends TestCase
             ->method('getProductQuery')
             ->willReturn($query)
         ;
-
-        $model = $this->createStub(ContentModel::class);
-        $model
-            ->method('__get')
-            ->willReturnMap([
-                ['iso_cumulativeFields', serialize([['attribute' => 'color', 'queryType' => $queryType, 'matchCount' => $countType]])],
-                ['iso_filterKey', 'shop'],
-                ['iso_filterQuery', $filterQuery],
-            ])
+        $controller
+            ->method('getType')
+            ->willReturn('iso_cumulativefilter')
+        ;
+        $controller
+            ->method('createTemplate')
+            ->willReturn($template)
         ;
 
-        $template = new FragmentTemplate('content_element/iso_cumulativefilter', static fn () => new Response());
-        (new \ReflectionMethod($controller, 'getResponse'))->invoke($controller, $template, $model, $request);
+        $model = $this->createClassWithPropertiesStub(ContentModel::class, [
+            'iso_cumulativeFields' => serialize([['attribute' => 'color', 'queryType' => $queryType, 'matchCount' => $countType]]),
+            'iso_filterKey' => 'shop',
+            'iso_filterQuery' => $filterQuery,
+        ]);
+        $model
+            ->method('row')
+            ->willReturn([])
+        ;
+
+        $controller($request, $model, 'main');
+
         $data = $template->getData();
         $items = $data['filters']['color']['items'];
         $this->assertSame($expectedCount, $items[1]['count']);
+        $this->assertSame($expectedClass, $items[1]['class']);
         $this->assertSame($selected, $items[0]['is_active']);
         $this->assertSame($selected, $data['show_clear']);
         $this->assertNull($selected ? $items[0]['count'] : null, 'Selected options have no result count.');
@@ -171,7 +181,14 @@ final class CumulativeFilterControllerTest extends TestCase
         yield 'multiple AND requires both' => ['and', 'all', true, 1, 'color:red,blue', '', true];
         yield 'multiple OR matches either' => ['or', 'all', true, 3, 'color:red|blue', '', true];
         yield 'multiple OR difference' => ['or', 'new', true, 1, 'color:red|blue', '', true];
-        yield 'multiple configured query' => ['or', 'all', false, 1, 'color:blue', 'color!red', true];
+        yield 'multiple configured query' => ['or', 'all', false, 1, 'color:blue', 'color!red', true, 'equal'];
+        yield 'unchanged total with selection' => ['and', 'all', true, 1, 'color:red,blue', 'id:2|3', true, 'equal'];
+        yield 'unchanged difference with selection' => ['and', 'new', true, 0, 'color:red,blue', 'id:2|3', true, 'empty equal'];
+        yield 'unchanged OR total with selection' => ['or', 'all', true, 1, 'color:red|blue', 'id:3', true, 'equal'];
+        yield 'single option matches every product' => ['or', 'new', false, 2, 'color:blue', 'id:2|3'];
+        yield 'single replacement swaps products with equal totals' => ['and', 'all', true, 1, 'color:blue', 'id:1|2'];
+        yield 'single replacement swaps products with zero difference' => ['and', 'new', true, 0, 'color:blue', 'id:1|2', false, 'empty'];
+        yield 'zero total with fewer results' => ['and', 'all', true, 0, 'color:blue', 'id:1', false, 'empty'];
     }
 
     #[DataProvider('toggleProvider')]

@@ -87,9 +87,16 @@ class CumulativeFilterController extends AbstractContentElementController
                 $active = $this->isFilterActive($filters, $attribute, $value);
                 $nextFilters = $this->toggleFilter($filters, $attribute, $value, $queryType, $multiple);
                 $count = null;
+                $isEqual = false;
 
                 if (!$active && $canCount && \in_array($countType, ['all', 'new'], true)) {
                     $count = $finder->withFilters($nextFilters)->count();
+
+                    if ($multiple) {
+                        // Adding a value to a multiple-choice filter can only narrow or widen the result set.
+                        $currentCount ??= $finder->count();
+                        $isEqual = $count === $currentCount;
+                    }
 
                     if ('new' === $countType && [] !== $filters) {
                         $currentCount ??= $finder->count();
@@ -117,13 +124,14 @@ class CumulativeFilterController extends AbstractContentElementController
 
                 $href = $this->urlParser->addQueryString(http_build_query($params), $baseUrl);
                 $label = $option->getLabel();
-                $class = trim($option->getCssClass().($active ? ' active' : '').(0 === $count ? ' empty' : ''));
+                $class = trim($option->getCssClass().($active ? ' active' : '').(0 === $count ? ' empty' : '').($isEqual ? ' equal' : ''));
 
                 $items[] = [
                     'href' => $href,
                     'label' => $label,
                     'count' => $count,
                     'is_active' => $active,
+                    'is_equal' => $isEqual,
                     'class' => $class,
                 ];
 
