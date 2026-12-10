@@ -20,9 +20,11 @@
             identifier: gallery.files.0.src,
             contentUrl: app.request.schemeAndHttpHost ~ '/' ~ gallery.files.0.src,
         },
-        offer: product.getPrice ? {
-            price: isotope.context.moneyFormat.format(product.getPrice.unitPrice),
+        offers: product.getPrice ? {
+            '@type': 'Offer',
+            price: isotope.context.moneyFormat.moneyRound(product.getPrice.unitPrice)|number_format(isotope.context.moneyFormat.decimals, '.', ''),
             priceCurrency: isotope.context.currency.code,
+            url: content_url(product),
         } : null,
         url: content_url(product),
     } %}
