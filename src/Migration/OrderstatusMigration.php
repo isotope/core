@@ -154,10 +154,11 @@ class OrderstatusMigration extends AbstractMigration
             $records = $this->connection->fetchAllAssociative('SELECT id, name FROM tl_iso_orderstatus');
         }
 
-        $records = array_map(
-            static fn (array $row) => [...$row, 'alias' => StringUtil::standardize($row['name'])],
-            $records,
-        );
+        $aliases = [];
+
+        foreach ($records as $i => $row) {
+            $records[$i]['alias'] = $aliases[] = $this->createAlias((string) $row['name'], (int) $row['id'], $aliases);
+        }
 
         $workflow = array_column($records, 'alias');
 
@@ -168,6 +169,28 @@ class OrderstatusMigration extends AbstractMigration
                 ['id' => $row['id']],
             );
         }
+    }
+
+    /**
+     * Creates a unique alias that fits into the alias column (varchar 32).
+     *
+     * @param list<string> $existing
+     */
+    private function createAlias(string $name, int $id, array $existing): string
+    {
+        $alias = substr(StringUtil::standardize($name), 0, 32);
+
+        if ('' === $alias) {
+            $alias = 'status-'.$id;
+        }
+
+        $base = $alias;
+
+        for ($i = 2; \in_array($alias, $existing, true); ++$i) {
+            $alias = substr($base, 0, 31 - \strlen((string) $i)).'-'.$i;
+        }
+
+        return $alias;
     }
 
     /**
@@ -193,7 +216,7 @@ class OrderstatusMigration extends AbstractMigration
             $this->connection->executeStatement("UPDATE tl_iso_product_collection SET transaction_status='open' WHERE type='order'");
 
             if ($schemaManager->introspectTableByUnquotedName('tl_iso_orderstatus')->hasColumn('paid')) {
-                $this->connection->executeStatement("UPDATE tl_iso_product_collection SET transaction_status='paid' WHERE type='order' AND order_status IN (SELECT alias FROM tl_iso_orderstatus WHERE type='order' AND paid=1)");
+                $this->connection->executeStatement("UPDATE tl_iso_product_collection SET transaction_status='paid' WHERE type='order' AND order_status IN (SELECT alias FROM tl_iso_orderstatus WHERE type='order' AND paid='1')");
             }
         }
 
