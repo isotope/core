@@ -13,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use Isotope\CoreBundle\Product\Category\CategoryFinder;
 use Isotope\CoreBundle\Product\Category\CategoryScope;
 use Isotope\CoreBundle\Product\CoreProduct;
+use Isotope\CoreBundle\Product\Exception\InvalidCategoryScopeException;
 use Isotope\CoreBundle\Product\Product;
 use Isotope\CoreBundle\Product\Query\ProductQuery;
 use Isotope\CoreBundle\Product\Query\ProductQueryFactory;
@@ -159,10 +160,14 @@ abstract class AbstractContentElementController extends CoreContentElementContro
         /** @var CategoryFinder $categoryFinder */
         $categoryFinder = $this->container->get(CategoryFinder::class);
 
-        return $categoryFinder->getIds(
-            CategoryScope::tryFrom($model->iso_category_scope) ?? $model->iso_category_scope,
-            $pageModel,
-            $product instanceof CoreProduct ? $product : null,
-        );
+        try {
+            return $categoryFinder->getIds(
+                CategoryScope::tryFrom((string) $model->iso_category_scope) ?? $model->iso_category_scope,
+                $pageModel,
+                $product instanceof CoreProduct ? $product : null,
+            );
+        } catch (InvalidCategoryScopeException $e) {
+            throw $e->setContentModel($model);
+        }
     }
 }
