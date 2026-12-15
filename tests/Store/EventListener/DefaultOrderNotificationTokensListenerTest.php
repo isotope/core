@@ -9,6 +9,7 @@ use Contao\MemberModel;
 use Isotope\CoreBundle\Model\AddressModel;
 use Isotope\CoreBundle\Model\ConfigModel;
 use Isotope\CoreBundle\Model\PaymentModel;
+use Isotope\CoreBundle\Model\ProductCollectionModel;
 use Isotope\CoreBundle\Model\ShippingModel;
 use Isotope\CoreBundle\ProductCollection\LineItem\LineItem;
 use Isotope\CoreBundle\ProductCollection\Order\Order;
@@ -29,7 +30,7 @@ use Twig\Environment;
 
 final class DefaultOrderNotificationTokensListenerTest extends TestCase
 {
-    public function testProductCountsAndAddressFormats(): void
+    public function testProductCountsAddressFormatsAndCollectionFields(): void
     {
         $billingAddress = $this->createClassWithPropertiesStub(AddressModel::class, [
             'firstname' => 'Billing',
@@ -72,7 +73,22 @@ final class DefaultOrderNotificationTokensListenerTest extends TestCase
             ->willReturn('tl_iso_config')
         ;
 
+        $collection = $this->createClassWithPropertiesStub(ProductCollectionModel::class, [
+            'id' => 42,
+            'total' => '19.50',
+            'custom_field' => 'Custom value',
+        ]);
+
+        $collectionAdapter = $this->createAdapterMock(['findById']);
+        $collectionAdapter
+            ->expects($this->once())
+            ->method('findById')
+            ->with(42)
+            ->willReturn($collection)
+        ;
+
         $order = new Order('test', $context);
+        $order->setId(42);
         $order->setBillingAddress($billingAddress);
         $order->setShippingAddress($shippingAddress);
         $order->add(new LineItem(LineItem::TYPE_PRODUCT, 'product_1', 2));
@@ -99,6 +115,7 @@ final class DefaultOrderNotificationTokensListenerTest extends TestCase
                 ConfigModel::class => $configAdapter,
                 MemberModel::class => $this->createAdapterStub([]),
                 PaymentModel::class => $this->createAdapterStub([]),
+                ProductCollectionModel::class => $collectionAdapter,
                 ShippingModel::class => $this->createAdapterStub([]),
             ]),
             $this->createStub(Formatter::class),
@@ -114,6 +131,9 @@ final class DefaultOrderNotificationTokensListenerTest extends TestCase
 
         $this->assertSame(3, $event->getTokens()['order_items']);
         $this->assertSame(2, $event->getTokens()['order_products']);
+        $this->assertSame(42, $event->getTokens()['collection_id']);
+        $this->assertSame('19.50', $event->getTokens()['collection_total']);
+        $this->assertSame('Custom value', $event->getTokens()['collection_custom_field']);
         $this->assertSame('Test bank', $event->getTokens()['bank_name']);
         $this->assertSame('Billing|Company', $event->getTokens()['billing_address']);
         $this->assertSame('Billing|Company', $event->getTokens()['billing_address_text']);

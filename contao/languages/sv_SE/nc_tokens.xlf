@@ -93,6 +93,10 @@
         <source>Customer notes entered in order status log.</source>
         <target>Kundanteckningar inmatade i orderstatuslogg.</target>
       </trans-unit>
+      <trans-unit id="nc_tokens.iso_order.collection_*">
+        <source>All the collection/order column fields as stored in the database</source>
+        <target>Alla insamlings-/orderkolumnfält som lagras i databasen</target>
+      </trans-unit>
       <trans-unit id="nc_tokens.iso_order.billing_address">
         <source>Formatted billing address.</source>
         <target>Formaterad faktureringsadress.</target>

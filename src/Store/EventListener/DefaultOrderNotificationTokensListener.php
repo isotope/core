@@ -10,6 +10,7 @@ use Contao\MemberModel;
 use Contao\StringUtil;
 use Isotope\CoreBundle\Model\ConfigModel;
 use Isotope\CoreBundle\Model\PaymentModel;
+use Isotope\CoreBundle\Model\ProductCollectionModel;
 use Isotope\CoreBundle\Model\ShippingModel;
 use Isotope\CoreBundle\ProductCollection\Order\Order;
 use Isotope\CoreBundle\Store\Address\AddressFormatter;
@@ -38,6 +39,7 @@ class DefaultOrderNotificationTokensListener
 
     public function __invoke(CollectOrderNotificationTokensEvent $event): void
     {
+        $collectionAdapter = $this->framework->getAdapter(ProductCollectionModel::class);
         $memberAdapter = $this->framework->getAdapter(MemberModel::class);
         $configAdapter = $this->framework->getAdapter(ConfigModel::class);
         $paymentAdapter = $this->framework->getAdapter(PaymentModel::class);
@@ -55,6 +57,12 @@ class DefaultOrderNotificationTokensListener
         $tokens['order_products'] = $order->getLineItems()->products()->count();
         $tokens['order_subtotal'] = $order->getSubtotal() ? $this->priceFormatter->toText($order->getSubtotal(), $context) : '';
         $tokens['order_total'] = $order->getTotal() ? $this->priceFormatter->toText($order->getTotal(), $context) : '';
+
+        if ($collection = $collectionAdapter->findById($order->getId())) {
+            foreach ($collection->row() as $k => $v) {
+                $tokens['collection_'.$k] = $v;
+            }
+        }
 
         if ($config = $configAdapter->findById($context->getConfigId())) {
             $tokens['bank_name'] = $config->bankName;
