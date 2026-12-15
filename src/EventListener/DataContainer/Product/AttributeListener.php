@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Isotope\CoreBundle\EventListener\DataContainer\Product;
 
 use Codefog\HasteBundle\Formatter;
+use Contao\CoreBundle\DataContainer\Palette;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
+use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\DataContainer;
 use Contao\Input;
+use Contao\StringUtil;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Isotope\CoreBundle\Attribute\AttributeRegistry;
@@ -26,6 +29,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 class AttributeListener
 {
     public function __construct(
+        private readonly ContaoFramework $framework,
         private readonly AttributeRegistry $attributeRegistry,
         private readonly RequestStack $requestStack,
         private readonly Connection $connection,
@@ -292,14 +296,13 @@ class AttributeListener
     #[AsCallback('tl_iso_product', 'config.onpalette')]
     public function buildPaletteForProductType(string $palette, ProductData $dc): string
     {
-        [$type, $isVariant] = $this->getCurrent($dc);
+        [$type, $isVariant, $record] = $this->getCurrent($dc);
 
         if (!$type) {
             return $palette;
         }
 
-        $dcaFields = &$GLOBALS['TL_DCA']['tl_iso_product']['fields'];
-
+        $dca = &$GLOBALS['TL_DCA']['tl_iso_product'];
         $palettes = [];
         $legends = [];
         $legendOrder = [];
@@ -313,7 +316,7 @@ class AttributeListener
         $enabled = $this->getAvailableFieldsForType($type, $isVariant);
 
         // Go through each enabled field and build palette
-        foreach ($dcaFields as $name => $field) {
+        foreach ($dca['fields'] as $name => $field) {
             if (\in_array($name, $enabled, true)) {
                 $legendOrder[$attributeConfig[$name]['position']] = $attributeConfig[$name]['legend'];
 
@@ -337,7 +340,35 @@ class AttributeListener
             $legends[] = '{'.$legend.'},'.implode(',', $fields);
         }
 
-        return ($isVariant ? 'inherit,' : '').implode(';', $legends);
+        // Because the onpalette_callback runs after Contao builds the palette, dynamically added
+        // fields do not trigger subpalettes (see isotope/core#2636)
+        $productPalette = new Palette(($isVariant ? 'inherit,' : '').implode(';', $legends));
+
+        $input = $this->framework->getAdapter(Input::class);
+        $submitted = 'tl_iso_product' === $input->post('FORM_SUBMIT');
+        $suffix = $submitted && 'editAll' === $input->get('act') ? '_'.$record['id'] : '';
+
+        foreach ($dca['palettes']['__selector__'] ?? [] as $name) {
+            // The palette is built before the widgets have processed the current form submission.
+            $value = ($submitted ? $input->post($name.$suffix) : null) ?? $record[$name] ?? null;
+            $field = $dca['fields'][$name] ?? [];
+
+            if ('checkbox' === ($field['inputType'] ?? null) && empty($field['eval']['multiple'])) {
+                $subpalette = $value ? ($dca['subpalettes'][$name] ?? null) : null;
+            } else {
+                $subpalette = $dca['subpalettes'][$name.'_'.$value] ?? null;
+            }
+
+            if (null !== $subpalette && $productPalette->hasField($name)) {
+                $productPalette->addField(
+                    ['['.$name.']', ...StringUtil::trimsplit(',', $subpalette), '[EOF]'],
+                    $name,
+                    Palette::POSITION_AFTER,
+                );
+            }
+        }
+
+        return $productPalette->toString();
     }
 
     #[AsCallback('tl_iso_product', 'fields.inherit.options')]
@@ -369,32 +400,26 @@ class AttributeListener
     }
 
     /**
-     * @return array{
-     *     0: ProductTypeModel|null,
-     *     1: bool
-     * }
+     * @return array{null, false, array<string, mixed>|null}|array{ProductTypeModel, bool, array<string, mixed>}
      */
     private function getCurrent(ProductData $dc): array
     {
-        $variant = null;
-        $product = $dc->getCurrentRecord();
+        $record = $dc->getCurrentRecord();
 
-        if (!$product) {
-            return [null, false];
+        if (!$record) {
+            return [null, false, $record];
         }
 
-        if ($product['pid'] > 0) {
-            $variant = $product;
-            $product = $dc->getCurrentRecord($product['pid']);
-        }
+        $isVariant = $record['pid'] > 0;
+        $product = $isVariant ? $dc->getCurrentRecord($record['pid']) : $record;
 
-        $type = ProductTypeModel::findById($product['type']);
+        $type = $this->framework->getAdapter(ProductTypeModel::class)->findById($product['type']);
 
         if (!$type) {
-            return [null, false];
+            return [null, false, $record];
         }
 
-        return [$type, null !== $variant];
+        return [$type, $isVariant, $record];
     }
 
     private function getAvailableFieldsForType(ProductTypeModel $type, bool $forVariant): array
