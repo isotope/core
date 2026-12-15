@@ -1546,9 +1546,6 @@ System::getContainer()->get('contao.data_container.global_operations_builder')->
 				$records[] = $record;
 			}
 
-		    $parameters['records'] = $records;
-
-
 			// Add pagination
 			if (str_contains($GLOBALS['TL_DCA'][$this->strTable]['list']['sorting']['panelLayout'] ?? '', 'limit'))
 			{
@@ -1562,6 +1559,7 @@ System::getContainer()->get('contao.data_container.global_operations_builder')->
 			}
 		}
 
+		$parameters['records'] = $records;
 		$parameters['message'] = Message::generate();
 		$parameters['global_operations'] = $operations;
 		$parameters['order_by'] = $firstOrderBy;
