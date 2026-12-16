@@ -41,6 +41,7 @@ $GLOBALS['TL_DCA']['tl_iso_product_collection'] = [
             'mode' => DataContainer::MODE_SORTABLE,
             'fields' => ['locked DESC'],
             'panelLayout' => 'filter;sort,search,limit',
+            'defaultSearchField' => 'document_number',
             'filter' => [['type=?', 'order'], 'order_status IS NOT NULL', ['locked!=?', '']],
         ],
         'label' => [
