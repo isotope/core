@@ -12,7 +12,7 @@
 
 {% block content %}
 
-    <h2>{{ 'MSC.orderDetailsHeadline'|trans([collection.documentNumber, collection.locked|date(contao.page.datimFormat)]) }}</h2>
+    <h2>{{ 'MSC.orderDetailsHeadline'|trans([collection.documentNumber, locked]) }}</h2>
 
     {% block transaction_status %}
         {% if collection.transactionStatus %}

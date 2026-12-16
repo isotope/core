@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Isotope\CoreBundle\Controller\ContentElement;
 
+use Contao\Config;
 use Contao\ContentModel;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Exception\AccessDeniedException;
 use Contao\CoreBundle\Exception\PageNotFoundException;
 use Contao\CoreBundle\Twig\FragmentTemplate;
+use Contao\Date;
 use Contao\FrontendUser;
 use Contao\Input;
 use Isotope\CoreBundle\Checkout\Payment\PaymentInterface;
@@ -70,6 +72,11 @@ class OrderDetailsController extends AbstractContentElementController
         $this->handlePayment($order, $context, $request, $template, $model->iso_transaction_cancelled);
 
         $this->addCollectionToTemplate($template, $order, $context, (int) $model->iso_gallery);
+
+        if ($locked = $order->getLocked()) {
+            $format = $this->getPageModel()?->datimFormat ?: Config::get('datimFormat');
+            $template->locked = Date::parse($format, $locked->getTimestamp());
+        }
 
         return $template->getResponse();
     }
