@@ -25,7 +25,7 @@ class CategoryFilterController extends AbstractContentElementController
             $trail = [$model->rootPage];
             $level = 0;
         } else {
-            $trail = $this->getPageModel()->trail;
+            $trail = $this->getPageModel()->trail ?? [];
             $level = $model->levelOffset > 0 ? $model->levelOffset : 0;
         }
 
