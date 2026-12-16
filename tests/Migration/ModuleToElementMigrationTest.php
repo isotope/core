@@ -44,9 +44,10 @@ final class ModuleToElementMigrationTest extends TestCase
         yield 'other module type' => ['iso_productlist', 'name', null];
     }
 
-    public function testCheckoutConditionStepsAreMigrated(): void
+    #[DataProvider('checkoutConditionSteps')]
+    public function testCheckoutConditionStepsAreMigrated(string $step, string $expected): void
     {
-        $conditions = serialize([['step' => 'ShippingMethod', 'form' => 5, 'position' => 'before']]);
+        $conditions = serialize([['step' => $step, 'form' => 5, 'position' => 'before']]);
 
         $event = new ModuleToElementMigrationEvent(
             ['type' => 'iso_checkout', 'iso_order_conditions' => $conditions],
@@ -57,9 +58,21 @@ final class ModuleToElementMigrationTest extends TestCase
         (new OrderConditionListener())($event);
 
         $this->assertSame(
-            serialize([['step' => 'shipping', 'form' => 5, 'position' => 'before']]),
+            serialize([['step' => $expected, 'form' => 5, 'position' => 'before']]),
             $event->jsonData['iso_order_conditions'],
         );
+    }
+
+    public static function checkoutConditionSteps(): iterable
+    {
+        yield 'billing address' => ['Isotope\\CheckoutStep\\BillingAddress', 'address'];
+        yield 'shipping address' => ['Isotope\\CheckoutStep\\ShippingAddress', 'address'];
+        yield 'shipping method' => ['Isotope\\CheckoutStep\\ShippingMethod', 'shipping'];
+        yield 'payment method' => ['Isotope\\CheckoutStep\\PaymentMethod', 'payment'];
+        yield 'order info' => ['Isotope\\CheckoutStep\\OrderInfo', '_summary'];
+        yield 'order products' => ['Isotope\\CheckoutStep\\OrderProducts', '_summary'];
+        yield 'leading namespace separator' => ['\\Isotope\\CheckoutStep\\OrderInfo', '_summary'];
+        yield 'custom step with a matching short name' => ['Vendor\\CheckoutStep\\OrderInfo', 'Vendor\\CheckoutStep\\OrderInfo'];
     }
 
     public function testListenerJsonReplacesAnExistingJsonColumn(): void

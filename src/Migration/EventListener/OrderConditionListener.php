@@ -24,14 +24,16 @@ class OrderConditionListener
         }
 
         foreach ($orderConditions as &$condition) {
-            $condition['step'] = match ($condition['step']) {
-                'BillingAddress',
-                'ShippingAddress' => 'address',
-                'ShippingMethod' => 'shipping',
-                'PaymentMethod' => 'payment',
-                'OrderInfo',
-                'OrderProducts' => '_summary',
-                default => $condition['step'],
+            $step = $condition['step'];
+
+            $condition['step'] = match (\is_string($step) ? ltrim($step, '\\') : $step) {
+                'Isotope\\CheckoutStep\\BillingAddress',
+                'Isotope\\CheckoutStep\\ShippingAddress' => 'address',
+                'Isotope\\CheckoutStep\\ShippingMethod' => 'shipping',
+                'Isotope\\CheckoutStep\\PaymentMethod' => 'payment',
+                'Isotope\\CheckoutStep\\OrderInfo',
+                'Isotope\\CheckoutStep\\OrderProducts' => '_summary',
+                default => $step,
             };
         }
 
