@@ -17,9 +17,9 @@ class StatusOptionsListener
     }
 
     #[AsCallback('tl_iso_product_collection', 'fields.order_status.options')]
-    public function getOrderOptions(DataContainer $dc): array
+    public function getOrderOptions(DataContainer|null $dc): array
     {
-        $collection = $dc->id ? ProductCollectionModel::findbyId($dc->id) : null;
+        $collection = $dc?->id ? ProductCollectionModel::findbyId($dc->id) : null;
 
         return $this->buildOptions(
             $this->workflowManager->getOrderWorkflow(),
@@ -29,9 +29,9 @@ class StatusOptionsListener
     }
 
     #[AsCallback('tl_iso_product_collection', 'fields.transaction_status.options')]
-    public function getTransactionOptions(DataContainer $dc): array
+    public function getTransactionOptions(DataContainer|null $dc): array
     {
-        $collection = $dc->id ? ProductCollectionModel::findbyId($dc->id) : null;
+        $collection = $dc?->id ? ProductCollectionModel::findbyId($dc->id) : null;
 
         return $this->buildOptions(
             $this->workflowManager->getTransactionWorkflow(),
@@ -41,9 +41,9 @@ class StatusOptionsListener
     }
 
     #[AsCallback('tl_iso_product_collection', 'fields.delivery_status.options')]
-    public function getDeliveryOptions(DataContainer $dc): array
+    public function getDeliveryOptions(DataContainer|null $dc): array
     {
-        $collection = $dc->id ? ProductCollectionModel::findbyId($dc->id) : null;
+        $collection = $dc?->id ? ProductCollectionModel::findbyId($dc->id) : null;
 
         return $this->buildOptions(
             $this->workflowManager->getDeliveryWorkflow(),

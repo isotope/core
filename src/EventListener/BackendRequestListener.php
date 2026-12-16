@@ -92,16 +92,20 @@ class BackendRequestListener
         }
 
         $GLOBALS['BE_MOD']['isotope']['iso_setup'] = [
-            'callback' => ShopConfigCallback::class,
+            'tables' => array_merge(...$tables),
         ];
 
-        if ('iso_setup' !== $request->query->get('do') || !$request->query->has('table')) {
+        if ('iso_setup' !== $request->query->get('do')) {
             return;
         }
 
-        $GLOBALS['BE_MOD']['isotope']['iso_setup'] = [
-            'tables' => array_merge(...$tables),
-        ];
+        if (!$request->query->has('table')) {
+            $GLOBALS['BE_MOD']['isotope']['iso_setup'] = [
+                'callback' => ShopConfigCallback::class,
+            ];
+
+            return;
+        }
 
         $table = $request->query->get('table');
         $config = $this->findConfig($table);

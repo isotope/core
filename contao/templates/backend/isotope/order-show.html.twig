@@ -1,0 +1,58 @@
+{% extends '@Contao/be_main.html.twig' %}
+{% trans_default_domain 'contao_default' %}
+
+{% block main_headline %}
+    {% if not isPopup %}
+        <div class="content-top">
+            <h1 id="main_headline">{{ 'tl_iso_product_collection.details_legend'|trans([], 'contao_tl_iso_product_collection') }}</h1>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block main_content %}
+    <table class="tl_show with-padding with-zebra">
+        <thead>
+            <tr>
+                <th class="tl_label">{{ 'MSC.table'|trans }}</th>
+                <th colspan="2">tl_iso_product_collection</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for field, row in fields %}
+                {% set actions = row.actions|default(null) %}
+                <tr>
+                    <td class="tl_label">{{ row.label|raw }} <small>{{ field }}</small></td>
+                    <td>{{ row.value is same as('') and actions ? actions.id : row.value }}</td>
+                    <td style="width: 1%; white-space: nowrap">
+                        {% if actions.edit_url|default %}
+                            {% set title = 'DCA.edit.1'|trans([actions.id]) %}
+                            <a href="{{ actions.edit_url }}" title="{{ title }}" target="_blank" rel="noopener">{{ backend_icon('edit.svg', title) }}</a>
+                        {% endif %}
+                        {% if actions.info_url|default %}
+                            {% set title = 'DCA.show.1'|trans([actions.id]) %}
+                            <a href="{{ actions.info_url }}" title="{{ title }}" onclick="Backend.openModalIframe({title: this.title, url: this.href + '&amp;popup=1'}); return false">{{ backend_icon('show.svg', title) }}</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if form_data is not empty %}
+        <table class="tl_show with-padding with-zebra">
+            <thead>
+                <tr>
+                    <th colspan="2">{{ 'tl_iso_product_collection.form_data_legend'|trans([], 'contao_tl_iso_product_collection') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for label, value in form_data %}
+                    <tr>
+                        <td class="tl_label">{{ label }}</td>
+                        <td>{{ value|nl2br }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

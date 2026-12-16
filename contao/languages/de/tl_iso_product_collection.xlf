@@ -249,6 +249,10 @@
         <source>Transactions</source>
         <target>Transaktionen</target>
       </trans-unit>
+      <trans-unit id="tl_iso_product_collection.form_data_legend">
+        <source>Submitted form data</source>
+        <target>Übermittelte Formulardaten</target>
+      </trans-unit>
       <trans-unit id="tl_iso_product_collection.email_legend">
         <source>Email data</source>
         <target>E-Mail Daten</target>
