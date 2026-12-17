@@ -15,7 +15,7 @@
         height: product.get('height'),
         depth: product.get('depth'),
         weight: weight ? "#{weight.amount} #{weight.unit.value}" : null,
-        image: gallery.files.0.src ? {
+        image: gallery.files and gallery.files.0.src ? {
             '@type': 'ImageObject',
             identifier: gallery.files.0.src,
             contentUrl: app.request.schemeAndHttpHost ~ '/' ~ gallery.files.0.src,
