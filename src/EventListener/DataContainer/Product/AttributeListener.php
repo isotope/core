@@ -55,8 +55,6 @@ class AttributeListener
     #[AsCallback('tl_iso_product', 'config.onload')]
     public function optimizeGlobalView(DataContainer $dc): void
     {
-        $GLOBALS['TL_DCA']['tl_iso_product']['fields']['prices']['exclude'] = &$GLOBALS['TL_DCA']['tl_iso_product']['fields']['price']['exclude'];
-
         if (null === $dc->currentPid) {
             unset($GLOBALS['TL_DCA']['tl_iso_product']['list']['operations']['fallback']);
 

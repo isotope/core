@@ -208,7 +208,6 @@ $GLOBALS['TL_DCA']['tl_iso_product'] = [
         ],
         'prices' => [
             'inputType' => 'rowWizard',
-            'exclude' => false,
             'fields' => [
                 'price_tiers' => [
                     'label' => &$GLOBALS['TL_LANG']['tl_iso_product']['prices']['price_tiers'],
