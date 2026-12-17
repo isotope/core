@@ -172,22 +172,18 @@ class OrderstatusMigration extends AbstractMigration
     }
 
     /**
-     * Creates a unique alias that fits into the alias column (varchar 32).
-     *
      * @param list<string> $existing
      */
     private function createAlias(string $name, int $id, array $existing): string
     {
-        $alias = substr(StringUtil::standardize($name), 0, 32);
+        $base = $alias = mb_substr(StringUtil::standardize($name), 0, 32);
 
         if ('' === $alias) {
-            $alias = 'status-'.$id;
+            return 'status-'.$id;
         }
 
-        $base = $alias;
-
         for ($i = 2; \in_array($alias, $existing, true); ++$i) {
-            $alias = substr($base, 0, 31 - \strlen((string) $i)).'-'.$i;
+            $alias = mb_substr($base, 0, 31 - \strlen((string) $i)).'-'.$i;
         }
 
         return $alias;

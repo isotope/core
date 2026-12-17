@@ -21,6 +21,9 @@ final class OrderstatusMigrationTest extends TestCase
             ['id' => 3, 'name' => 'Reservation confirmed &#40;course, tickets, parties&#41;'],
             ['id' => 4, 'name' => 'Pending'],
             ['id' => 5, 'name' => ''],
+            ['id' => 6, 'name' => 'Status 7'],
+            ['id' => 7, 'name' => str_repeat('é', 33)],
+            ['id' => 8, 'name' => str_repeat('é', 34)],
         ]);
 
         $aliases = [];
@@ -45,6 +48,9 @@ final class OrderstatusMigrationTest extends TestCase
                 3 => 'reservation-confirmed-course-t-2',
                 4 => 'pending-2',
                 5 => 'status-5',
+                6 => 'status-7',
+                7 => str_repeat('é', 32),
+                8 => str_repeat('é', 30).'-2',
             ],
             $aliases,
         );
