@@ -1,5 +1,6 @@
 {% block jsonld_product_component %}
     {% if gallery is not defined %}{% set gallery = isotope_gallery(product, 'images') %}{% endif %}
+    {% set main_image = gallery.files.0.src ?? null %}
     {% set weight = product.extension('Isotope\\CoreBundle\\Product\\Extension\\ShippingExtension')?.weight %}
 
     {% set schema_org = {
@@ -15,10 +16,10 @@
         height: product.get('height'),
         depth: product.get('depth'),
         weight: weight ? "#{weight.amount} #{weight.unit.value}" : null,
-        image: gallery.files and gallery.files.0.src ? {
+        image: main_image ? {
             '@type': 'ImageObject',
-            identifier: gallery.files.0.src,
-            contentUrl: app.request.schemeAndHttpHost ~ '/' ~ gallery.files.0.src,
+            identifier: main_image,
+            contentUrl: app.request.schemeAndHttpHost ~ '/' ~ main_image,
         },
         offers: product.getPrice ? {
             '@type': 'Offer',
