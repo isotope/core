@@ -3,6 +3,28 @@
 Isotope eCommerce follows [semantic versioning](VERSIONING.md). See the [upgrade guide](UPGRADE.md) when moving from Isotope 2.9 to 3.0.
 
 
+## 3.0.2 (2026-12-17)
+
+### Storefront and checkout
+
+- Cumulative filters add the `equal` CSS class to multiple-choice options that leave the product selection unchanged when counts are enabled.
+- Fixed product offers in JSON-LD and fixed rendering structured data for products without images (#2633, #2642).
+- Order details format dates using Contao translations and hide the delivery status for orders that do not require shipping (#2611, #2620).
+- Invalid category scope errors identify the content element that caused them.
+
+### Catalog and order management
+
+- Fixed the category filter preview, dynamic product subpalettes and backend permissions for advanced product prices (#2635, #2636, #2640).
+- Fixed the backend variant list when no variants exist and prevented extra rows in the product type variant wizard (#2632).
+- The backend order list searches by order number by default, and the order information view links to related records (#2619, #2631).
+- Restored the `collection_*` order notification tokens in Notification Center.
+
+### Migration from Isotope 2
+
+- Fixed the migration of checkout condition steps (#2627).
+- Fixed order status migration for long names and strict SQL mode (#2615).
+
+
 ## 3.0.1 (2026-12-09)
 
 ### Storefront and checkout
