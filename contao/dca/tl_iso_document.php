@@ -24,8 +24,8 @@ $GLOBALS['TL_DCA']['tl_iso_document'] = [
             'panelLayout' => 'search,filter,limit',
         ],
         'label' => [
-            'fields' => ['name'],
-            'format' => '%s',
+            'fields' => ['name', 'type'],
+            'format' => '%s <span class="label-info">[%s]</span>',
         ],
     ],
     'palettes' => [
