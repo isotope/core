@@ -13,17 +13,32 @@ use Doctrine\DBAL\Connection;
  */
 class PricesMigration extends AbstractMigration
 {
+    /**
+     * @var array<string, string>
+     */
+    private array $rules = [];
+
     public function __construct(private readonly Connection $connection)
     {
     }
 
     public function shouldRun(): bool
     {
-        return $this
-            ->connection
-            ->createSchemaManager()
-            ->tablesExist(['tl_iso_product', 'tl_iso_product_price', 'tl_iso_product_pricetier'])
-        ;
+        $schemaManager = $this->connection->createSchemaManager();
+
+        if (!$schemaManager->tablesExist(['tl_iso_product', 'tl_iso_product_price', 'tl_iso_product_pricetier'])) {
+            return false;
+        }
+
+        // Prices limited to a store config, member group or period become rules, so
+        // wait until the database update has created the Isotope 3 rule tables
+        if (!$schemaManager->tablesExist(['tl_iso_rule', 'tl_iso_rule_condition'])) {
+            return 0 === (int) $this->connection->fetchOne(
+                "SELECT COUNT(*) FROM tl_iso_product_price WHERE config_id > 0 OR member_group > 0 OR COALESCE(start, '') != '' OR COALESCE(stop, '') != ''",
+            );
+        }
+
+        return true;
     }
 
     public function run(): MigrationResult
@@ -70,10 +85,7 @@ class PricesMigration extends AbstractMigration
                 $advancedPrices[$price['pid']][] = [
                     'price_tiers' => $tiers,
                     'tax_class' => $price['tax_class'],
-                    'config_id' => $price['config_id'],
-                    'member_group' => $price['member_group'],
-                    'start' => $price['start'],
-                    'stop' => $price['stop'],
+                    'rule' => $this->getRuleId((int) $price['config_id'], (int) $price['member_group'], (string) $price['start'], (string) $price['stop']),
                 ];
 
                 continue;
@@ -103,9 +115,65 @@ class PricesMigration extends AbstractMigration
             );
         }
 
-        $this->connection->executeStatement('DROP TABLE tl_iso_product_price, tl_iso_product_pricetier');
+        $this->connection->executeStatement('DROP TABLE tl_iso_product_price');
+        $this->connection->executeStatement('DROP TABLE tl_iso_product_pricetier');
 
         return $this->createResult(true);
+    }
+
+    /**
+     * Creates a rule with the limits of an Isotope 2 advanced price, because Isotope 3
+     * only checks the rule of an advanced price. Prices with the same limits share a rule.
+     */
+    private function getRuleId(int $configId, int $memberGroup, string $start, string $stop): string
+    {
+        $conditions = [];
+        $name = [];
+
+        if ($configId > 0) {
+            $conditions[] = ['type' => 'store_config', 'operator' => 'has_one', 'config_ids' => (string) $configId];
+            $name[] = 'store config ID '.$configId;
+        }
+
+        if ($memberGroup > 0) {
+            $conditions[] = ['type' => 'member_groups', 'operator' => 'has_one', 'member_groups' => (string) $memberGroup];
+            $name[] = 'member group ID '.$memberGroup;
+        }
+
+        if ('' !== $start || '' !== $stop) {
+            // Isotope 2 ended a price before the stop time, Isotope 3 includes the stop second
+            $conditions[] = ['type' => 'store_date', 'start' => '' === $start ? null : $start, 'stop' => '' === $stop ? null : (string) ((int) $stop - 1)];
+            $name[] = ('' === $start ? '' : date('Y-m-d H:i', (int) $start)).' – '.('' === $stop ? '' : date('Y-m-d H:i', (int) $stop));
+        }
+
+        if ([] === $conditions) {
+            return '';
+        }
+
+        $key = serialize($conditions);
+
+        if (isset($this->rules[$key])) {
+            return $this->rules[$key];
+        }
+
+        $this->connection->insert('tl_iso_rule', [
+            'tstamp' => time(),
+            'name' => 'Price: '.implode(', ', $name),
+            'enabled' => 1,
+        ]);
+
+        $ruleId = (string) $this->connection->lastInsertId();
+
+        foreach ($conditions as $i => $condition) {
+            $this->connection->insert('tl_iso_rule_condition', [
+                'pid' => $ruleId,
+                'sorting' => ($i + 1) * 128,
+                'tstamp' => time(),
+                ...$condition,
+            ]);
+        }
+
+        return $this->rules[$key] = $ruleId;
     }
 
     private function addPricesFields(): void
