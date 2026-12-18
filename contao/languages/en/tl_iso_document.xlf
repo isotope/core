@@ -21,13 +21,13 @@
         <source>Document title</source>
       </trans-unit>
       <trans-unit id="tl_iso_document.documentTitle.1">
-        <source>You can use simple tokens ("collection_*" whereas * equals the database column of the collection) to render your file title (e.g. "Invoice ##collection_document_number##").</source>
+        <source>You can use the tokens ##document_number## (number of this document) and ##collection_document_number## (order number), e.g. "Invoice for order ##collection_document_number##".</source>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.0">
         <source>File name</source>
       </trans-unit>
       <trans-unit id="tl_iso_document.fileTitle.1">
-        <source>You can use simple tokens ("collection_*" whereas * equals the database column of the collection) to render your file title (e.g. "invoice_##collection_document_number##").</source>
+        <source>You can use the tokens ##document_number## (number of this document) and ##collection_document_number## (order number), e.g. "invoice_##document_number##".</source>
       </trans-unit>
       <trans-unit id="tl_iso_document.numberPrefix.0">
         <source>Document number prefix</source>
