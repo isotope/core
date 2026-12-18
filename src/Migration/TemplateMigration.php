@@ -24,6 +24,15 @@ class TemplateMigration extends AbstractMigration
         ],
     ];
 
+    /**
+     * Isotope 2 templates (any name with this prefix) that Isotope 3 cannot render.
+     */
+    private const array RESET_PREFIX = [
+        'tl_nc_notification' => [
+            'iso_collectionTpl' => 'iso_collection_',
+        ],
+    ];
+
     public function __construct(private readonly Connection $connection)
     {
     }
@@ -31,6 +40,20 @@ class TemplateMigration extends AbstractMigration
     public function shouldRun(): bool
     {
         $schemaManager = $this->connection->createSchemaManager();
+
+        foreach (self::RESET_PREFIX as $table => $fields) {
+            if (!$schemaManager->tablesExist([$table])) {
+                continue;
+            }
+
+            $schema = $schemaManager->introspectTableByUnquotedName($table);
+
+            foreach ($fields as $k => $prefix) {
+                if ($schema->hasColumn($k) && $this->connection->fetchOne("SELECT COUNT(*) FROM $table WHERE $k LIKE ?", [$prefix.'%']) > 0) {
+                    return true;
+                }
+            }
+        }
 
         foreach (self::RESET as $table => $fields) {
             if (!$schemaManager->tablesExist([$table])) {
@@ -78,6 +101,20 @@ class TemplateMigration extends AbstractMigration
                 }
 
                 $this->connection->executeStatement("UPDATE $table SET $k='' WHERE $k='$v'");
+            }
+        }
+
+        foreach (self::RESET_PREFIX as $table => $fields) {
+            if (!$schemaManager->tablesExist([$table])) {
+                continue;
+            }
+
+            $schema = $schemaManager->introspectTableByUnquotedName($table);
+
+            foreach ($fields as $k => $prefix) {
+                if ($schema->hasColumn($k)) {
+                    $this->connection->executeStatement("UPDATE $table SET $k='' WHERE $k LIKE ?", [$prefix.'%']);
+                }
             }
         }
 
