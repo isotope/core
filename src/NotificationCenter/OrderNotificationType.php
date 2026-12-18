@@ -8,6 +8,7 @@ use Terminal42\NotificationCenterBundle\NotificationType\NotificationTypeInterfa
 use Terminal42\NotificationCenterBundle\Token\Definition\AnythingTokenDefinition;
 use Terminal42\NotificationCenterBundle\Token\Definition\EmailTokenDefinition;
 use Terminal42\NotificationCenterBundle\Token\Definition\Factory\TokenDefinitionFactoryInterface;
+use Terminal42\NotificationCenterBundle\Token\Definition\FileTokenDefinition;
 use Terminal42\NotificationCenterBundle\Token\Definition\HtmlTokenDefinition;
 use Terminal42\NotificationCenterBundle\Token\Definition\TextTokenDefinition;
 use Terminal42\NotificationCenterBundle\Token\Definition\TokenDefinitionInterface;
@@ -45,6 +46,7 @@ class OrderNotificationType implements NotificationTypeInterface
             $this->create(TextTokenDefinition::class, 'order_subtotal'),
             $this->create(TextTokenDefinition::class, 'order_total'),
             $this->create(TextTokenDefinition::class, 'document_number'),
+            $this->create(FileTokenDefinition::class, 'document'),
             $this->create(HtmlTokenDefinition::class, 'cart_html'),
             $this->create(TextTokenDefinition::class, 'cart_text'),
             $this->create(TextTokenDefinition::class, 'bank_name'),

@@ -12,6 +12,7 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Terminal42\NotificationCenterBundle\Config\ConfigLoader;
 use Terminal42\NotificationCenterBundle\Exception\Parcel\CouldNotCreateParcelException;
 use Terminal42\NotificationCenterBundle\NotificationCenter;
+use Terminal42\NotificationCenterBundle\Parcel\Stamp\BulkyItemsStamp;
 use Terminal42\NotificationCenterBundle\Receipt\ReceiptCollection;
 
 /**
@@ -35,12 +36,30 @@ class OrderNotifier
             throw new CollectionTypeException(Order::getType(), null);
         }
 
-        $tokens += $this->getTokens($order, $notificationId);
+        $event = $this->collectTokens($order, $notificationId);
 
-        return $this->notificationCenter->sendNotification($notificationId, $tokens, $order->getContext()->getLocale());
+        $stamps = $this->notificationCenter->createBasicStampsForNotification(
+            $notificationId,
+            $tokens + $event->getTokens(),
+            $order->getContext()->getLocale(),
+        );
+
+        // Notification Center only attaches files that are registered on the parcel
+        if ([] !== $event->getBulkyItemVouchers()) {
+            $stamps = $stamps
+                ->with(new BulkyItemsStamp($event->getBulkyItemVouchers()))
+            ;
+        }
+
+        return $this->notificationCenter->sendNotificationWithStamps($notificationId, $stamps);
     }
 
     public function getTokens(Order $order, int $notificationId): array
+    {
+        return $this->collectTokens($order, $notificationId)->getTokens();
+    }
+
+    private function collectTokens(Order $order, int $notificationId): CollectOrderNotificationTokensEvent
     {
         $notificationConfig = $this->notificationConfigLoader->loadNotification($notificationId);
 
@@ -52,6 +71,6 @@ class OrderNotifier
 
         $this->eventDispatcher->dispatch($event);
 
-        return $event->getTokens();
+        return $event;
     }
 }

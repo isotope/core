@@ -76,4 +76,17 @@ class DocumentManager
             $contents,
         );
     }
+
+    /**
+     * Finds the latest document of the given type that was created for an order.
+     */
+    public function findForOrder(int $orderId, int $documentId): OrderDocument|null
+    {
+        $uuid = $this->connection->fetchOne(
+            'SELECT uniqid FROM tl_iso_order_document WHERE pid=? AND type=? ORDER BY tstamp DESC, id DESC LIMIT 1',
+            [$orderId, $documentId],
+        );
+
+        return false === $uuid ? null : $this->find((string) $uuid);
+    }
 }
