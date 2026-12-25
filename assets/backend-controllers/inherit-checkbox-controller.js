@@ -11,8 +11,10 @@ export default class extends Controller {
 
     static targets = ['checkbox'];
 
+    #required = new WeakSet();
+
     connect() {
-        if (!this.checkboxTarget) {
+        if (!this.hasCheckboxTarget) {
             return;
         }
 
@@ -81,11 +83,11 @@ export default class extends Controller {
         if (el.matches('.tl_checkbox_single_container')) {
             const input = el.querySelector('span > input.tl_checkbox');
             input.disabled = !visible;
-            input.toggleAttribute('required', visible);
+            this.#toggleRequired(input, visible);
             return;
         }
 
-        el.toggleAttribute('required', visible);
+        this.#toggleRequired(el, visible);
 
         // textarea with TinyMCE is already invisible, tinyMCE element will be hidden through nextElementSibling
         if (!el.matches('[data-controller*="contao--tinymce"]')) {
@@ -100,6 +102,15 @@ export default class extends Controller {
             }
             next = next.nextElementSibling;
         }
+    }
+
+    #toggleRequired(el, visible) {
+        // Only restore the attribute on fields that were required in the first place
+        if (el.required) {
+            this.#required.add(el);
+        }
+
+        el.toggleAttribute('required', visible && this.#required.has(el));
     }
 
     #getParent(el) {

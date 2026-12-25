@@ -1,6 +1,6 @@
 {
   "backend.css": "/bundles/isotope/backend.2479bd46.css",
-  "backend.js": "/bundles/isotope/backend.13ba8f0e.js",
+  "backend.js": "/bundles/isotope/backend.dd8ecd89.js",
   "isotope.css": "/bundles/isotope/isotope.6ebdcb08.css",
   "isotope.js": "/bundles/isotope/isotope.52ebaa47.js",
   "images/isotope-logo.svg": "/bundles/isotope/images/isotope-logo.svg",
@@ -41,7 +41,7 @@
   "images/module.svg": "/bundles/isotope/images/module.svg",
   "images/picker.svg": "/bundles/isotope/images/picker.svg",
   "backend.2479bd46.css.map": "/bundles/isotope/backend.2479bd46.css.map",
-  "backend.13ba8f0e.js.map": "/bundles/isotope/backend.13ba8f0e.js.map",
+  "backend.dd8ecd89.js.map": "/bundles/isotope/backend.dd8ecd89.js.map",
   "isotope.6ebdcb08.css.map": "/bundles/isotope/isotope.6ebdcb08.css.map",
   "isotope.52ebaa47.js.map": "/bundles/isotope/isotope.52ebaa47.js.map"
 }

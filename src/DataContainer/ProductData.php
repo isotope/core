@@ -2367,7 +2367,7 @@ System::getContainer()->get('contao.data_container.global_operations_builder')->
             'view/list',
             'view/parent',
             'multiple',
-            'single' => 'productdata',
+            'edit/single' => 'productdata',
             default => 'table',
         };
 
